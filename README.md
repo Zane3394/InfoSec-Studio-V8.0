@@ -1,6 +1,6 @@
 ﻿# InfoSec Studio v8.0 — AI Governance Edition (AIGP BoK v2.1)
 
-**Live Interactive Demo:** https://zane3394.github.io/aigp-learning-studio/
+**Live Interactive Demo:** https://zane3394.github.io/InfoSec-Studio-V8.0/
 
 > **Part of the InfoSec Studio family: an independent, unofficial, zero-CDN air-gapped AI governance study guide, hands-on practice studio, and linear mock exam simulator aligned to the IAPP AIGP® Body of Knowledge v2.1.0.**
 
