@@ -1,0 +1,681 @@
+[
+    {
+        "id":  "aigp-hq-05",
+        "domainNum":  3,
+        "caseStudyId":  "helios",
+        "type":  "single",
+        "question":  "Before expanding HeliosNote from its pilot to all 12 hospitals in the network, which pre-deployment validation gap poses the HIGHEST patient-safety risk?",
+        "options":  [
+                        {
+                            "text":  "Validating only on one suburban hospital\u0027s 2021–2023 records masks demographic representation bias and subgroup accuracy failures.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Using RAG instead of fine-tuning makes it impossible for the hospital to update clinical guidelines without retraining weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Achieving 95% overall pilot accuracy proves the model is overfitted and must be immediately replaced by linear regression.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Hosting the open-weight 70B model on internal hospital servers increases third-party cloud vendor lock-in and data residency risk.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "A 95% aggregate score from one suburban hospital can hide severe **representation bias** across diverse urban, rural, pediatric, or elderly populations—requiring disaggregated subgroup validation before network rollout.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-10",
+        "domainNum":  3,
+        "caseStudyId":  "apextalent",
+        "type":  "single",
+        "question":  "HireSense advances 62% of male applicants and 44% of female applicants (ratio: 71%) despite excluding the gender column. What is the MOST accurate governance diagnosis?",
+        "options":  [
+                        {
+                            "text":  "Title VII liability rests solely with HireSense\u0027s vendor because Apex Talent did not modify the platform\u0027s scoring weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The tool fails the EEOC 80% four-fifths rule due to correlated proxy variables; Apex Talent remains directly liable under Title VII.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "A 71% selection ratio passes federal EEOC guidelines because adverse impact only triggers when the ratio falls below 50%.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Because gender was excluded from inputs, the disparity is legally permissible as long as the vendor attests to neutral intent.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "44% / 62% = **71%**, which falls below the EEOC\u0027s **80% (four-fifths)** adverse-impact threshold. Dropping gender fails due to proxy variables, and employers cannot outsource Title VII liability to vendors.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-27",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A data science team building a bail-assessment model discovers that because two demographic groups have different historical base rates, satisfying Demographic Parity breaks Calibration (Predictive Parity). What should AI Governance advise?",
+        "options":  [
+                        {
+                            "text":  "Apply different numerical cut-off thresholds by race automatically without consulting Legal on disparate-treatment law.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Instruct engineering to keep tuning hyperparameters until both Demographic Parity and Calibration reach 100% simultaneously.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Recognize the mathematical impossibility of satisfying all fairness metrics simultaneously; select and document the legally and ethically appropriate metric for the context.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Eliminate fairness testing entirely since mathematical trade-offs mean algorithmic bias cannot be measured reliably.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "The **Impossibility Theorem of Fairness** proves conflicting fairness metrics cannot be simultaneously satisfied when base rates differ—making metric selection and legal review a core governance decision.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-28",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A hospital consortium wants to train a cancer-detection model across 12 hospitals without centralizing raw patient scans, while ALSO preventing an attacker from reconstructing patient images from shared model updates. Which PET combination is BEST?",
+        "options":  [
+                        {
+                            "text":  "Training locally at one single hospital and assuming the model generalizes cleanly to the other 11 hospitals.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Generating unvalidated synthetic scans from 50 patients and publishing the synthetic dataset publicly without memorization checks.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Centralizing de-identified patient scans in a single encrypted consortium data lake governed by a shared data-use agreement.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Federated Learning paired with Secure Aggregation and calibrated Differential Privacy on the shared gradient updates.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "**Federated Learning** keeps raw scans localized, while **Secure Aggregation + Differential Privacy** defend against gradient-inversion attacks on shared model updates.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-29",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A fraud model trained on 99.7% legitimate and 0.3% fraudulent transactions reports 99.7% accuracy during validation, yet misses 98% of real fraud in staging. What governance requirement prevents this failure?",
+        "options":  [
+                        {
+                            "text":  "Mandating Precision, Recall, F1-Score, and disaggregated subgroup error rates rather than relying on raw accuracy for imbalanced datasets.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Requiring all fraud models to exceed 99.9% raw overall accuracy before reaching the Go/No-Go release gate.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Merging the validation and test splits together so the model sees more fraudulent examples during training.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Replacing the confusion matrix with a customer satisfaction survey prior to launch.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Imbalanced datasets suffer from the **accuracy paradox**; evaluating **Precision, Recall, F1-Score**, and subgroup false-negative/false-positive rates exposes whether the model actually detects the minority class.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-30",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A model achieves 99.4% accuracy on training data but drops to 64% on the untouched holdout test set. Beyond poor reliability, why should the Privacy Officer ALSO block release?",
+        "options":  [
+                        {
+                            "text":  "Overfitting indicates the training pipeline lacks differential privacy noise, which primarily causes concept drift after launch.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Severe overfitting indicates the model memorized individual training records, elevating membership-inference and training-data extraction risk.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Severe overfitting proves the training data was pseudonymized too aggressively and needs more direct identifiers added.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A 64% holdout score triggers mandatory EU AI Act Article 73 serious-incident notification before further internal testing.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "**Overfitting** is both a reliability failure and a major **privacy hazard**, because memorizing individual outliers makes the model vulnerable to membership-inference and extraction attacks.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-31",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "An engineering team proposes generating synthetic patient data from real hospital records so an external analytics vendor can build a prototype outside HIPAA/GDPR scope. What MUST Governance require before treating the synthetic dataset as non-personal?",
+        "options":  [
+                        {
+                            "text":  "A written attestation from the data scientist confirming that the generator used a modern diffusion architecture.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Confirmation that the synthetic dataset contains at least twice as many rows as the original real patient table.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Quantitative privacy validation testing for memorization, outlier singling-out, and membership-inference / re-identification risk.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Deletion of the Datasheet for Datasets so the vendor cannot trace which hospital supplied the seed records.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Synthetic data is **not automatically anonymous**—if the generative model overfits rare patient outliers, individuals can still be re-identified. Quantitative privacy/memorization testing is mandatory.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-32",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A rejected loan applicant asks: \u0027What specific changes to my financial profile would have gotten my loan approved?\u0027 Which explainability method directly answers this recourse question?",
+        "options":  [
+                        {
+                            "text":  "A Differential Privacy epsilon report summarizing the noise level added during model training.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A Datasheet for Datasets describing where the bank sourced its 2018–2024 credit bureau records.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Global feature-importance bar charts summarizing average variable weights across all historical borrowers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Counterfactual explanations identifying the smallest realistic input changes that would flip the model\u0027s prediction.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "**Counterfactual explanations** provide actionable individual recourse (\u0027If your debt ratio were 5% lower, the loan would be approved\u0027), whereas global feature importance only describes aggregate model behavior.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-33",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "Before launching a customer-facing healthcare LLM, Engineering proposes having the two ML engineers who built the chatbot run a 1-hour red-team check themselves. What is the BEST governance response?",
+        "options":  [
+                        {
+                            "text":  "Require independent, multidisciplinary red-teaming (security, clinicians, ethics) to eliminate builder blind spots.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Skip red-teaming entirely because the base LLM was already red-teamed by its upstream foundation-model creator.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Replace red-teaming with standard unit tests verifying that the web API returns HTTP 200 responses cleanly.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Approve the 1-hour check since the model builders know the code best and can finish before the Friday release window.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Effective **AI Red-Teaming** requires **independence and multidisciplinary expertise** (including domain experts like clinicians) to catch blind spots and socio-technical harms that builders overlook.",
+        "compId":  "III.C"
+    },
+    {
+        "id":  "aigp-hq-48",
+        "domainNum":  3,
+        "caseStudyId":  "veridian",
+        "type":  "single",
+        "question":  "Training Veridian\u0027s underwriting model on \u0027neighborhood-level socioeconomic data\u0027 introduces which specific development-phase fairness hazard?",
+        "options":  [
+                        {
+                            "text":  "Data leakage, where geographic metadata inflates training accuracy without affecting disparate impact across demographic groups.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Model extraction, where neighborhood tables allow competitors to download Veridian\u0027s source code via API calls.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Catastrophic forgetting, where neural networks erase insurance pricing tables after adding socioeconomic columns.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Proxy discrimination (redundant encoding), where neighborhood metrics correlate tightly with protected race/ethnicity traits and drive unlawful disparate impact.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Neighborhood socioeconomic variables frequently act as **proxy variables** for protected demographic traits, creating severe disparate-impact discrimination risks in insurance underwriting.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-76",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "During model training, a data scientist normalizes numeric features using the mean and standard deviation of the ENTIRE dataset BEFORE splitting off the holdout test set. What governance flaw occurred?",
+        "options":  [
+                        {
+                            "text":  "Model inversion—normalizing numeric columns allows attackers to reconstruct raw customer names.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Reward hacking—the normalization function optimized click-through rate at the expense of user safety.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Concept drift—the statistical relationship between features and target shifted after production launch.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Data leakage—information from the holdout test set contaminated training preprocessing, artificially inflating validation metrics.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Computing scaling/imputation statistics across the entire dataset before splitting causes **data leakage**, producing misleadingly high validation scores that collapse in production.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-77",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A team building a customer-sentiment model outsources labeling of 400,000 call recordings to a single-region crowd-work vendor with vague instructions. Audits show regional accents are consistently mislabeled as \u0027hostile.\u0027 What is the BEST remediation?",
+        "options":  [
+                        {
+                            "text":  "Establish unambiguous culturally audited labeling rubrics, diversify annotators, measure inter-annotator agreement, and re-audit skewed labels.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Remove all voice recordings from non-native speakers so the remaining dataset achieves higher aggregate accuracy.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Scale up the neural network architecture and apply dropout regularization so the model generalizes past regional labeling noise.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Skip label quality audits and add a disclaimer to the customer privacy policy noting potential accent errors.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Subjective **annotation / label bias** must be fixed at the data-governance layer via clear rubrics, diverse annotators, inter-annotator agreement (IAA) metrics, and QA sampling—never by excluding accented speakers.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-78",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "Your AI Governance team is comparing Differential Privacy budgets (`epsilon / ε`) for releasing aggregated AI usage metrics. Which statement accurately guides the executive decision?",
+        "options":  [
+                        {
+                            "text":  "A higher epsilon injects more mathematical noise and guarantees zero re-identification risk across all outliers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A lower epsilon adds more noise (stronger privacy, slightly lower precision), while higher epsilon trades privacy for utility.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Differential privacy eliminates the need for lawful basis under GDPR regardless of the epsilon value chosen.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Epsilon measures the total number of PII columns removed during pre-processing before model training.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "In Differential Privacy, **smaller ε = stronger privacy (more noise)**, while **larger ε = higher analytical utility (less noise)**.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-79",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "An adversary secretly submits 150 subtly modified support tickets containing a hidden trigger word into a public community feedback forum that your company scrapes weekly to retrain its fraud classifier. Which threat is this?",
+        "options":  [
+                        {
+                            "text":  "Membership inference—the attacker is checking whether their own email address appeared in last year\u0027s training set.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Automation bias—fraud analysts are rubber-stamping automated ticket classifications without review.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Data poisoning (specifically a backdoor/Trojan attack) corrupting the training pipeline so trigger inputs bypass detection.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Model extraction—the attacker is querying the live API to clone your proprietary fraud weights.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Injecting crafted trigger examples into an ingested training source is a **Data Poisoning (Backdoor)** attack—mitigated by dataset provenance controls, sanitization, and anomaly checks.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-80",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "Security researchers place three small stickers on a physical STOP sign, causing an autonomous delivery robot\u0027s vision model to classify it as \u0027Speed Limit 45.\u0027 Which threat and trustworthy AI failure does this demonstrate?",
+        "options":  [
+                        {
+                            "text":  "A training-time data-leakage error, demonstrating a failure of GDPR purpose limitation.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A copyright-infringement claim, demonstrating a failure to honor Text and Data Mining opt-outs.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A membership-inference privacy breach, demonstrating a failure of Differential Privacy epsilon tuning.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "An inference-time evasion attack (adversarial example), demonstrating a failure of robustness and resilience.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Perturbing live inputs at inference time to fool a deployed classifier is an **Evasion Attack (Adversarial Example)**, testing **Robustness / Security \u0026 Resilience**.",
+        "compId":  "III.C"
+    },
+    {
+        "id":  "aigp-hq-81",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A bank\u0027s model validation team uses post-hoc SHAP values to explain decisions from a complex black-box credit model. Which governance limitation MUST the validation team keep in mind?",
+        "options":  [
+                        {
+                            "text":  "Post-hoc explainers only approximate black-box logic, can be unstable, and must be checked for fidelity.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Post-hoc explainers guarantee 100% exact mathematical reproduction of every internal deep-learning layer.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "SHAP values automatically remove proxy variables like ZIP code from the underlying neural network weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "SHAP and LIME are legally prohibited under US ECOA and EU GDPR transparency regulations.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Post-hoc explainers (SHAP/LIME) are useful approximations, not exact glass-box logic—governance must verify their stability and remember that explainability does not automatically equal fairness.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-82",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A product team builds a complex GenAI application combining a foundation model, RAG vector search, web-browsing tools, and input/output safety filters. Why is a standalone base Model Card insufficient for release documentation?",
+        "options":  [
+                        {
+                            "text":  "Base Model Cards already document every company\u0027s private internal RAG database and custom API permissions.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Real-world risks emerge from how the model, RAG corpus, tools, and guardrails interact—requiring an end-to-end System Card alongside the Model Card.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Model Cards are deprecated under ISO/IEC 42001 and can no longer be used for any machine-learning projects.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "System Cards are only required when a company trains a neural network from scratch without using RAG.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "A **Model Card** documents an underlying model; a **System Card** documents the full socio-technical AI application (model + RAG + tools + guardrails + red-team evaluations).",
+        "compId":  "III.C"
+    },
+    {
+        "id":  "aigp-hq-83",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "During bias mitigation on a US hiring model, an engineer proposes setting a lower numerical score cut-off specifically for female applicants at post-processing to equalize hire rates. Why MUST Governance pause and consult Legal first?",
+        "options":  [
+                        {
+                            "text":  "Post-processing threshold adjustments are technically impossible on supervised classification models.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Legal review is unnecessary because any post-processing change that improves Demographic Parity is automatically lawful in the US.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Applying different score cut-offs by protected class can trigger unlawful disparate-treatment liability under Title VII.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Equalizing hire rates across gender is prohibited by the EU AI Act Article 10 data-governance rules.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "While bias mitigation spans pre-, in-, and post-processing, explicitly using protected traits to set different decision cut-offs at post-processing raises **disparate-treatment** legal risk under US civil rights law—Legal must review!",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-84",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "Your organization wants to guarantee that two years after launch, auditors can reconstruct the exact dataset snapshot, code commit, hyperparameters, and fairness test report behind Model v4.1. Which practice ensures this?",
+        "options":  [
+                        {
+                            "text":  "Deleting historical validation metrics after each Go/No-Go gate to minimize cloud storage expenses.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Relying on engineers\u0027 personal Jupyter notebooks and memory during annual regulatory inspections.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Storing final model pickle files in a shared team folder overwritten whenever engineers run weekly retraining.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Strict Model \u0026 Dataset Versioning inside a centralized Model Registry linking every release to immutable lineage and validation records.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "**Model and Dataset Versioning** (Model Registry + immutable lineage) provides the auditability and reproducibility required by EU AI Act Annex IV, ISO 42001, and financial regulators.",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-85",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A generative AI legal assistant occasionally invents fake court cases (\u0027confabulation\u0027). Which combination of development controls BEST mitigates this risk before launch?",
+        "options":  [
+                        {
+                            "text":  "RAG grounding over verified legal databases, automated citation/groundedness verification, conservative sampling, and mandatory attorney review UX.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Removing all source citations from the interface so users cannot spot mismatched case numbers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Training the model exclusively on unverified public social-media forums to broaden its legal vocabulary.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Raising the LLM temperature parameter to maximum so responses become more creative and varied across queries.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Mitigating **confabulation (hallucination)** relies on authoritative **RAG grounding**, groundedness/citation checks, lower temperature, and human verification UX.",
+        "compId":  "III.A"
+    },
+    {
+        "id":  "aigp-hq-86",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "A High-Risk AI credit model completes development with all reasonable mitigations applied, leaving a small documented residual risk. Who should formally accept that residual risk at the Go/No-Go gate?",
+        "options":  [
+                        {
+                            "text":  "No one—residual risk should remain undocumented so the model can launch without slowing down the sprint.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "An accountable Executive Risk Owner or AI Governance Committee within board-approved risk appetite, with documented rationale and review date.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "The lead machine-learning engineer who validated the holdout test metrics and authored the technical Model Card.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The lead data scientist who built the model, since they understand the mathematical loss function best.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Residual risk must be explicitly documented and accepted by an accountable **Executive Risk Owner / AI Governance Committee** (never self-approved by 1st-line builders).",
+        "compId":  "III.C"
+    },
+    {
+        "id":  "aigp-hq-87",
+        "domainNum":  3,
+        "type":  "single",
+        "question":  "Under EU AI Act Article 10(5), a Provider building a High-Risk hiring AI needs to test whether the model discriminates against protected ethnic groups, which involves processing special-category data. Is this permitted?",
+        "options":  [
+                        {
+                            "text":  "Only if the Provider publishes the raw demographic attributes publicly inside the EU High-Risk Database.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "No—GDPR Article 9 imposes an absolute ban with zero exceptions, making subgroup bias testing illegal in Europe.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Yes—Article 10(5) allows strictly safeguarded processing of special-category data solely for bias detection and correction.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Yes—and the Provider is then free to sell those special-category demographic labels to third-party ad networks.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 10(5) provides a narrow, strictly safeguarded exception allowing High-Risk Providers to process special-category data **solely for bias detection and correction** (with strict security, pseudonymization, and deletion once bias is corrected).",
+        "compId":  "III.B"
+    },
+    {
+        "id":  "aigp-hq-101",
+        "domainNum":  3,
+        "type":  "single",
+        "rationale":  "Under **BoK III.A** and US **ECOA / Regulation B**, sacrificing a 1% accuracy edge to gain intrinsic **glass-box** explainability is often the stronger governance choice in regulated decisions.",
+        "compId":  "III.A",
+        "options":  [
+                        {
+                            "text":  "Intrinsically interpretable models give faithful, specific credit-denial reasons required by fair-lending laws.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Regulators cap mortgage underwriting models at 88% accuracy to prevent statistical overfitting.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Decision trees are legally exempt from bias testing and data-governance checks under EU and US law.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Neural networks cannot run on structured tabular loan features such as income or debt-to-income ratio.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "A retail bank compares two mortgage underwriting models during design: an interpretable Decision Tree (88% accuracy) and an opaque Deep Neural Network (89% accuracy). Which governance factor MOST strongly favors the Decision Tree?"
+    },
+    {
+        "id":  "aigp-hq-102",
+        "domainNum":  3,
+        "type":  "single",
+        "rationale":  "In the **Risk Mitigation Hierarchy** (Eliminate -\u003e Design Out -\u003e Technical Guardrails -\u003e Warnings), disclaimers are the weakest layer and never substitute for designing out critical patient-safety risks.",
+        "compId":  "III.A",
+        "options":  [
+                        {
+                            "text":  "Add a bright banner warning clinicians that AI dosage suggestions may occasionally contain calculation errors.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Redesign the workflow with deterministic dosage checks, strict RAG grounding, and mandatory physician sign-off.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Require patients to sign a general hospital liability waiver before their charts are summarized by the AI.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Launch the model unmodified and plan to review dosage accuracy metrics after the first 90 days in production.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "During design of a clinical medication-dosage AI, the team plots \u0027hallucinated overdose\u0027 as Medium Probability and Critical Severity. According to the Risk Mitigation Hierarchy, which response is STRONGEST?"
+    },
+    {
+        "id":  "aigp-hq-103",
+        "domainNum":  3,
+        "type":  "single",
+        "rationale":  "Early **stakeholder engagement** surfaces socio-technical harms and edge cases that internal engineering teams routinely miss while architecture changes are still inexpensive.",
+        "compId":  "III.A",
+        "options":  [
+                        {
+                            "text":  "To transfer all regulatory compliance liability away from the organization\u0027s internal product and legal teams.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Because external stakeholders are legally responsible for writing the team\u0027s Python unit tests and API code.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "To uncover real-world harms, cultural blind spots, and foreseeable misuse before architecture choices are locked in.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Because involving external groups eliminates the need for pre-deployment bias testing or impact assessments.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "Why should an AI product team involve external affected stakeholders (such as patients, job applicants, or accessibility advocates) during the initial design phase?"
+    },
+    {
+        "id":  "aigp-hq-104",
+        "domainNum":  3,
+        "type":  "single",
+        "rationale":  "**Proportionality** starts at scoping: if a transparent, deterministic rule solves the business problem cleanly, introducing probabilistic AI adds unnecessary cost and risk.",
+        "compId":  "III.A",
+        "options":  [
+                        {
+                            "text":  "Fine-tune an open-weight language model on five years of historical employee credit-card statements first.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Register the expense checker as an Annex III High-Risk AI system with the European Commission immediately.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Select the largest frontier foundation model available so the  calculation handles unexpected edge cases.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Ask whether AI is even necessary—a simple deterministic rule checks a  cap accurately without hallucination risk.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "question":  "An HR team proposes building a generative AI agent to verify whether employee expense receipts exceed a fixed  dinner cap. What is the BEST first governance question under BoK III.A?"
+    }
+]

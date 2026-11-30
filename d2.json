@@ -1,0 +1,715 @@
+[
+    {
+        "id":  "aigp-hq-01",
+        "domainNum":  2,
+        "caseStudyId":  "nordicfin",
+        "type":  "single",
+        "question":  "If NordicFin rebrands CreditPulse AI as \u0027NordicScore\u0027 and expands it to price life-insurance add-ons in Germany, what is the PRIMARY legal consequence under the EU AI Act?",
+        "options":  [
+                        {
+                            "text":  "NordicFin assumes full Provider obligations, requiring a new conformity assessment, technical documentation, QMS, and CE marking.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "The original US vendor retains sole Provider liability because it authored the underlying scoring algorithm and model weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "NordicFin must notify the German Market Surveillance Authority but is exempt from conformity assessment as an internal tool.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "NordicFin remains a Deployer and only needs to update its existing GDPR DPIA to reflect the new insurance use case.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under EU AI Act Article 25, placing your own trademark on a High-Risk AI system OR modifying its intended purpose (loans -\u003e life-insurance pricing) legally converts a Deployer into a **Provider** with full Chapter III duties.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-04",
+        "domainNum":  2,
+        "caseStudyId":  "nordicfin",
+        "type":  "single",
+        "question":  "Which combination of legal flaws makes NordicFin\u0027s generic Colorado denial letter (\u0027Declined based on automated risk score\u0027) non-compliant?",
+        "options":  [
+                        {
+                            "text":  "It breaches GLBA Safeguards Rule encryption mandates by transmitting automated credit risk scores without TLS 1.3.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "It violates the FTC\u0027s prohibition on AI washing by failing to disclose the exact programming language used to build CreditPulse.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "It violates ISO/IEC 42001 transparency controls by omitting the exact proprietary neural-network feature weights used.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "It fails ECOA\u0027s requirement for specific principal adverse-action reasons and omits Colorado AI Act data-correction and human-appeal notices.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Under US federal ECOA/Reg B, lenders must supply **specific principal reasons** for credit denials (black-box complexity is no defense), and the Colorado AI Act adds rights to correct inaccurate data and appeal for human review.",
+        "compId":  "II.B"
+    },
+    {
+        "id":  "aigp-hq-08",
+        "domainNum":  2,
+        "caseStudyId":  "helios",
+        "type":  "single",
+        "question":  "What MUST Helios execute FIRST before connecting HeliosNote to the third-party cloud billing API if patient intake summaries contain Protected Health Information (PHI)?",
+        "options":  [
+                        {
+                            "text":  "Register HeliosNote in the European Union High-Risk AI Database and affix a CE mark to the hospital billing portal.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Publish a public summary of the billing vendor\u0027s training data under EU AI Act Article 53 before sending any claims.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Publish a public-facing transparency notice on the hospital website listing the cloud billing vendor\u0027s sub-processors.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Execute a HIPAA Business Associate Agreement (BAA) with strict no-training/data-isolation clauses, or validly de-identify data first.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Under US HIPAA, sharing PHI with any third-party cloud vendor requires a signed **Business Associate Agreement (BAA)** (alongside no-training contract safeguards) unless data is validly de-identified first.",
+        "compId":  "II.A"
+    },
+    {
+        "id":  "aigp-hq-09",
+        "domainNum":  2,
+        "caseStudyId":  "apextalent",
+        "type":  "single",
+        "question":  "Apex Talent plans to run HireSense on New York City engineering applicants next month. Which compliance failure BLOCKS legal use in NYC right now?",
+        "options":  [
+                        {
+                            "text":  "HireSense\u0027s last independent bias audit is 16 months old, exceeding NYC Local Law 144\u0027s mandatory 12-month annual audit cycle.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Apex Talent failed to register HireSense with the Colorado Attorney General 30 days prior to interviewing NYC applicants.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "NYC Local Law 144 prohibits all third-party video-interview platforms and allows only in-house employer-built hiring models.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "HireSense excluded gender from its input fields, which violates NYC Local Law 144\u0027s requirement to score candidates by gender.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "NYC Local Law 144 prohibits using an AEDT unless an independent bias audit was completed within the past **12 months**, its summary is publicly posted, and NYC candidates receive 10-business-day notice.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-20",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "An EU company builds an Annex III HR tool that strictly converts uploaded resume PDFs into uniform plain text without scoring, filtering, or profiling applicants. How can it legally claim the EU AI Act Article 6(3) non-High-Risk derogation?",
+        "options":  [
+                        {
+                            "text":  "Deploy the tool immediately with no documentation because formatting resumes is automatically exempt from all EU AI Act articles.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Add lightweight candidate ranking to improve utility while maintaining an internal memo claiming the risk remains low.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Obtain written consent from job applicants waiving High-Risk classification under Annex III.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Document a formal pre-market assessment proving it is a narrow procedural task with zero profiling, and still register it in the EU database.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Under EU AI Act Article 6(3)–(4), invoking the narrow procedural derogation requires (1) zero profiling of natural persons, (2) a documented pre-market assessment, and (3) registration in the EU database.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-21",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A non-profit releases a free, open-source General-Purpose AI (GPAI) model trained well below the 10^25 FLOPs systemic-risk threshold. Which TWO EU AI Act Article 53 obligations STILL apply to this open-source provider?",
+        "options":  [
+                        {
+                            "text":  "Maintaining an EU copyright/TDM opt-out compliance policy and publishing a sufficiently detailed summary of training data content.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Submitting mandatory adversarial systemic-risk evaluations to the European AI Office every quarter.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Passing a Notified Body conformity assessment and affixing a physical CE mark to the downloadable model weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "None—free open-source GPAI models below 10^25 FLOPs enjoy a total exemption from every EU AI Act provision.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 53(2) exempts free, open-source, non-systemic GPAI models from certain downstream technical-doc duties, but they MUST STILL uphold EU copyright/TDM opt-outs and publish a training-data summary.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-22",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "An EU e-commerce firm wants to rely on GDPR Article 6(1)(f) Legitimate Interests to train an internal customer-service LLM on past support chats. Which combination is REQUIRED before training begins?",
+        "options":  [
+                        {
+                            "text":  "Waiting until after training completes to ask customers whether they object to having their historical chats included.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A documented 3-part Legitimate Interest Assessment (LIA), strong minimization/pseudonymization safeguards, updated notices, and an easy Art. 21 opt-out.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "A documented business-case memo from the VP of Support detailing expected customer-service latency and cost improvements.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Removing customer names while keeping order numbers so the chats qualify as fully anonymous data outside GDPR scope.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Per GDPR Art. 6(1)(f) and EDPB guidance, Legitimate Interests for AI training requires a rigorous pre-training 3-part LIA (Purpose, Necessity, Balancing), strong mitigating safeguards, transparency, and an effective Art. 21 right to object.",
+        "compId":  "II.A"
+    },
+    {
+        "id":  "aigp-hq-23",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A US consumer app collected user photos under a 2022 privacy notice promising \u0027photos are never used to train AI.\u0027 In 2026, the company quietly edits its policy and trains a commercial face-editing model on those historical photos. What enforcement remedy has the FTC repeatedly ordered in such cases?",
+        "options":  [
+                        {
+                            "text":  "Requiring the company to release the trained model under an Apache 2.0 open-source license.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Allowing the company to keep the trained model as long as it adds a future opt-out toggle for brand-new users.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Algorithmic disgorgement—forcing deletion of both the unlawfully repurposed data and any AI models trained on it, plus civil penalties.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "A mandatory 30-day EU Regulatory Sandbox review supervised by the European AI Office.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under FTC Act Section 5, retroactive deceptive privacy changes trigger **algorithmic disgorgement**—requiring destruction of models built on unlawfully obtained or repurposed personal data.",
+        "compId":  "II.B"
+    },
+    {
+        "id":  "aigp-hq-24",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A European newsroom uses an LLM to draft brief earnings-report summaries, and a senior human editor fact-checks, revises, and signs off with full editorial responsibility before publication. Under EU AI Act Article 50(4), must the article carry an \u0027AI-generated\u0027 disclosure label?",
+        "options":  [
+                        {
+                            "text":  "No—editorial summaries generated by licensed enterprise LLMs are exempt whenever distributed exclusively to paid subscribers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Yes—any news text assisted by generative AI must carry a permanent red banner regardless of human editing.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Yes—because financial earnings reports are classified as Annex III High-Risk AI systems requiring CE marking.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "No—Article 50(4) exempts public-interest text that underwent human editorial review where a person or entity holds editorial responsibility.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 50(4) requires disclosure for AI-generated text informing the public on matters of public interest UNLESS it underwent human review/editorial control with clear editorial responsibility.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-25",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "Your global enterprise wants to integrate AI governance into its existing ISO/IEC 27001 (Security) and ISO/IEC 27701 (Privacy) certification program while using a detailed operational risk playbook. Which pairing is BEST?",
+        "options":  [
+                        {
+                            "text":  "Certify the management system to ISO/IEC 42001 (harmonized Annex SL structure) while using NIST AI RMF 1.0 \u0026 ISO/IEC 42005 for risk and impact workflows.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Replace ISO/IEC 27001 entirely with ISO/IEC 42001 since AI management systems supersede cybersecurity controls.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Pursue third-party accreditation to NIST AI RMF 1.0 and use ISO/IEC 22989 as the certifiable management system.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Rely solely on the OECD AI Principles for external registrar certification and Statement of Applicability audits.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "**ISO/IEC 42001** is the certifiable AIMS standard (harmonized with ISO 27001/27701), **NIST AI RMF 1.0** provides operational risk guidance, **ISO/IEC 42005** guides AI impact assessments, and **ISO/IEC 22989** covers terminology.",
+        "compId":  "II.D"
+    },
+    {
+        "id":  "aigp-hq-26",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A European distributor imports a High-Risk AI diagnostic device manufactured by a US startup that has no European office. Before placing it on the EU market, what MUST the Importer verify under EU AI Act Article 23?",
+        "options":  [
+                        {
+                            "text":  "That the Importer has personally retrained the diagnostic neural network on European hospital records before resale.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "That the US Provider completed conformity assessment, prepared technical docs, affixed the CE mark, supplied instructions, and appointed an EU Authorized Representative.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "That the US startup completed an equivalent NIST AI RMF self-assessment prior to shipping the device to Europe.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "That the US startup carries cross-border product-liability insurance and signed a standard commercial indemnification clause.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 23 places explicit gatekeeping duties on **Importers** to verify conformity assessment, Annex IV technical docs, CE marking, instructions for use, and an appointed EU Authorized Representative.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-41",
+        "domainNum":  2,
+        "caseStudyId":  "solara",
+        "type":  "single",
+        "question":  "Under the EU AI Act, how should Solara\u0027s AI Governance Lead advise management regarding real-time facial-recognition cameras in German supermarkets to catch repeat shoplifters?",
+        "options":  [
+                        {
+                            "text":  "Block deployment—untargeted biometric tracking and private real-time facial profiling carry severe GDPR Art. 9 and EU AI Act prohibitions/restrictions.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Approve deployment under the EU AI Act Article 5 law-enforcement exception because preventing retail shoplifting is a public-safety interest.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Approve deployment immediately as Minimal Risk provided Solara places a small camera-notice sticker near the checkout lanes.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Approve deployment as long as Solara deletes facial templates every 60 days and skips conducting a GDPR Data Protection Impact Assessment.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Private retail real-time biometric tracking triggers strict GDPR Art. 9 special-category biometric bans (requiring explicit consent/narrow legal basis) and EU AI Act Art. 5/Annex III biometric rules; minor shoplifting never qualifies for the narrow judicial law-enforcement exception.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-42",
+        "domainNum":  2,
+        "caseStudyId":  "solara",
+        "type":  "single",
+        "question":  "What specific EU AI Act obligation applies to Solara\u0027s AI-generated deepfake video ads featuring a fictional spokesperson on European social media?",
+        "options":  [
+                        {
+                            "text":  "Full Annex III High-Risk conformity assessment, third-party Notified Body audit, and CE marking prior to posting the advertisement.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Clear disclosure under Article 50(4) that the video content has been artificially generated or manipulated, paired with provenance marking.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Zero disclosure obligation because the spokesperson is fictional rather than a real living celebrity or political figure.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Complete prohibition under Article 5 because commercial advertising is barred from using any synthetic video or audio characters.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 50(4) classifies AI-generated deepfake video/audio content under **Limited Risk**, requiring clear disclosure of artificial generation/manipulation and machine-readable provenance.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-43",
+        "domainNum":  2,
+        "caseStudyId":  "solara",
+        "type":  "single",
+        "question":  "When Solara\u0027s autonomous AI floor-cleaning robot injures a shopper in Munich due to a sensor-logic software defect, which legal regime MOST directly governs consumer compensation for physical harm?",
+        "options":  [
+                        {
+                            "text":  "EU Copyright Directive Article 4 governing Text and Data Mining opt-out reservations for web scraping.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "EU GDPR Article 22 automated decision-making rules governing significant legal or similarly impactful profiling effects.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Product liability laws (such as the revised EU Product Liability Directive explicitly covering software and AI system defects).",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "The Equal Credit Opportunity Act\u0027s requirement to deliver specific principal adverse-action reasons to consumers.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "BoK II.B explicitly highlights **Product Liability laws** (including the revised EU Product Liability Directive covering software/AI defects) for physical or property harm caused by defective AI products.",
+        "compId":  "II.B"
+    },
+    {
+        "id":  "aigp-hq-45",
+        "domainNum":  2,
+        "caseStudyId":  "solara",
+        "type":  "single",
+        "question":  "As Solara expands its AI-powered smart stores into South Korea, which overarching legal approach should its global compliance team expect under South Korea\u0027s AI Basic Law (cited in BoK II.C)?",
+        "options":  [
+                        {
+                            "text":  "A risk-based framework distinguishing high-impact AI, imposing transparency/labeling duties for generative AI, and requiring risk management.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Automatic adoption of US state-level Colorado Attorney General enforcement jurisdiction inside Seoul.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A purely voluntary industry self-regulation regime modeled strictly on non-binding OECD AI Principles without statutory duties.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A total prohibition on all commercial machine learning and retail robotics across South Korean territory.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "BoK v2.1 explicitly cites **South Korea\u0027s AI Basic Law** alongside the EU AI Act as a major risk-based AI statute covering high-impact AI risk management and generative AI transparency.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-46",
+        "domainNum":  2,
+        "caseStudyId":  "veridian",
+        "type":  "single",
+        "question":  "Why does Veridian\u0027s life and health insurance pricing model trigger heightened privacy obligations in BOTH France (GDPR) and California (CPRA)?",
+        "options":  [
+                        {
+                            "text":  "GDPR requires heightened consent only for public government hospitals, never for private insurance technology companies.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Fitness-tracker and health inputs constitute sensitive/special-category data requiring heightened lawful basis, DPIA/risk assessments, and opt-out/limitation rights.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Insurance pricing models are exempt from GDPR Article 9 as long as fitness data comes from a consumer smartwatch.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "California\u0027s CPRA regulates only credit-card numbers and excludes health or automated decision-making profiling data.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Health/fitness data is **special-category data** under GDPR Art. 9 and **sensitive personal information** under CPRA, triggering strict lawful basis, DPIA/Risk Assessments, and consumer limitation/opt-out rights.",
+        "compId":  "II.A"
+    },
+    {
+        "id":  "aigp-hq-49",
+        "domainNum":  2,
+        "caseStudyId":  "veridian",
+        "type":  "single",
+        "question":  "Under California\u0027s CPRA Automated Decision-Making Technology (ADMT) framework, how must Veridian respond to California applicants asking about automated underwriting?",
+        "options":  [
+                        {
+                            "text":  "Provide pre-use ADMT transparency notices, honor applicable opt-out rights, and supply meaningful information about the logic involved in decisions.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Provide notices only to applicants whose insurance premiums increase by more than 50% in a single calendar year.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Direct California residents to file a complaint with the European AI Office in Brussels instead of offering local opt-outs.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Decline all logic inquiries by citing proprietary trade secrets and process every California applicant solely via automated pricing.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "California\u0027s CPRA ADMT regime centers on pre-use transparency notices, consumer opt-out rights for covered profiling/ADMT, and the right to access meaningful information about decision logic.",
+        "compId":  "II.A"
+    },
+    {
+        "id":  "aigp-hq-56",
+        "domainNum":  2,
+        "caseStudyId":  "orbitgov",
+        "type":  "single",
+        "question":  "As an EU public-authority Deployer of a standalone Annex III High-Risk AI benefits-eligibility system, what specific registration duty applies to OrbitGov under EU AI Act Article 49?",
+        "options":  [
+                        {
+                            "text":  "Only private commercial software Providers ever register in the EU Database; public-authority Deployers are exempt.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Register the system only with the municipal IT helpdesk because public welfare agencies fall outside EU AI Act scope.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Wait until the AI system is decommissioned before submitting a historical summary to the EU Database.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Register its deployment of the High-Risk AI system in the official EU Database for High-Risk AI Systems prior to use.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Under EU AI Act Article 49(3), **public-authority Deployers** (or entities acting on their behalf) MUST register their use of Annex III High-Risk AI systems in the EU Database.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-69",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A US software company with zero European offices sells an AI resume-ranking API to a German recruiting agency that uses the scores to reject EU job seekers. Does the EU AI Act apply to the US company?",
+        "options":  [
+                        {
+                            "text":  "Yes—under Article 2 extraterritorial scope, the Act applies to non-EU providers placing AI on the EU market or whenever outputs are used in the EU.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "No—the EU AI Act applies only to entities legally incorporated and hosting GPU servers inside an EU Member State.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Only if the US company\u0027s global annual revenue exceeds EUR 500 million across European subsidiaries.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "No—only the German recruiting agency (Deployer) is subject to the Act; foreign API providers are completely exempt.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 2 applies extraterritorially to providers and deployers outside the EU whenever the AI is placed on the EU market OR its **outputs are used in the EU**.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-70",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "An EU customer invokes GDPR Article 17 (Right to Erasure) after their personal support chats were used last year to fine-tune a live corporate LLM. What is the MOST defensible governance response?",
+        "options":  [
+                        {
+                            "text":  "Replace the customer\u0027s name with an internal lookup ID in the raw database and notify the customer that full anonymization is complete.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Delete the customer from source datasets/RAG stores immediately, assess whether model weights retain extractable PII, and apply output filtering, unlearning, or retraining if needed.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Delete the entire production model immediately without assessing whether the trained weights actually memorize or expose personal data.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Reject the request outright because GDPR Article 17 contains a blanket exemption for all trained machine-learning models.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Per EDPB guidance, erase source/RAG data immediately, evaluate whether the trained model is effectively anonymous (no memorization/extraction of personal data), and apply filtering, unlearning, or retraining if extraction risk exists.",
+        "compId":  "II.A"
+    },
+    {
+        "id":  "aigp-hq-71",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A frontier AI lab trains a General-Purpose AI (GPAI) model exceeding 10^25 FLOPs of cumulative training compute. Beyond baseline Article 53 duties, which ADDITIONAL obligations apply under the EU AI Act?",
+        "options":  [
+                        {
+                            "text":  "Automatic classification as Unacceptable Risk under Article 5, requiring immediate shutdown across all EU Member States.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Mandatory transfer of the lab\u0027s proprietary model weights to the European Commission for public open-source release.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Systemic-risk duties: adversarial red-teaming, risk mitigation, AI Office incident reporting, and cybersecurity.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Exemption from EU copyright TDM opt-out rules because frontier models exceed 10^25 FLOPs of compute.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "GPAI models exceeding **10^25 FLOPs** are presumed to carry **Systemic Risk** (Art. 51/55), requiring adversarial testing, systemic-risk mitigation, serious-incident reporting to the AI Office, and robust cybersecurity.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-72",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "How does the United Kingdom\u0027s baseline AI governance model differ structurally from the European Union\u0027s EU AI Act?",
+        "options":  [
+                        {
+                            "text":  "The UK automatically enforces the EU AI Act domestically across London via post-Brexit treaty alignment.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The UK banned all High-Risk commercial AI deployments in financial services and healthcare until 2030.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The UK adopted a single horizontal AI Act with fines up to GBP 50 million and a central UK AI Office replacing the ICO.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The UK relies on existing sectoral regulators (ICO, FCA, CMA, Ofcom) applying five cross-sector principles rather than one horizontal AI statute.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Unlike the EU\u0027s horizontal statutory AI Act, the UK pursues a **pro-innovation, sector-regulator approach** empowering existing regulators (ICO, FCA, CMA, etc.) to enforce five cross-sector principles.",
+        "compId":  "II.C"
+    },
+    {
+        "id":  "aigp-hq-73",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A company wants to align its AI governance with the NIST AI RMF 1.0 and asks which trustworthy AI characteristic NIST treats as the essential foundation for all others.",
+        "options":  [
+                        {
+                            "text":  "Valid and Reliable—because an inaccurate or unreliable system cannot genuinely be safe, fair, or trustworthy.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Open-Source Weight Transparency—because proprietary models cannot satisfy NIST AI RMF governance criteria.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Compute \u0026 Environmental Efficiency—because energy-optimized models inherently reduce operational and governance risk profiles.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Mandatory External Certification—because NIST issues legally binding ISO certificates to compliant firms.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "NIST AI RMF 1.0 explicitly positions **Valid and Reliable** as the foundational characteristic upon which safety, security, fairness, privacy, and explainability depend.",
+        "compId":  "II.D"
+    },
+    {
+        "id":  "aigp-hq-74",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "Your organization is preparing for an external ISO/IEC 42001 certification audit. Which mandatory document lists which Annex A AI controls apply to your scope, their implementation status, and justifications for any exclusions?",
+        "options":  [
+                        {
+                            "text":  "The EU Declaration of Conformity.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The Statement of Applicability (SoA).",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "The NIST AI 600-1 GenAI Profile.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The Datasheet for Datasets.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Just like ISO/IEC 27001, **ISO/IEC 42001 (AIMS)** requires a **Statement of Applicability (SoA)** documenting selected Annex A controls, implementation status, and exclusion justifications.",
+        "compId":  "II.D"
+    },
+    {
+        "id":  "aigp-hq-75",
+        "domainNum":  2,
+        "type":  "single",
+        "question":  "A European graphic design firm creates a logo 100% via a single text prompt to an AI image generator with zero human artistic modification, and seeks US Copyright Office registration. What is the expected outcome under current USCO guidance?",
+        "options":  [
+                        {
+                            "text":  "Copyright will be granted as long as the firm paid for an enterprise commercial subscription to the image generator.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "US copyright law grants 50-year exclusive rights to any text prompt longer than 25 words.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Registration will be refused for purely AI-generated elements because US copyright requires sufficient human authorship.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Full copyright protection will be granted automatically to the AI model as the sole legal author of the logo.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under US Copyright Office guidance, purely AI-generated outputs without sufficient **human authorship** generally cannot be copyrighted (though human-authored selection, arrangement, or substantial edits may qualify).",
+        "compId":  "II.B"
+    },
+    {
+        "id":  "aigp-hq-105",
+        "domainNum":  2,
+        "type":  "single",
+        "rationale":  "Know the BoK v2.1 ISO trio cold: **ISO/IEC 22989** = Concepts \u0026 Terminology, **ISO/IEC 42001** = Certifiable AIMS, and **ISO/IEC 42005** = AI System Impact Assessment.",
+        "compId":  "II.D",
+        "options":  [
+                        {
+                            "text":  "ISO/IEC 42005, which complements ISO/IEC 42001 (AIMS) and ISO/IEC 22989 (terminology).",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "ISO/IEC 27001, which exclusively defines algorithmic bias metrics and counterfactual explainability.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "ISO/IEC 22989, which serves as the third-party certifiable AI System Impact Assessment audit standard.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "NIST AI RMF 1.0, which issues accredited international ISO impact-assessment certificates.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "Which ISO/IEC standard specifically provides structured guidance on planning, executing, and documenting an AI System Impact Assessment?"
+    },
+    {
+        "id":  "aigp-hq-106",
+        "domainNum":  2,
+        "type":  "single",
+        "rationale":  "**GOVERN** is cross-cutting; **MAP** frames context and stakeholders; **MEASURE** analyzes/tests risks; **MANAGE** prioritizes, treats, and monitors risks.",
+        "compId":  "II.D",
+        "options":  [
+                        {
+                            "text":  "MANAGE, which conducts initial pre-design stakeholder interviews prior to scoping the use case.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "MAP, which establishes context and risk framing under the cross-cutting GOVERN function.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "CERTIFY, which issues formal third-party NIST compliance badges to enterprise AI providers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "MEASURE, which sets enterprise corporate culture and third-party vendor governance policies.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "In the NIST AI Risk Management Framework (AI RMF 1.0), which core function frames the business context, identifies stakeholders, and anticipates socio-technical risks BEFORE building or measuring?"
+    }
+]

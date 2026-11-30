@@ -1,0 +1,899 @@
+[
+    {
+        "id":  "aigp-hq-02",
+        "domainNum":  4,
+        "caseStudyId":  "nordicfin",
+        "type":  "single",
+        "question":  "NordicFin\u0027s compliance lead argues the bank can skip an EU AI Act Fundamental Rights Impact Assessment (FRIA) because it already completed a GDPR DPIA six months ago. How should the AI Governance Lead respond?",
+        "options":  [
+                        {
+                            "text":  "A FRIA is required only after the system has operated in production for six months and generated real-world audit logs.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A FRIA is still mandatory for creditworthiness and life-insurance AI, though it can build on and complement the updated DPIA.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Private banks are exempt from FRIAs because Article 27 applies exclusively to government agencies and public authorities.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The existing DPIA legally satisfies Article 27 as long as it was signed by the Data Protection Officer within the past year.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 27 explicitly covers private deployers of creditworthiness and life/health insurance High-Risk AI. Under Art. 27(4), a FRIA must be completed **before** deployment and complements (never is replaced by) a DPIA.",
+        "compId":  "IV.B"
+    },
+    {
+        "id":  "aigp-hq-03",
+        "domainNum":  4,
+        "caseStudyId":  "nordicfin",
+        "type":  "single",
+        "question":  "German regulators challenge NordicFin\u0027s claim that its underwriters provide meaningful human oversight under GDPR Article 22 and EU AI Act Article 14. Which operational factor is MOST likely to invalidate NordicFin\u0027s oversight claim?",
+        "options":  [
+                        {
+                            "text":  "Having human underwriters review rejections rather than approvals violates the GDPR Article 22 right to equal treatment.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Allowing underwriters to view the AI\u0027s confidence score alongside applicant financial statements violates data minimization.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Requiring 55 rejection reviews per hour creates severe time pressure that induces automation bias and passive rubber-stamping.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Using a US-developed scoring model prevents European staff from legally acting as designated human oversight personnel.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Processing ~1 rejection per minute makes genuine critical review impossible, inducing **automation bias**. Regulators require realistic pacing, explainability cues, and genuine authority to override.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-06",
+        "domainNum":  4,
+        "caseStudyId":  "helios",
+        "type":  "single",
+        "question":  "ER nurses dismissing HeliosNote\u0027s sepsis alerts without reading them is an example of which human-factors failure, and what is the BEST remediation?",
+        "options":  [
+                        {
+                            "text":  "Concept drift; retrain the sepsis model quarterly on historical billing codes without altering the clinical alert threshold.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Alert fatigue and algorithmic aversion; recalibrate alert precision thresholds, reduce false positives, and redesign clinical UX.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Data leakage; prohibit nurses from viewing patient intake notes alongside HeliosNote\u0027s summary window.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Automation bias; require a second attending physician to co-sign every sepsis alert before nurses can dismiss it.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Excessive false positives erode clinician trust and cause **alert fatigue / algorithmic aversion** (the opposite trap of automation bias). Improving precision/thresholds and UX restores effective oversight.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-07",
+        "domainNum":  4,
+        "caseStudyId":  "helios",
+        "type":  "single",
+        "question":  "Helios\u0027s CTO claims that because HeliosNote was built on an open-weight model hosted in-house, Helios avoids regulatory Provider liability. Why is this assumption flawed?",
+        "options":  [
+                        {
+                            "text":  "Open-weight clinical models require direct FDA pre-market approval even when limited to non-diagnostic administrative notes.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The upstream open-weight developer retains primary regulatory accountability unless Helios retrains the base weights from scratch.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Self-hosting and integrating an open-weight model into a clinical system shifts safety guardrails, red-teaming, and Provider liability directly onto Helios.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Self-hosted hospital models fall solely under internal IRB research oversight rather than enterprise HIPAA Security Rule controls.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "BoK IV.B highlights that deploying your own proprietary or self-hosted open-weight model gives data-residency control, but shifts safety engineering, red-teaming, and direct legal/Provider liability onto YOUR organization.",
+        "compId":  "IV.B"
+    },
+    {
+        "id":  "aigp-hq-11",
+        "domainNum":  4,
+        "caseStudyId":  "apextalent",
+        "type":  "single",
+        "question":  "Which TWO contract terms in HireSense\u0027s standard SaaS agreement create the most acute privacy and compliance-drift risks for Apex Talent\u0027s French operations?",
+        "options":  [
+                        {
+                            "text":  "Providing recruiters with candidate transcripts and requiring annual password rotation for HR system administrators.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Hosting the SaaS dashboard in a browser and allowing French HR recruiters to log in using corporate single sign-on credentials.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Vendor retention of interview transcripts to retrain global models and the right to push silent model updates without advance notice.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Charging per-seat annual licensing fees and offering optional customer-support training webinars for new HR staff.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Global retraining on candidate transcripts violates GDPR purpose limitation/controller instructions, and silent model updates can invalidate prior bias audits and EU AI Act compliance overnight.",
+        "compId":  "IV.B"
+    },
+    {
+        "id":  "aigp-hq-12",
+        "domainNum":  4,
+        "caseStudyId":  "apextalent",
+        "type":  "single",
+        "question":  "Before deploying HireSense for internal employee promotion reviews in its Paris office, what specific workplace duty applies under EU AI Act Article 26(7)?",
+        "options":  [
+                        {
+                            "text":  "Deploy HireSense in shadow mode for 90 days to calibrate internal baseline accuracy before notifying local works councils.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Obtain unanimous written consent from every French employee before beginning any vendor procurement discussions.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Submit HireSense\u0027s proprietary source code directly to the French works council for line-by-line engineering review.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Inform workers\u0027 representatives and affected employees beforehand that they will be subject to the High-Risk AI system.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "EU AI Act Article 26(7) explicitly requires employers deploying High-Risk AI in the workplace to inform workers\u0027 representatives and affected workers **prior** to putting the system into use.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-34",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your organization wants to replace its current production fraud model (\u0027Champion\u0027) with a newly retrained candidate model (\u0027Challenger\u0027) without risking live customer false declines. Which deployment strategy is BEST?",
+        "options":  [
+                        {
+                            "text":  "Retire the Champion\u0027s audit logs immediately so storage costs stay flat while the Challenger initializes.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Run the Challenger in Shadow Mode on live traffic in parallel with the Champion to compare accuracy and subgroup fairness before cutover.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Disable automated fraud blocking during the first two weeks so the Challenger can learn via live online training.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Execute a 100% weekend cutover to the Challenger and monitor customer complaint calls on Monday morning.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "**Shadow Deployment (Champion/Challenger)** evaluates the new model silently on real production traffic with zero customer impact before approving a phased/canary cutover.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-35",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A retail bank\u0027s AI credit model was trained on 2022–2024 borrower data. After a sudden macroeconomic recession, borrower income and age distributions look unchanged, yet default rates for mid-income borrowers double. Which drift occurred?",
+        "options":  [
+                        {
+                            "text":  "Data (covariate) drift—the demographic distribution of incoming loan applicants shifted to a different country.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Automation bias—loan officers stopped clicking the override button during the recession.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Concept drift—the underlying real-world statistical relationship between borrower features and loan default changed.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Training data leakage—holdout test records accidentally bled into the model during 2024 feature scaling.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "When input distributions look similar but the **relationship between inputs and the target outcome** shifts (e.g., due to a recession), that is **Concept Drift**.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-36",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your HR AI monitoring dashboard shows that human recruiters overrode the AI\u0027s rejection recommendations only 0.1% of the time last quarter—down from 14% a year ago. What should Governance investigate FIRST?",
+        "options":  [
+                        {
+                            "text":  "Whether to remove human recruiters entirely since a 0.1% override rate proves the AI has achieved 99.9% legal perfection.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Whether the recruiting platform\u0027s API latency is delaying candidate scorecards during peak high-volume hiring cycles.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Whether to stop logging human override rates so the dashboard remains uncluttered.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Whether recruiters have slipped into automation bias (\u0027rubber-stamping\u0027) due to workload pressure, weak explanations, or fear of overriding.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "An abnormally **low** override rate (~0.1%) in a subjective domain like hiring is a classic red flag for **automation bias** (just as a sudden spike in overrides signals model drift/degradation).",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-37",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A High-Risk AI diagnostic device deployed in Spain suffers a malfunction causing a patient\u0027s death AND leaks 2,500 patient records externally. Which dual statutory notification clocks apply?",
+        "options":  [
+                        {
+                            "text":  "GDPR personal data breach notice to the DPA within 72 hours AND EU AI Act Article 73 serious-incident notice within 10 days (death).",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "GDPR notice within 15 days and EU AI Act notice within 90 days once an academic root-cause paper is published.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "EU AI Act Article 73 notice within 30 days, which automatically satisfies and supersedes GDPR\u0027s 72-hour breach clock.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Annual summary reporting to the European AI Office in December, provided the hospital suspends the device immediately.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Dual AI + privacy incidents in the EU require coordinating **both** GDPR Art. 33 (**72 hours** for personal data breaches) and EU AI Act Art. 73 (**10 days** for death; 2 days for widespread/critical infrastructure; 15 days general).",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-38",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A company deploys an autonomous Agentic AI customer-service bot authorized to look up orders, email customers, and issue refunds. What runtime governance control BEST limits blast radius if an indirect prompt injection hits the bot?",
+        "options":  [
+                        {
+                            "text":  "Granting the agent full ERP administrator credentials so security alerts are not triggered by permission errors.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Bounded autonomy: least-privilege API scopes, hard refund dollar caps requiring HITL approval above threshold, and an instant kill switch.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Disabling agent action logs to reduce cloud storage spend during peak holiday traffic.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Reinforcing the system prompt with stricter refusal instructions and adding a secondary LLM to screen incoming customer emails.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Prompt instructions alone can be bypassed by prompt injection; **Bounded Autonomy** enforces hard technical limits (least privilege, dollar caps + HITL gates, allow-lists, and kill switches).",
+        "compId":  "IV.A"
+    },
+    {
+        "id":  "aigp-hq-40",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your organization is permanently retiring a High-Risk AI credit model after four years in production. Which decommissioning plan properly balances Legal retention and Privacy minimization?",
+        "options":  [
+                        {
+                            "text":  "Archive the retired model weights and anonymized customer feature tables in an internal analytics lake for future product R\u0026D.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Retain the production API in read-only shadow mode for 24 months so risk analysts can benchmark the replacement credit model.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Purge all historical Model Cards, technical documentation, and decision logs immediately to satisfy GDPR storage limitation.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Revoke live endpoints/API keys, update the AI Inventory to Retired, archive required tech docs/logs for statutory retention, and purge unnecessary raw PII.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Responsible **Decommissioning** kills Zombie Model endpoints, archives mandatory statutory artifacts (e.g., 10-yr provider docs / \u003e=6-mo deployer logs) securely, purges unnecessary raw PII, and updates the AI Inventory.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-44",
+        "domainNum":  4,
+        "caseStudyId":  "solara",
+        "type":  "single",
+        "question":  "Following the Munich robot injury, what should Solara do FIRST from an operational AI governance and incident-response standpoint?",
+        "options":  [
+                        {
+                            "text":  "Quietly push an untested software patch overnight to all German stores without documenting the root cause or notifying safety authorities.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Keep all 200 store robots operating normally until the annual ISO/IEC 42001 surveillance audit reviews the incident log.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Erase the robot\u0027s onboard camera and sensor logs immediately so personal shopper images are removed before investigation.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Immediately suspend/deactivate the affected robot fleet via emergency fallback, preserve telemetry logs, and assess statutory safety/AI incident reporting.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "In any physical safety AI incident, immediate **containment/deactivation** comes FIRST, followed by preserving forensic logs and evaluating statutory safety/EU AI Act Art. 73 serious-incident reporting.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-47",
+        "domainNum":  4,
+        "caseStudyId":  "veridian",
+        "type":  "single",
+        "question":  "Veridian\u0027s French compliance team completed its EU AI Act Article 27 FRIA but has not shared the results externally. What mandatory step are they missing prior to launch?",
+        "options":  [
+                        {
+                            "text":  "Filing the FRIA exclusively with the US Federal Trade Commission before launching insurance policies in France.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Holding the FRIA internally for five years and submitting it only if a French court issues a subpoena.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Notifying the relevant French National Market Surveillance Authority of the completed FRIA results using the official template.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Publishing every French policyholder\u0027s raw fitness-tracker records alongside the FRIA on Veridian\u0027s public homepage.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under EU AI Act Article 27(3), deployers subject to FRIA (including private life/health insurance deployers) must **notify the National Market Surveillance Authority** of the FRIA results upon completion.",
+        "compId":  "IV.B"
+    },
+    {
+        "id":  "aigp-hq-50",
+        "domainNum":  4,
+        "caseStudyId":  "veridian",
+        "type":  "single",
+        "question":  "If California passes stricter rules banning certain fitness-tracker underwriting features while France still permits them with explicit consent, which BoK IV.C deployment capability allows Veridian to stay compliant without shutting down globally?",
+        "options":  [
+                        {
+                            "text":  "Standardizing on the French underwriting model globally while adding a California opt-in checkbox during online checkout.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Implementing policy and technical controls to localize (or selectively deactivate specific features/models by jurisdiction) based on regional legal requirements.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Running a single identical global model everywhere and absorbing California civil penalties as an ordinary cost of doing business.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Turning off all global underwriting servers permanently whenever any single state or country updates its AI regulations.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "BoK IV.C specifically tests creating and implementing policies and controls to **deactivate or localize** an AI system as necessary due to jurisdictional regulatory requirements or performance issues.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-51",
+        "domainNum":  4,
+        "caseStudyId":  "kestrel",
+        "type":  "single",
+        "question":  "Embedding confidential M\u0026A deal rooms and HR disciplinary memos into a single shared RAG vector database without document-level permissions creates which PRIMARY risk?",
+        "options":  [
+                        {
+                            "text":  "Product liability—unstructured internal documents trigger physical-defect liability under the EU Product Liability Directive.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Training-data overfitting—vector databases permanently bake M\u0026A secrets into the upstream cloud vendor\u0027s base LLM weights.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Broken authorization—the internal LLM will retrieve and summarize restricted M\u0026A and HR records for unauthorized staff unless source ACLs are enforced.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Concept drift—combining HR and M\u0026A documents causes the embedding model to forget basic English grammar within 30 days.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "RAG vector stores MUST enforce source document **Access Control Lists (ACLs)** at retrieval time; otherwise, the LLM leaks privileged M\u0026A and HR chunks to unauthorized employees.",
+        "compId":  "IV.A"
+    },
+    {
+        "id":  "aigp-hq-55",
+        "domainNum":  4,
+        "caseStudyId":  "orbitgov",
+        "type":  "single",
+        "question":  "Investigators focusing only on AI-flagged neighborhoods—and feeding those resulting fraud reports straight back into monthly retraining—illustrates which post-deployment failure?",
+        "options":  [
+                        {
+                            "text":  "Federated learning—multiple neighborhoods are collaboratively training separate local fraud models without sharing data.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Model inversion—citizens are reconstructing confidential investigator notes from public municipal budgets.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "A self-reinforcing feedback loop that amplifies historical enforcement bias and distorts future retraining data.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Data minimization—narrowing investigations to specific zip codes reduces the volume of personal data collected overall.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "When an AI\u0027s own biased outputs dictate where investigators look—and those skewed findings become next month\u0027s training labels—a **self-reinforcing feedback loop** magnifies bias over time.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-57",
+        "domainNum":  4,
+        "caseStudyId":  "orbitgov",
+        "type":  "single",
+        "question":  "Suspending citizens\u0027 welfare benefits via a brief portal message with no explanation or appeal path violates which TWO core legal and governance principles?",
+        "options":  [
+                        {
+                            "text":  "GDPR Article 22 safeguards (right to explanation, human intervention, and contestability) and EU AI Act transparency/fundamental-rights protections.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "US HIPAA Business Associate Agreement rules and California CPRA behavioral-advertising cookie banners.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "EU Copyright Directive TDM opt-out rules and ISO/IEC 22989 technical vocabulary definitions.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "EU AI Act Article 50 generative-content disclosure duties and ISO/IEC 42001 internal management-review cadence rules.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Suspending public benefits carries major legal/significant effects; failing to provide clear notice, explanation, and accessible human appeal violates **GDPR Art. 22** and **EU AI Act** fundamental-rights safeguards.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-58",
+        "domainNum":  4,
+        "caseStudyId":  "orbitgov",
+        "type":  "single",
+        "question":  "OrbitGov decides to suspend and permanently retire the flawed fraud model. How long must OrbitGov (as an EU High-Risk Deployer) retain the system\u0027s automatically generated operational logs at a minimum?",
+        "options":  [
+                        {
+                            "text":  "Exactly 30 days after decommissioning, at which point GDPR storage limitation mandates purging operational logs.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "At least 6 months (unless applicable EU or national public-sector law requires a longer retention period).",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Only until the next annual internal audit closes, provided no citizen appeal remains open at retirement.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "At least 10 years from market placement, matching the Provider technical documentation retention obligation.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under EU AI Act Article 26(6), Deployers must keep automatically generated High-Risk AI logs under their control for **at least 6 months** (whereas Providers retain Annex IV technical docs for 10 years).",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-88",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A SaaS vendor refuses to share its AI Bill of Materials (AI BOM), sub-processor list, or bias-testing summary for a High-Risk HR screening tool, citing \u0027trade secrets.\u0027 What should Governance do?",
+        "options":  [
+                        {
+                            "text":  "Proceed with a limited pilot while relying on the vendor\u0027s standard commercial indemnification clause to cover bias claims.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Accept the vendor\u0027s SOC 2 Type II report in lieu of an AI BOM and bias summary since trade-secret claims limit disclosure.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Approve the tool under a Minimal Risk classification so no vendor documentation is required.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Withhold approval—trade-secret claims cannot waive High-Risk compliance evidence or shift statutory Deployer liability.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Vendor secrecy never absolves a Deployer of statutory duties (EU AI Act Art. 26, GDPR, EEOC, NYC LL 144); Governance must require NDA-protected compliance evidence or reject the vendor.",
+        "compId":  "IV.B"
+    },
+    {
+        "id":  "aigp-hq-89",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your engineering team proposes using Continuous (Online) Learning so a High-Risk insurance pricing model automatically updates its weights every night on live customer data with no human gate. Why should Governance reject this?",
+        "options":  [
+                        {
+                            "text":  "Ungoverned online learning risks overnight bias drift, live data poisoning, loss of audit reproducibility, and unapproved substantial modifications.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Continuous learning eliminates concept drift automatically, shifting oversight focus exclusively to API uptime monitoring.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Online learning is technically incapable of processing new customer data after initial deployment.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "EU AI Act Article 15 mandates periodic online retraining to prevent accuracy degradation in High-Risk financial models.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "High-Risk AI requires **controlled, gated batch retraining** (or pre-determined change-control boundaries + Shadow validation) rather than ungoverned live online weight updates.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-90",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A retail chain expands its US desktop fraud-detection model into Southeast Asia where 92% of customers shop on mobile phones using local e-wallets. Fraud false positives spike on Day 1. Which drift occurred?",
+        "options":  [
+                        {
+                            "text":  "Model inversion—mobile e-wallet providers reconstructed the US training data.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Data (covariate) drift—live input distributions (devices, payments, region) diverged from the US training set.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Automation bias—Southeast Asian shoppers clicked checkout buttons too quickly.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Concept drift—the definition of credit-card fraud in the United States changed overnight.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Launching a model into a new region/demographic where **input feature distributions** differ markedly from training data is classic **Data (Covariate) Drift**.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-91",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Six months after deploying an internal HR RAG assistant, employees receive outdated 2024 parental-leave answers even though the LLM weights never changed. What is the MOST likely root cause?",
+        "options":  [
+                        {
+                            "text":  "Model extraction—an external attacker altered the company\u0027s internal HR benefits handbook.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Data poisoning—employees intentionally clicked thumbs-down on accurate 2026 answers.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "RAG knowledge-base staleness—superseded 2024 policy PDFs remained in the vector index without re-indexing.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Overfitting—the base LLM memorized 2024 HR policies during public internet pre-training.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Production RAG systems require ongoing **Knowledge-Base Lifecycle Management**—expiring outdated documents, re-indexing updated policies, and keeping ACLs synchronized.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-92",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A customer-facing support chatbot hallucinates a nonexistent \u002790-day unconditional cash refund\u0027 policy, and a customer sues when the company refuses to honor it. What governance principle applies?",
+        "options":  [
+                        {
+                            "text":  "A prominent disclaimer stating \u0027AI outputs are informational and non-binding\u0027 generally shields the firm from refund claims.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Liability transfers exclusively to the cloud provider hosting the underlying foundation-model API.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Liability rests primarily with the upstream foundation-model vendor whose base weights produced the hallucinated refund terms.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "The deploying company is directly liable for negligent misrepresentations by its chatbot—requiring strict RAG grounding, output guardrails, and policy verification.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "Real-world legal rulings confirm that organizations are legally responsible for misrepresentations made by their deployed chatbots—making grounding, guardrails, and escalation vital.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-93",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your company discovers during post-deployment monitoring that its High-Risk AI lending tool caused algorithmic discrimination in Colorado. What statutory action is required under the Colorado AI Act?",
+        "options":  [
+                        {
+                            "text":  "Notify the Colorado Attorney General (and for developers, notify known deployers) without unreasonable delay and no later than 90 days.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Fix the model quietly in staging and withhold disclosure unless a consumer files a formal lawsuit in state court.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Report the finding solely to the European AI Office within 72 hours under GDPR Article 33.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Defer external disclosure until the next annual bias audit cycle so remediation results can be published alongside the finding.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Under the **Colorado AI Act**, discovering actual algorithmic discrimination in a High-Risk AI system triggers mandatory notification to the **Colorado Attorney General within 90 days**.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-94",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A product team wants to expand an existing low-risk internal IT helpdesk chatbot so it ALSO automatically screens external job applicants for engineering roles. How should Governance treat this request?",
+        "options":  [
+                        {
+                            "text":  "Allow launch immediately and schedule an informal bias check 12 months later during routine maintenance.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Treat it as a Material Change elevating the system to High-Risk, triggering fresh impact assessments and sign-off.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Keep the system classified as Limited Risk because it originally launched as an internal helpdesk chatbot.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Approve it as a minor prompt update since the underlying LLM weights and cloud hosting infrastructure remain unchanged.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Risk classification depends on **intended purpose and impact**, not the underlying LLM—expanding a helpdesk bot to screen job applicants is a **Material Change / Substantial Modification**.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-95",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Your organization\u0027s third-party customer-support LLM API suddenly exhibits a 250% jump in false refusals (\u0027I cannot answer that\u0027) on routine billing questions despite zero internal code changes. What monitoring KPI caught this, and what is the likely cause?",
+        "options":  [
+                        {
+                            "text":  "Hardware CPU telemetry caught an expired TLS certificate on the company\u0027s internal billing database.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Data-minimization audits caught excess PII inside the customer\u0027s web browser cache.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Behavioral drift KPIs caught a silent upstream vendor guardrail or weight swap, highlighting change-notice SLAs.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Training-loss curves caught overfitting caused by employees submitting too many routine billing questions.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "GenAI post-deployment monitoring must track **behavioral KPIs** (refusal rates, groundedness, latency, sentiment) to detect silent upstream vendor filter or weight updates.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-96",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Which human oversight model is MOST appropriate for a real-time cybersecurity AI that blocks 40,000 malicious DDoS packets per second in under 5 milliseconds?",
+        "options":  [
+                        {
+                            "text":  "Human-in-the-Loop (HITL)—requiring a human analyst to click Approve manually before every single packet is blocked.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "External consumer voting—asking website visitors to approve or deny each blocked network packet.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Human-in-the-Loop (HITL) pre-approval—queuing flagged traffic packets for analyst sign-off before firewall rules execute.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Human-on-the-Loop (HOTL)—autonomous execution within strict guardrails while analysts monitor live dashboards and can override or pause rules.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "**Human-on-the-Loop (HOTL)** fits ultra-high-speed operational AI (cyber defense, real-time fraud) where per-event HITL is physically impossible but live monitoring and rapid override remain essential.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-97",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "During a routine cloud security sweep, IT discovers an old v1 AI credit-scoring API that Product \u0027stopped using\u0027 18 months ago—still running unpatched and connected to a production customer database. What governance gap caused this \u0027Zombie Model\u0027?",
+        "options":  [
+                        {
+                            "text":  "Lack of a formal AI Decommissioning Checklist enforcing endpoint/credential revocation, integration removal, and AI Inventory retirement.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Failure to rotate the v1 model\u0027s training dataset under GDPR data-minimization and periodic retraining schedules.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Lack of automated concept-drift alerting on the v1 scoring pipeline to detect declining prediction accuracy over time.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Using a federated governance model instead of a purely decentralized startup governance structure.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Formal **AI Decommissioning (Sunset) Governance** prevents unpatched **Zombie Models** by systematically revoking live endpoints, API keys, and downstream links while updating the AI Inventory.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-98",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "Why should an organization run cross-functional AI Incident Tabletop Exercises BEFORE a major production failure occurs?",
+        "options":  [
+                        {
+                            "text":  "To replace continuous automated drift monitoring with a single annual 2-hour conference-room meeting.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "To rehearse kill-switch authority, test GDPR 72h and EU AI Act reporting handoffs, and expose unclear cross-team escalation.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "To satisfy annual ISO/IEC 42001 supplier-audit documentation requirements without disrupting production model uptime.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "To prove to regulators that the company\u0027s AI models are mathematically incapable of ever failing in production.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "Cross-functional **AI Incident Tabletop Exercises** validate kill-switch authority, statutory reporting clocks, and external communication plans before real crisis pressure hits.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-99",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "After resolving a prompt-injection data leak in one customer-service AI app, what post-incident action delivers the HIGHEST long-term governance value across the company\u0027s other 15 AI apps?",
+        "options":  [
+                        {
+                            "text":  "Delete the post-incident report after 7 days so Internal Audit does not see past vulnerabilities.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Discipline the frontline support analyst who reported the bug and disable the internal feedback channel.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Conduct a blameless root-cause review, convert the exploit into a permanent regression red-team test, and update enterprise guardrails, DDQs, and training.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Patch the affected application\u0027s prompt filter immediately and archive the incident ticket under standard SecOps closure.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "rationale":  "High-maturity post-incident reviews turn every failure into **systemic enterprise hardening**: permanent regression red-team tests, updated guardrails/DDQs, and shared lessons learned.",
+        "compId":  "IV.C"
+    },
+    {
+        "id":  "aigp-hq-100",
+        "domainNum":  4,
+        "type":  "single",
+        "question":  "A healthcare network wants to evaluate a newly proposed AI diagnostic assistant. It must balance fast clinical deployment against strict rules that patient MRI scans can NEVER leave hospital premises. Which deployment model is MOST appropriate?",
+        "options":  [
+                        {
+                            "text":  "Public multi-tenant consumer cloud API using standard click-through terms of service to minimize setup time.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Launching the validated model across all clinics immediately while relying on retrospective monthly chart audits for safety.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Uploading raw MRI scans to a public crowd-sourcing platform for continuous online retraining.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "On-premise or hospital-edge deployment with strict local access controls, pre-deployment subgroup validation, and clinician HITL oversight.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "rationale":  "BoK IV.A/IV.C balance deployment architecture with privacy/residency constraints: **On-Premise / Edge** keeps sensitive MRI data strictly inside hospital boundaries, paired with subgroup validation and HITL oversight.",
+        "compId":  "IV.A"
+    },
+    {
+        "id":  "aigp-hq-107",
+        "domainNum":  4,
+        "type":  "single",
+        "rationale":  "**RAG** keeps answers grounded in live, access-controlled policies without retraining weights, reduces hallucinations, and makes updates or deletions instantaneous.",
+        "compId":  "IV.A",
+        "options":  [
+                        {
+                            "text":  "Full monthly fine-tuning of a 70B foundation model on raw employee emails and historical benefit claims.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Deploying an autonomous Agentic AI with full write access to the corporate payroll and benefits database.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Retrieval-Augmented Generation (RAG) over an access-controlled document library using a zero-retention LLM.",
+                            "isCorrect":  true
+                        },
+                        {
+                            "text":  "Allowing staff to paste updated HR PDFs into a free public consumer chatbot for instant Q\u0026A summaries.",
+                            "isCorrect":  false
+                        }
+                    ],
+        "question":  "An enterprise wants an internal assistant that answers employee questions from HR benefit PDFs updated every month, while ensuring employee data is never baked into model weights. Which pattern fits BEST?"
+    },
+    {
+        "id":  "aigp-hq-108",
+        "domainNum":  4,
+        "type":  "single",
+        "rationale":  "**Edge / On-Premise** hosting minimizes latency and guarantees strict local data residency when sensitive clinical data cannot leave the premises.",
+        "compId":  "IV.A",
+        "options":  [
+                        {
+                            "text":  "Using a consumer browser extension connected to a free public multimodal chatbot over hospital Wi-Fi.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Multi-tenant public cloud SaaS hosting in an overseas region with standard 30-day prompt logging enabled.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Batching patient surgical scans overnight to a third-party data-labeling vendor for manual cloud review.",
+                            "isCorrect":  false
+                        },
+                        {
+                            "text":  "Edge or On-Premise deployment running directly on local hospital hardware with zero external transmission.",
+                            "isCorrect":  true
+                        }
+                    ],
+        "question":  "A surgical robot requires sub-50ms AI image analysis inside an operating room where raw patient scans are strictly prohibited from leaving the hospital building. Which hosting option is BEST?"
+    }
+]
