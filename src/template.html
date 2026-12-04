@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <title>InfoSec Studio v8.0 — Unofficial AI Governance Study Studio &amp; Practice Exam Simulator (IAPP AIGP&reg; BoK v2.1)</title>
+  <!-- True Zero-CDN Offline Build: Pre-Compiled Tailwind CSS (0 external network requests) -->
+  <style id="compiled-tailwind">
+/*__INJECT_COMPILED_TAILWIND__*/
+  </style>
+  <style>
+    html { scroll-behavior: smooth; color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0d1117;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    html:not(.dark) body { background: #dff2ff; }
+    /* Sleek theme-aware scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.38); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.62); }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); }
+    .dark ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+    #spaceCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 0; pointer-events: none; transition: opacity 0.45s ease;
+    }
+    body.exam-focus-mode #spaceCanvas { display: none !important; }
+    #appShell { position: relative; z-index: 10; }
+
+    .studio-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .dark .studio-header {
+      background: rgba(12, 17, 26, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hdr-nav {
+      background: rgba(226, 232, 240, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+    .dark .hdr-nav {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .hdr-btn {
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: #1e293b;
+    }
+    .hdr-btn:hover { background: #f1f5f9; border-color: #0284c7; }
+    .dark .hdr-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #f1f5f9;
+    }
+    .dark .hdr-btn:hover { background: rgba(51, 65, 85, 0.95); border-color: rgba(56, 189, 248, 0.75); }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.14);
+    }
+    .dark .glass-card {
+      background: rgba(18, 22, 30, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.55);
+    }
+    .nav-pill.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .step-pill.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(14, 165, 233, 0.6);
+      color: #0369a1;
+    }
+    .dark .step-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+    .comp-item.active {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+    .dark .comp-item.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    /* Click-to-Define Plain-English Glossary Terms */
+    .gloss-term {
+      display: inline;
+      padding: 0 1px;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      border-bottom: 1.5px dotted rgba(14, 165, 233, 0.78);
+      cursor: help;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      border-radius: 3px;
+    }
+    .gloss-term:hover {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+    .dark .gloss-term:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+    /* Testing-Center Right-Click Strikethrough & AIGP Decision Qualifier Highlight */
+    .opt-struck {
+      opacity: 0.44;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+    .qual-pill {
+      display: inline-block;
+      padding: 0 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.22);
+      border-bottom: 1.5px solid rgba(245, 158, 11, 0.75);
+      color: #b45309;
+      font-weight: 800;
+    }
+    .dark .qual-pill {
+      background: rgba(251, 191, 36, 0.18);
+      border-bottom-color: rgba(252, 211, 77, 0.72);
+      color: #fde68a;
+    }
+    /* Slide-Over Cram Sheet & Glossary Drawer */
+    #cramDrawer {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    #cramDrawer.open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    #cramDrawerPanel {
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cramDrawer.open #cramDrawerPanel {
+      transform: translateX(0);
+    }
+    /* Scenic Sanctuary View (V) */
+    body.scenic-mode #appShell {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    body.scenic-mode #toast { bottom: 4.5rem; }
+    #appShell { transition: opacity 0.35s ease; }
+    /* High-Contrast Accessibility Mode */
+    body.high-contrast .glass-card {
+      background: #ffffff !important;
+      border: 2px solid #0f172a !important;
+      backdrop-filter: none !important;
+    }
+    .dark body.high-contrast .glass-card,
+    html.dark body.high-contrast .glass-card {
+      background: #050811 !important;
+      border: 2px solid #7dd3fc !important;
+      backdrop-filter: none !important;
+    }
+    /* Welcome Hub Interactive Cat & Barn Owl SVG Animations */
+    @keyframes welcomeOwlRoll {
+      0%, 10%   { transform: rotate(0deg); }
+      28%       { transform: rotate(42deg); }
+      46%, 54%  { transform: rotate(0deg); }
+      72%       { transform: rotate(-42deg); }
+      90%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes welcomeOwlRollFast {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(62deg); }
+      50%  { transform: rotate(0deg); }
+      75%  { transform: rotate(-62deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes welcomeCatTailSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(9deg); }
+    }
+    @keyframes welcomeCatPetBounce {
+      0%, 100% { transform: translate(0, 0); }
+      25%      { transform: translate(5px, -3.5px); }
+      50%      { transform: translate(-4px, -2px); }
+      75%      { transform: translate(4px, -3.5px); }
+    }
+    @keyframes welcomeHeartFloat {
+      0%   { opacity: 0; transform: translateY(4px) scale(0.7); }
+      25%  { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.15); }
+    }
+    @keyframes welcomeHootRing {
+      0%   { opacity: 0.7; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    .welcome-owl-head { transform-box: fill-box; transform-origin: 50% 62%; animation: welcomeOwlRoll 6.5s ease-in-out infinite; }
+    .welcome-owl-group.owl-spin-now .welcome-owl-head { animation: welcomeOwlRollFast 1.8s ease-in-out 1; }
+    .welcome-cat-tail { transform-box: fill-box; transform-origin: 85% 20%; animation: welcomeCatTailSway 3.6s ease-in-out infinite; }
+    .welcome-cat-group.cat-pet-active { animation: welcomeCatPetBounce 1.1s ease-in-out infinite; }
+    .welcome-cat-group .cat-eyes-happy { display: none; }
+    .welcome-cat-group.cat-pet-active .cat-eyes-normal { display: none; }
+    .welcome-cat-group.cat-pet-active .cat-eyes-happy { display: block; }
+    .welcome-cat-group.cat-pet-active .welcome-cat-heart { animation: welcomeHeartFloat 1.15s ease-out infinite; }
+    .welcome-owl-group .owl-hoot-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .welcome-owl-group.owl-spin-now .owl-hoot-ring { animation: welcomeHootRing 1.1s ease-out 2; }
+    html:not(.dark) #welcomeHeaderBanner { background: linear-gradient(145deg, #27323f 0%, #374352 55%, #4a5159 100%); border-bottom-color: rgba(24, 24, 27, 0.12); }
+    html:not(.dark) #welcomeCompanionsSvg { background: #dce3ea; border-color: rgba(255, 255, 255, 0.28); }
+    /* WCAG Keyboard Skip Link & Reduced-Motion Respect */
+    .skip-link {
+      position: fixed; top: -64px; left: 12px; z-index: 60;
+      padding: 8px 14px; border-radius: 10px; background: #0284c7; color: #ffffff;
+      font-size: 12px; font-weight: 700; transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 12px; outline: 2px solid #7dd3fc; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-owl-head, .welcome-cat-tail, .animate-pulse, .vo-eq span { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    /* Mentor Voiceover Live Equalizer Bars */
+    .vo-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .vo-eq span { width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; opacity: 0.78; transition: height 0.2s ease; }
+    @keyframes voEqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+    .vo-eq.vo-eq-on span:nth-child(1) { animation: voEqBounce 0.72s ease-in-out infinite; }
+    .vo-eq.vo-eq-on span:nth-child(2) { animation: voEqBounce 0.56s ease-in-out 0.16s infinite; }
+    .vo-eq.vo-eq-on span:nth-child(3) { animation: voEqBounce 0.68s ease-in-out 0.30s infinite; }
+    /* Clean Print / Save PDF Diagnostic Report */
+    @media print {
+      #spaceCanvas, header, footer, #cramDrawer, #glossPopover, #legalModal, #welcomeModal, #scenicExitPill, #toast, #voiceoverBar, #examLobby, #examActiveBox, #examBackLobbyBtn, #examSendMissedBtn, #examPrintBtn {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .glass-card { background: #ffffff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 dark:text-slate-100">
+  <a href="#mainContentAnchor" class="skip-link">Skip to main content</a>
+  <!-- Living Rainy Night / Happy Sunny Day Alpine Lake & Railway Canvas -->
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+
+  <div id="appShell" class="min-h-screen flex flex-col">
+    <!-- ULTRA-CLEAN TOP HEADER -->
+    <header class="studio-header sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+        <!-- Brand (Never Truncates — InfoSec Studio Shield Family) -->
+        <button type="button" id="openWelcomeBtn" title="Open InfoSec Studio v8.0 Intro Screen" class="flex items-center gap-2.5 shrink-0 text-left hover:opacity-90 transition">
+          <div class="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-zinc-50 dark:text-zinc-950 shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-2 whitespace-nowrap">
+            <span class="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">InfoSec Studio</span>
+            <span class="hidden sm:inline font-mono text-[10px] font-medium text-zinc-400 dark:text-zinc-500">v8.0</span>
+          </div>
+        </button>
+
+        <!-- 3 Calm Mode Tabs -->
+        <nav class="hdr-nav flex items-center p-1 rounded-xl gap-1">
+          <button type="button" id="tabLearn" class="nav-pill active px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Learn</button>
+          <button type="button" id="tabPractice" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-200 transition">Practice</button>
+          <button type="button" id="tabExam" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-200 transition">Exam Sim</button>
+        </nav>
+
+        <!-- Essential Controls + Quiet Study Extras -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="cramBtn" title="Open 1-Page AIGP Cram Sheet &amp; Plain-English Glossary" class="hdr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold transition">
+            Cram Sheet
+          </button>
+          <button type="button" id="pomoBtn" title="Click to Start/Pause 25-Min Focus Sprint (Right-click to reset)" class="hdr-btn hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold transition">
+            <span id="pomoDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+            <span id="pomoLbl">25:00</span>
+          </button>
+          <div class="relative inline-flex items-center">
+            <button type="button" id="rainAudioBtn" title="Toggle Ambient Rain / Birdsong" class="hdr-btn px-2.5 py-1.5 rounded-l-xl text-xs font-semibold transition inline-flex items-center gap-1.5">
+              <span id="rainAudioLabel">Rain</span>
+            </button>
+            <button type="button" id="audioMixBtn" title="Audio Volume &amp; Soft Lo-Fi Piano" class="hdr-btn border-l-0 px-1.5 py-1.5 rounded-r-xl text-xs transition" aria-label="Audio Mixer">
+              &#9662;
+            </button>
+            <div id="audioMixPopover" class="hidden absolute right-0 top-11 w-68 glass-card rounded-2xl p-4 space-y-3 z-50 text-xs shadow-2xl">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-800 dark:text-slate-100">Soundscape &amp; Focus</span>
+                <span id="audioVolPct" class="font-mono text-[11px] text-sky-600 dark:text-sky-300">72%</span>
+              </div>
+              <div class="space-y-1">
+                <label for="audioVolSlider" class="text-[11px] text-slate-500 dark:text-slate-400">Master Volume (Rain / Breeze)</label>
+                <input id="audioVolSlider" type="range" min="10" max="100" value="72" class="w-full accent-sky-600 cursor-pointer" />
+              </div>
+              <label class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-white/10 cursor-pointer">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Warm Lo-Fi Ambient Pad</span>
+                <input id="audioPadToggle" type="checkbox" checked class="w-4 h-4 accent-sky-600" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Companion &amp; Prop SFX</span>
+                <input id="audioSfxToggle" type="checkbox" checked class="w-4 h-4 accent-sky-600" />
+              </label>
+              <div class="pt-2 border-t border-slate-200 dark:border-white/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-slate-700 dark:text-slate-200">Focus Sprint Cycle</span>
+                  <div class="inline-flex rounded-lg border border-slate-300 dark:border-white/15 overflow-hidden text-[10px] font-mono font-bold">
+                    <button type="button" id="pomoMode25" class="px-2 py-1 bg-sky-600 text-white">25/5</button>
+                    <button type="button" id="pomoMode50" class="px-2 py-1 text-slate-600 dark:text-slate-300">50/10</button>
+                  </div>
+                </div>
+                <label class="flex items-center justify-between cursor-pointer">
+                  <span class="text-slate-600 dark:text-slate-300">Auto-Scenic Break on finish</span>
+                  <input id="autoScenicToggle" type="checkbox" checked class="w-4 h-4 accent-sky-600" />
+                </label>
+                <label class="flex items-center justify-between cursor-pointer">
+                  <span class="text-slate-600 dark:text-slate-300">High-Contrast Mode</span>
+                  <input id="highContrastToggle" type="checkbox" class="w-4 h-4 accent-sky-600" />
+                </label>
+              </div>
+              <div class="pt-2 border-t border-slate-200 dark:border-white/10 space-y-1.5">
+                <button type="button" id="scenicBtn" class="w-full py-1.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition">Scenic Sanctuary View (V)</button>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center">Click Cat, Owl, Tea Mug, Lantern, Train or Sky!</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="themeBtn" title="Switch Rainy Night / Happy Sunny Day" class="hdr-btn p-2 rounded-xl text-amber-500 dark:text-amber-300 transition">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </button>
+          <button type="button" id="resetBtn" title="Reset Progress" class="hdr-btn px-2.5 py-1.5 rounded-xl hover:border-rose-400 text-xs font-semibold hover:text-rose-400 transition">Reset</button>
+        </div>
+      </div>
+      <div class="h-[2.5px] w-full bg-slate-200/70 dark:bg-white/[0.06]">
+        <div id="courseProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         MODE 1: GUIDED HANDS-ON COURSE (BEGINNER-FIRST STUDY GUIDE)
+         ============================================================ -->
+    <div id="mainContentAnchor" tabindex="-1"></div>
+    <main id="viewLearn" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Slim Course Outline Rail -->
+      <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-3xl p-4 space-y-4 lg:sticky lg:top-20">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Official BoK v2.1 Path</div>
+            <div class="text-sm font-extrabold">13 Competencies</div>
+          </div>
+          <span id="courseDonePill" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">0 / 13</span>
+        </div>
+
+        <button type="button" id="toggleOrientationBtn" class="w-full px-3 py-2 rounded-xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/15 text-left text-xs font-bold text-sky-700 dark:text-sky-300 flex items-center justify-between transition">
+          <span>New to AIGP? Exam Blueprint</span>
+          <span class="font-mono text-[10px]">2 min</span>
+        </button>
+
+        <div id="courseOutline" class="space-y-3 max-h-[62vh] overflow-y-auto pr-1"></div>
+
+        <div class="pt-2 border-t border-slate-200/80 dark:border-white/10 px-1 space-y-2">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="openLawTriageQuickBtn" class="px-2.5 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 transition text-center">AI Law Triage</button>
+            <button type="button" id="openLifecycleQuickBtn" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 transition text-center">Lifecycle Map</button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span>Dotted words = click to define</span>
+            <button type="button" id="openGlossaryQuickBtn" class="font-bold text-sky-600 dark:text-sky-400 hover:underline">A–Z Glossary</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Focused Interactive Lesson Canvas -->
+      <section class="lg:col-span-8 xl:col-span-9 glass-card rounded-3xl overflow-hidden flex flex-col">
+        <!-- Optional Collapsible Beginner Exam Orientation Banner -->
+        <div id="orientationBanner" class="hidden px-6 sm:px-9 py-5 bg-sky-500/[0.08] border-b border-sky-500/20 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Beginner Orientation · How the AIGP Exam Works</div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">A Straightforward, Practical AI Governance Exam</h2>
+            </div>
+            <button type="button" id="closeOrientationBtn" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-white/40 dark:hover:bg-white/10 transition">Hide</button>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            Unlike adaptive security exams, the IAPP AIGP (BoK v2.1) is a <strong>straightforward, linear (non-CAT)</strong> exam: <strong>100 multiple-choice &amp; case-study questions</strong> (85 scored + 15 unscored pretest, ~30% scenario/case-study) in <strong>165 minutes</strong>, including an optional <strong>15-minute break</strong> (<strong>Part 1 locks permanently</strong> once you start the break). Passing score: <strong>300 on a 100–500 scale</strong> (no guessing penalty). <strong>Six v2.1 additions covered here:</strong> (1) &ldquo;AI model&rdquo; &rarr; &ldquo;AI system&rdquo;; (2) Data governance, IP policies &amp; AUPs in TPRM; (3) Expanded GDPR transparency, lawful basis &amp; ADM; (4) South Korea&rsquo;s AI Basic Act &amp; U.S. federal/state AI laws; (5) ISO/IEC 42005 added; (6) Agentic AI architectures.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10">
+              <div class="font-extrabold text-sky-700 dark:text-sky-300">Step 1 · Learn</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">Work through all 13 BoK v2.1 guides, hands-on demos, and 3-question mastery checks.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-300">Step 2 · Practice</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">Drill domain scenarios and 7 realistic case studies with instant rationales. Right-click options to strike out.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10">
+              <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Step 3 · Exam Sim</div>
+              <div class="text-slate-600 dark:text-slate-300 mt-0.5">Take a timed linear 20-Q or full 100-Q mock scored on the official 100–500 IAPP scale.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Header + 4-Step Pill Stepper -->
+        <div class="px-6 sm:px-9 py-5 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="lessonDomainTag" class="text-xs font-mono font-bold text-sky-600 dark:text-cyan-400">Domain I · 4–6 Qs on Exam</span>
+            <div class="flex items-center gap-2">
+              <span id="lessonReadTime" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">~6 min read</span>
+              <span id="lessonStatusTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">In Progress</span>
+            </div>
+          </div>
+          <div>
+            <h1 id="lessonTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">I.A · What AI Is &amp; Why It Needs Governance</h1>
+            <p id="lessonOneLiner" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed"></p>
+          </div>
+          <div id="lessonStepper" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
+        </div>
+
+        <!-- Inline Air-Gapped Mentor Narrative Voiceover & Domain Audio Briefing Player -->
+        <div id="voiceoverBar" class="px-6 sm:px-9 py-3.5 bg-gradient-to-r from-sky-500/[0.06] via-indigo-500/[0.04] to-emerald-500/[0.05] border-b border-slate-200/80 dark:border-white/[0.08] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" id="voPlayBtn" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-sm transition shrink-0">
+                <span id="voEqBars" class="vo-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span id="voPlayLbl">Listen</span>
+              </button>
+              <div class="inline-flex items-center rounded-xl border border-slate-200/90 dark:border-white/10 bg-white/75 dark:bg-white/[0.04] overflow-hidden shrink-0">
+                <button type="button" id="voPrevBtn" title="Previous part" aria-label="Previous voiceover part" class="px-2 py-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition">&laquo;</button>
+                <button type="button" id="voNextBtn" title="Next part" aria-label="Next voiceover part" class="px-2 py-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 border-l border-slate-200/80 dark:border-white/10 transition">&raquo;</button>
+                <button type="button" id="voStopBtn" title="Stop voiceover" aria-label="Stop voiceover" class="px-2 py-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-white/10 border-l border-slate-200/80 dark:border-white/10 transition">&#9632;</button>
+              </div>
+              <div class="min-w-0">
+                <div id="voTitle" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">I.A Mentor Walkthrough</div>
+                <div id="voMeta" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">~2.5 min walkthrough &middot; 4 chapters</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-200/70 dark:bg-white/[0.07] border border-slate-200/80 dark:border-white/10">
+                <button type="button" id="voModeLessonBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white">I.A Guide</button>
+                <button type="button" id="voModeDomainBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300">Domain I Overview</button>
+              </div>
+              <span id="voPrivacyBadge" title="Uses only built-in local OS voices (zero external TTS servers or network calls)" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Offline Local Voice</span>
+            </div>
+          </div>
+
+          <div class="h-1 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
+            <div id="voProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+
+          <div id="voChapterPills" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="voTranscriptToggle" class="px-2.5 py-1 rounded-lg border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 font-bold text-sky-700 dark:text-sky-300 transition">Follow-Along Transcript</button>
+              <select id="voRateSel" aria-label="Voiceover playback speed" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/15 bg-white/85 dark:bg-slate-900 text-[11px] font-mono font-bold text-slate-700 dark:text-slate-200">
+                <option value="0.85">0.85&times;</option>
+                <option value="1" selected>1.0&times;</option>
+                <option value="1.15">1.15&times;</option>
+                <option value="1.3">1.3&times;</option>
+              </select>
+              <select id="voVoiceSel" aria-label="Local offline voice" class="max-w-[170px] px-2 py-1 rounded-lg border border-slate-200 dark:border-white/15 bg-white/85 dark:bg-slate-900 text-[11px] font-semibold text-slate-700 dark:text-slate-200"></select>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-300">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold" title="Automatically soften background Rain / Breeze while the mentor speaks">
+                <input id="voDuckToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-sky-600" />
+                <span>Duck Rain</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold" title="Automatically continue to the next competency walkthrough when finished">
+                <input id="voAutoNextToggle" type="checkbox" class="w-3.5 h-3.5 accent-sky-600" />
+                <span>Auto-Next</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="voTranscriptBox" class="hidden pt-2 border-t border-slate-200/80 dark:border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span>Live Mentor Transcript &middot; Click any paragraph to jump</span>
+              <span>100% Offline</span>
+            </div>
+            <div id="voTranscriptList" aria-live="polite" class="max-h-60 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Active Step Body -->
+        <div id="lessonBody" class="px-6 sm:px-9 py-7 sm:py-8 min-h-[420px] space-y-6"></div>
+
+        <!-- Calm Linear Navigation Footer -->
+        <div class="px-6 sm:px-9 py-4 bg-slate-50/80 dark:bg-white/[0.025] border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3">
+          <button type="button" id="lessonBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/10 text-xs sm:text-sm font-bold transition">&larr; Back</button>
+          <button type="button" id="lessonNextBtn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-sky-600/25 transition">Continue &rarr;</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         MODE 2: FOCUSED STUDY / PRACTICE MODE (+ .JSON PACK LOADER)
+         ============================================================ -->
+    <main id="viewPractice" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-4">
+      <!-- Compact 4-Domain Live Mastery Strip -->
+      <section id="pracMasteryStrip" class="glass-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3"></section>
+
+      <!-- Smart Filter & Study Controls Bar -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="pracDomainSel" aria-label="Filter by BoK Domain" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-slate-900 text-xs font-bold">
+              <option value="ALL">All 4 BoK Domains</option>
+              <option value="1">Domain I: Foundations</option>
+              <option value="2">Domain II: Laws &amp; Standards</option>
+              <option value="3">Domain III: AI Development</option>
+              <option value="4">Domain IV: AI Deployment</option>
+            </select>
+            <select id="pracCompSel" aria-label="Filter by Competency" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-slate-900 text-xs font-bold">
+              <option value="ALL">All 13 Competencies</option>
+            </select>
+            <span id="pracCounter" class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 px-1">1 / 108</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label title="Highlight decisive judgment words (FIRST, BEST, PRIMARY, NOT, BEFORE) in question stems" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200 text-xs font-semibold cursor-pointer select-none">
+              <input id="pracQualToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-sky-600" />
+              <span>Qualifiers</span>
+            </label>
+            <label title="Automatically reveal answer and rationale as soon as you click an option" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] text-xs font-semibold cursor-pointer select-none">
+              <input id="pracInstantToggle" type="checkbox" class="w-3.5 h-3.5 accent-sky-600" />
+              <span>Instant Check</span>
+            </label>
+            <button type="button" id="pracShuffleBtn" title="Shuffle current practice queue" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] hover:border-sky-400 text-xs font-bold transition">Shuffle</button>
+            <button type="button" id="pracLawTriageBtn" title="Open interactive EU AI Act & Global AI Law Triage Workbench" class="px-2.5 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition">Law Triage</button>
+            <button type="button" id="pracLifecycleBtn" title="Open interactive AI Lifecycle & Governance Artifact Mapper" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition">Lifecycle</button>
+            <label class="px-3 py-1.5 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold cursor-pointer transition">
+              + Load .json Pack
+              <input id="packFileInput" type="file" accept=".json" multiple class="hidden" />
+            </label>
+            <span id="pracScorePill" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-bold">0%</span>
+          </div>
+        </div>
+
+        <!-- Smart Queue Pills -->
+        <div id="pracFilterBar" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70 dark:border-white/[0.08]"></div>
+      </section>
+
+      <section id="pracCard" class="glass-card rounded-3xl p-6 sm:p-9 space-y-6"></section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="pracPrevBtn" class="px-4 py-2.5 rounded-xl glass-card text-xs sm:text-sm font-bold hover:border-sky-400 transition">&larr; Previous</button>
+        <span class="hidden md:inline text-[11px] text-slate-500 dark:text-slate-400">Keys: A–D / 1–4 select · Enter check/next · &larr;&rarr; move · F flag · Right-click strike</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="pracCheckBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition">Check Answer</button>
+          <button type="button" id="pracNextBtn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow transition">Next &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         MODE 3: CLEAN LINEAR TIMED IAPP AIGP EXAM SIM (300/500 PASS)
+         ============================================================ -->
+    <main id="viewExam" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+      <!-- Exam Lobby -->
+      <section id="examLobby" class="glass-card rounded-3xl p-7 sm:p-10 space-y-7">
+        <div class="text-center space-y-3">
+          <div class="inline-flex px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25">Linear IAPP AIGP BoK v2.1 Exam Simulator</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Timed AIGP Mock Exam</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">Mirrors the linear (non-CAT) IAPP AIGP exam structure and scoring scale (<strong>100–500, 300 required to pass</strong>). Case studies stay grouped consecutively just like test day. Move freely between questions, flag items, right-click to strike out, and get a full domain + rationale review when finished.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <button type="button" id="startQuickExamBtn" class="p-5 rounded-2xl border border-slate-300 dark:border-white/15 bg-white/75 dark:bg-white/[0.04] hover:border-sky-500 text-left transition space-y-1">
+            <div class="text-[10px] font-mono font-bold uppercase text-sky-600 dark:text-sky-400">Sprint Check</div>
+            <div class="font-extrabold text-base">20 Questions</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">35 minutes · Weighted BoK v2.1 sample</div>
+          </button>
+          <button type="button" id="startHalfExamBtn" class="p-5 rounded-2xl border border-slate-300 dark:border-white/15 bg-white/75 dark:bg-white/[0.04] hover:border-sky-500 text-left transition space-y-1">
+            <div class="text-[10px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Mid-Length Mock</div>
+            <div class="font-extrabold text-base">50 Questions</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">85 minutes · Grouped case studies</div>
+          </button>
+          <button type="button" id="startFullExamBtn" class="p-5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-left shadow-lg shadow-sky-600/25 transition space-y-1">
+            <div class="text-[10px] font-mono font-bold uppercase text-sky-100">Official Simulation</div>
+            <div class="font-extrabold text-base">100 Questions</div>
+            <div class="text-xs text-sky-100">165 minutes · 300/500 passing bar</div>
+          </button>
+        </div>
+
+        <!-- Recent Exam Attempt History -->
+        <div id="examHistoryBox" class="hidden pt-5 border-t border-slate-200/80 dark:border-white/10 space-y-3"></div>
+      </section>
+
+      <!-- Active Linear Exam Shell -->
+      <section id="examActiveBox" class="hidden glass-card rounded-3xl overflow-hidden">
+        <!-- Testing-Center Top Bar -->
+        <div class="px-5 sm:px-6 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-3 font-mono">
+            <span class="hidden sm:inline px-2 py-0.5 rounded bg-white/10 text-[10px] font-sans font-bold text-slate-200">Unofficial AIGP Practice Exam</span>
+            <span id="examProgLbl" class="font-bold">Q 1 / 20</span>
+            <span id="examAnsCountLbl" class="text-slate-300">0 answered</span>
+            <span id="examFlagCountLbl" class="text-amber-300 hidden">0 flagged</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="examTimerLbl" class="font-mono font-extrabold text-sm text-cyan-300 px-2.5 py-1 rounded-lg bg-white/10">35:00</span>
+            <button type="button" id="examPauseBtn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold transition">Pause</button>
+            <button type="button" id="examNavToggleBtn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold transition">Navigator</button>
+            <button type="button" id="examFinishBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold transition">Submit</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Question Navigator Grid -->
+        <div id="examNavPanel" class="hidden px-5 sm:px-6 py-4 bg-slate-100/95 dark:bg-[#0f1522] border-b border-slate-200 dark:border-white/10 space-y-3"></div>
+
+        <!-- Inline Submit Confirmation Banner -->
+        <div id="examSubmitConfirm" class="hidden px-5 sm:px-6 py-4 bg-amber-500/15 border-b border-amber-500/35 flex flex-wrap items-center justify-between gap-3 text-xs"></div>
+
+        <!-- Pause Curtain -->
+        <div id="examPauseOverlay" class="hidden p-12 text-center space-y-4">
+          <div class="text-xs font-mono font-bold uppercase text-sky-600 dark:text-cyan-400">Exam Paused</div>
+          <h3 class="text-xl font-extrabold">Timer paused — question hidden</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Take a quick breather and resume whenever you are ready.</p>
+          <button type="button" id="examResumeBtn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">Resume Exam</button>
+        </div>
+
+        <!-- Active Question Body -->
+        <div id="examQBody" class="p-6 sm:p-9 space-y-6"></div>
+
+        <!-- Linear Navigation Footer -->
+        <div class="px-5 sm:px-6 py-4 bg-slate-50/80 dark:bg-white/[0.025] border-t border-slate-200/80 dark:border-white/10 flex flex-wrap justify-between items-center gap-2">
+          <button type="button" id="examPrevBtn" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-bold hover:border-sky-400 transition">&larr; Previous</button>
+          <span class="hidden md:inline text-[11px] text-slate-400">Keys: A–D / 1–4 pick · &larr;&rarr; move · F flag · G navigator · Right-click strike</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="examFlagBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-bold hover:border-amber-400 transition">&#9734; Flag</button>
+            <button type="button" id="examNextBtn" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Next &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Post-Exam Score Report + Question-by-Question Review -->
+      <section id="examResultBox" class="hidden space-y-5"></section>
+    </main>
+
+    <footer class="mt-auto py-3 px-4 text-center text-[11px] text-slate-600 dark:text-slate-400 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span><strong>InfoSec Studio v8.0</strong> — Unofficial AI Governance study studio aligned to IAPP AIGP&reg; BoK v2.1 (not affiliated with IAPP&reg; or Pearson VUE&reg; &middot; provided AS-IS).</span>
+      <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">Air-Gapped · 0 External Requests</span>
+      <button type="button" id="footerWelcomeBtn" class="font-bold text-sky-600 dark:text-sky-400 hover:underline">Intro Screen</button>
+      <button type="button" id="openLegalBtn" class="font-bold text-sky-600 dark:text-sky-400 hover:underline">Legal, Ethics &amp; Privacy</button>
+      <button type="button" id="footerScenicBtn" class="font-bold text-slate-500 dark:text-slate-300 hover:underline">Scenic View (V)</button>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       WELCOME HUB / INTRO SCREEN (ILLUSTRATED CAT & BARN OWL)
+       ============================================================ -->
+  <div id="welcomeModal" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-[6px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="bg-[#f8fafc] dark:bg-[#14171d]/95 text-slate-900 dark:text-slate-100 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-300/80 dark:border-white/15 my-auto">
+      <!-- Illustrated Rooftop Header featuring Interactive Black Cat & Barn Owl -->
+      <div id="welcomeHeaderBanner" class="relative overflow-hidden bg-gradient-to-br from-[#12151b] via-[#1a1f28] to-[#111419] text-white border-b border-white/10 shrink-0 transition-colors duration-300">
+        <button type="button" id="welcomeCloseBtn" title="Close Welcome Screen (Esc)" aria-label="Close Welcome Screen" class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center text-base font-bold transition">&times;</button>
+        <div class="relative px-5 sm:px-8 pt-6 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-xl z-10">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-bold tracking-wider uppercase text-slate-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              InfoSec Studio &middot; v8.0 &middot; AI Governance
+            </div>
+            <h2 id="welcomeTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Welcome to InfoSec Studio v8.0 &mdash; AI Governance</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              An independent, air-gapped AI governance course, hands-on practice studio, and linear 100&ndash;500 mock exam simulator built under the InfoSec Studio family to take even a brand-new learner cleanly through the unofficial IAPP AIGP&reg; BoK v2.1.
+            </p>
+          </div>
+
+          <!-- Interactive Mini Rooftop Vignette: Black Cat + Barn Owl -->
+          <div class="shrink-0 self-center sm:self-end flex flex-col items-center">
+            <svg id="welcomeCompanionsSvg" viewBox="0 0 240 112" class="w-60 sm:w-64 h-28 rounded-2xl border border-white/15 bg-[#0f1217]/90 shadow-inner select-none" role="img" aria-label="Interactive black cat and barn owl">
+              <defs>
+                <linearGradient id="wNightGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0d13"/><stop offset="55%" stop-color="#131822"/><stop offset="100%" stop-color="#1b212d"/></linearGradient>
+                <linearGradient id="wDayGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8cadb"/><stop offset="52%" stop-color="#dce2e6"/><stop offset="100%" stop-color="#f2e8da"/></linearGradient>
+                <radialGradient id="wMoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.34"/><stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.10"/><stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/></radialGradient>
+                <radialGradient id="wSunGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff8e6" stop-opacity="0.92"/><stop offset="35%" stop-color="#f7dfb4" stop-opacity="0.36"/><stop offset="100%" stop-color="#f7dfb4" stop-opacity="0"/></radialGradient>
+                <radialGradient id="wLantern" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f5ca8a" stop-opacity="0.44"/><stop offset="55%" stop-color="#e2a864" stop-opacity="0.13"/><stop offset="100%" stop-color="#e2a864" stop-opacity="0"/></radialGradient>
+                <linearGradient id="wCatFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d2230"/><stop offset="50%" stop-color="#0c0f16"/><stop offset="100%" stop-color="#050609"/></linearGradient>
+                <linearGradient id="wOwlWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfa670"/><stop offset="60%" stop-color="#9c7b55"/><stop offset="100%" stop-color="#695749"/></linearGradient>
+              </defs>
+              <g id="welcomeNightSky">
+                <rect width="240" height="112" fill="url(#wNightGrad)"/>
+                <path d="M0 94 L0 64 L20 64 L20 72 L38 72 L38 56 L58 56 L58 76 L86 76 L86 60 L108 60 L108 78 L138 78 L138 52 L162 52 L162 72 L192 72 L192 62 L218 62 L218 70 L240 70 L240 94 Z" fill="#10141d" opacity="0.86"/>
+                <g fill="#ebd09e" fill-opacity="0.42"><rect x="44" y="62" width="3" height="4"/><rect x="50" y="68" width="3" height="4"/><rect x="92" y="66" width="3" height="4"/><rect x="144" y="58" width="3" height="4"/><rect x="151" y="65" width="3" height="4"/><rect x="198" y="67" width="3" height="4"/></g>
+                <circle cx="122" cy="24" r="28" fill="url(#wMoon)"/><circle cx="122" cy="24" r="8.2" fill="#e6ecf5" fill-opacity="0.44"/>
+                <g stroke="#cbd5e1" stroke-opacity="0.18" stroke-width="0.95" stroke-linecap="round"><line x1="20" y1="6" x2="15" y2="22"/><line x1="54" y1="10" x2="49" y2="28"/><line x1="92" y1="4" x2="87" y2="20"/><line x1="146" y1="8" x2="141" y2="24"/><line x1="186" y1="4" x2="181" y2="20"/><line x1="220" y1="12" x2="215" y2="29"/></g>
+              </g>
+              <g id="welcomeDaySky" style="display:none">
+                <rect width="240" height="112" fill="url(#wDayGrad)"/>
+                <circle cx="126" cy="26" r="38" fill="url(#wSunGlow)"/><circle cx="126" cy="26" r="9.5" fill="#fffaf0" fill-opacity="0.88"/>
+                <path d="M0 94 Q52 66 112 78 T240 68 L240 94 Z" fill="#9eb0c2" fill-opacity="0.45"/>
+                <path d="M0 94 L0 72 L24 72 L24 78 L46 78 L46 65 L68 65 L68 80 L102 80 L102 68 L128 68 L128 82 L160 82 L160 66 L190 66 L190 76 L240 76 L240 94 Z" fill="#c7c1b6" fill-opacity="0.72"/>
+                <g fill="#ffffff" fill-opacity="0.58"><ellipse cx="48" cy="24" rx="22" ry="5.5"/><ellipse cx="192" cy="22" rx="20" ry="5"/></g>
+              </g>
+              <g id="welcomeNightProps">
+                <path d="M 108 18 Q 172 52 242 30" fill="none" stroke="#2c3340" stroke-width="1.4"/>
+                <circle cx="136" cy="32" r="9" fill="url(#wLantern)"/><circle cx="136" cy="32" r="2" fill="#f5d59c"/>
+                <circle cx="218" cy="36" r="9" fill="url(#wLantern)"/><circle cx="218" cy="36" r="2" fill="#f5d59c"/>
+                <rect x="0" y="94" width="114" height="18" fill="#090b0f"/><rect x="0" y="94" width="114" height="1.5" fill="#323947"/>
+                <circle cx="72" cy="77" r="36" fill="url(#wLantern)"/>
+                <rect x="86" y="75" width="13" height="19" rx="2" fill="#181c24"/><rect x="88.5" y="78" width="8" height="12" rx="1" fill="#f5d59c" fill-opacity="0.90"/>
+                <polygon points="84,75 92.5,68 101,75" fill="#232938"/>
+              </g>
+              <g id="welcomeDayProps" style="display:none">
+                <path d="M 108 18 Q 172 52 242 30" fill="none" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.3"/>
+                <rect x="0" y="94" width="114" height="18" fill="#a89782"/><rect x="0" y="94" width="114" height="2" fill="#e8dfd3"/>
+                <path d="M 94 84 Q 91 74 96 66" fill="none" stroke="#5f7363" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="90.5" cy="75" rx="3.4" ry="1.6" transform="rotate(-28 90.5 75)" fill="#788f7c"/>
+                <ellipse cx="97.5" cy="72" rx="3.4" ry="1.6" transform="rotate(24 97.5 72)" fill="#697f6d"/>
+                <polygon points="88.5,83.5 99.5,83.5 97.5,94 90.5,94" fill="#d6cec2"/><rect x="87.5" y="82" width="13" height="2.2" rx="1" fill="#e7e1d7"/>
+              </g>
+              <g id="welcomeCatGroup" class="welcome-cat-group cursor-pointer" title="Click to pet the black cat!">
+                <path class="welcome-cat-heart" opacity="0" d="M 48 42 C 45 38 41 41 44 45 L 48 48 L 52 45 C 55 41 51 38 48 42 Z" fill="#f8c48a"/>
+                <path class="welcome-cat-heart" opacity="0" style="animation-delay:0.35s" d="M 62 38 C 59.5 35 56.5 37.5 59 40.5 L 62 43 L 65 40.5 C 67.5 37.5 64.5 35 62 38 Z" fill="#fde68a"/>
+                <path class="welcome-cat-tail" d="M 38 89 Q 20 88 23 68 Q 25 58 32 57" fill="none" stroke="#080a10" stroke-width="4.4" stroke-linecap="round"/>
+                <path class="welcome-cat-tail" d="M 38 89 Q 20 88 23 68 Q 25 58 32 57" fill="none" stroke="#cbd5e1" stroke-opacity="0.32" stroke-width="0.95" stroke-linecap="round"/>
+                <ellipse cx="49" cy="80" rx="13.5" ry="14.5" fill="url(#wCatFur)" stroke="#e2e8f0" stroke-opacity="0.30" stroke-width="0.95"/>
+                <ellipse cx="45" cy="92.5" rx="4.2" ry="2.4" fill="#0c0f16"/><ellipse cx="55.5" cy="92.5" rx="4.2" ry="2.4" fill="#0c0f16"/>
+                <path d="M 42 70.5 Q 52 74.5 61 70.5" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="55" cy="72.8" r="2.1" fill="#fbbf24" stroke="#92400e" stroke-width="0.5"/>
+                <circle cx="52" cy="61" r="9.6" fill="url(#wCatFur)" stroke="#e2e8f0" stroke-opacity="0.34" stroke-width="0.95"/>
+                <polygon points="43.5,56 41,44.5 49.5,52.5" fill="#0c0f16" stroke="#e2e8f0" stroke-opacity="0.30" stroke-width="0.8"/>
+                <polygon points="54.2,52.5 61.5,44.5 60.5,57" fill="#0c0f16" stroke="#e2e8f0" stroke-opacity="0.30" stroke-width="0.8"/>
+                <polygon points="51.1,63.2 52.9,63.2 52,64.4" fill="#fda4af" fill-opacity="0.85"/>
+                <g class="cat-eyes-normal">
+                  <ellipse cx="48.2" cy="60.2" rx="2.35" ry="1.75" fill="#fbbf24"/><ellipse cx="55.8" cy="60.2" rx="2.35" ry="1.75" fill="#fbbf24"/>
+                  <ellipse cx="48.2" cy="60.2" rx="0.6" ry="1.5" fill="#050608"/><ellipse cx="55.8" cy="60.2" rx="0.6" ry="1.5" fill="#050608"/>
+                  <circle cx="47.4" cy="59.5" r="0.55" fill="#ffffff"/><circle cx="55.0" cy="59.5" r="0.55" fill="#ffffff"/>
+                </g>
+                <g class="cat-eyes-happy" fill="none" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round">
+                  <path d="M 45.8 61 Q 48.2 58.0 50.6 61"/><path d="M 53.4 61 Q 55.8 58.0 58.2 61"/>
+                </g>
+              </g>
+              <g id="welcomeOwlGroup" class="welcome-owl-group cursor-pointer" transform="translate(178, 86)" title="Click the barn owl to roll its head!">
+                <rect x="-22" y="3" width="44" height="4.5" rx="2" fill="#272d39"/><rect x="-3.5" y="7.5" width="7" height="22" fill="#181c24"/>
+                <circle class="owl-hoot-ring" cx="0" cy="-35" r="10" fill="none" stroke="#e2e8f0" stroke-width="1.3"/>
+                <circle cx="0" cy="-21" r="30" fill="url(#wMoon)"/>
+                <polygon points="-4,0 -8.5,11 2.5,0" fill="#8b765e"/>
+                <ellipse cx="0" cy="-16.5" rx="12" ry="16" fill="#f7f5ef"/>
+                <ellipse cx="-9.8" cy="-15.5" rx="4.9" ry="13" transform="rotate(8 -9.8 -15.5)" fill="url(#wOwlWing)"/>
+                <ellipse cx="9.8" cy="-15.5" rx="4.9" ry="13" transform="rotate(-8 9.8 -15.5)" fill="url(#wOwlWing)"/>
+                <g class="welcome-owl-head">
+                  <ellipse cx="0" cy="-33" rx="11.2" ry="9.8" fill="#c49e6c"/>
+                  <path d="M 0 -25.2 C -7.6 -26.8 -10.2 -33.2 -8.0 -37.8 C -6.2 -41.2 -1.4 -39.8 0 -36.6 C 1.4 -39.8 6.2 -41.2 8.0 -37.8 C 10.2 -33.2 7.6 -26.8 0 -25.2 Z" fill="#fcfaf5" stroke="#8a623c" stroke-width="1.35"/>
+                  <ellipse cx="-3.8" cy="-33.4" rx="2.2" ry="2.45" fill="#07090e"/><ellipse cx="3.8" cy="-33.4" rx="2.2" ry="2.45" fill="#07090e"/>
+                  <circle cx="-4.5" cy="-34.2" r="0.72" fill="#ffffff"/><circle cx="3.1" cy="-34.2" r="0.72" fill="#ffffff"/>
+                  <polygon points="-1.5,-30.8 1.5,-30.8 0,-26.8" fill="#dfd0b8" stroke="#8a755d" stroke-width="0.65"/>
+                </g>
+              </g>
+            </svg>
+            <span id="welcomeCompanionHint" class="text-[10px] font-mono text-slate-400 mt-1.5">Click the cat to pet &middot; Click the barn owl to roll &amp; hoot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Welcome Content Body -->
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm">
+
+        <!-- What This Is & Why I Made It -->
+        <div class="rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-amber-300">What This Is &amp; Why I Made It</div>
+          <p class="text-xs sm:text-[13.5px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Breaking into AI governance shouldn&rsquo;t require sifting through scattered statutes and dense legal jargon. Unlike adaptive security exams, the IAPP AIGP is a <strong class="text-slate-900 dark:text-white">straightforward, linear (non-CAT)</strong> exam (100 questions, 165 minutes, 100&ndash;500 scale, 300 to pass) testing practical governance judgment across EU AI Act, GDPR, NIST AI RMF, and ISO/IEC 42001. I built <strong class="text-slate-900 dark:text-white">InfoSec Studio v8.0</strong> from scratch as an independent, strictly air-gapped, CSP-hardened study studio to take even a brand-new learner from plain-English foundations and hands-on labs straight into realistic timed mock exams.
+          </p>
+        </div>
+
+        <!-- Mode Selection Cards -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Choose Your Mode</h3>
+            <span id="welcomeBankSummary" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">13 BoK v2.1 Study Guides &middot; 108 Original Synthetic Items</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- 1. Guided Study Guide -->
+            <div class="rounded-2xl p-4 sm:p-5 border border-zinc-900/10 dark:border-white/10 bg-white dark:bg-white/[0.03] flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"><span class="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>1. Study Guide</span>
+                  <span class="text-[10px] font-mono font-medium uppercase px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0 whitespace-nowrap">Start Here</span>
+                </div>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Beginner-first walkthrough of all <strong class="text-zinc-900 dark:text-zinc-100">13 BoK v2.1 competencies</strong> with zero fluff.
+                </p>
+                <ul class="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 pt-0.5">
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">13 Interactive Labs:</strong> Hands-on EU AI Act, Proxy Bias, Release Gate &amp; Drift labs.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">Instant Definitions:</strong> 80 dotted click-to-define glossary terms, Top 12 Decision Rules &amp; 21-Day Sprint.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">39 Mastery Checks:</strong> Verify every competency before moving forward.</span></li>
+                </ul>
+              </div>
+              <button type="button" id="welcomeStartLearnBtn" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                <span>Start Study Guide</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- 2. Practice Mode -->
+            <div class="rounded-2xl p-4 sm:p-5 border border-zinc-900/10 dark:border-white/10 bg-white dark:bg-white/[0.03] flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>2. Practice Mode</span>
+                  <span class="text-[10px] font-mono font-medium uppercase px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0 whitespace-nowrap">108 Qs</span>
+                </div>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Calm lo-fi drilling across all <strong class="text-zinc-900 dark:text-zinc-100">4 AIGP domains</strong> &amp; 7 fictional company case studies.
+                </p>
+                <ul class="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 pt-0.5">
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">Smart Queues:</strong> Target Blind Spots, Missed, Flagged, or Case Studies with Instant Check.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">AI Law Triage:</strong> Interactive EU AI Act, Art. 25, FRIA &amp; global law workbench.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">Cozy Sanctuary:</strong> 4-layer rain/breeze soundscape + interactive black cat &amp; barn owl.</span></li>
+                </ul>
+              </div>
+              <div class="space-y-1.5">
+                <button type="button" id="welcomeStartPracticeBtn" class="w-full py-2.5 px-4 rounded-xl border border-zinc-900/15 dark:border-white/15 bg-zinc-900/[0.06] hover:bg-zinc-900/[0.11] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] text-zinc-900 dark:text-zinc-100 text-xs font-semibold transition flex items-center justify-center gap-2">
+                  <span>Open Practice Mode</span>
+                  <span>&rarr;</span>
+                </button>
+                <button type="button" id="welcomeOpenTriageBtn" class="w-full text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
+                  Or open EU AI Act Law Triage&hellip;
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Linear Mock Exam -->
+            <div class="rounded-2xl p-4 sm:p-5 border border-zinc-900/10 dark:border-white/10 bg-white dark:bg-white/[0.03] flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"><span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>3. Mock Exam</span>
+                  <span class="text-[10px] font-mono font-medium uppercase px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 shrink-0 whitespace-nowrap">300 / 500</span>
+                </div>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Timed, distraction-free <strong class="text-zinc-900 dark:text-zinc-100">linear IAPP exam simulation</strong> on the 100&ndash;500 scale.
+                </p>
+                <ul class="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 pt-0.5">
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">3 Linear Presets:</strong> 20-Q Sprint (35m), 50-Q Mid (85m), or Full 100-Q (165m).</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">Test-Day Ergonomics:</strong> Grouped case studies, Navigator Grid, flags &amp; pause curtain.</span></li>
+                  <li class="flex items-start gap-2"><span class="text-zinc-400">&bull;</span><span><strong class="text-zinc-800 dark:text-zinc-200">Full Debrief:</strong> 4-domain score bars, Readiness Sparkline &amp; printable PDF report.</span></li>
+                </ul>
+              </div>
+              <div class="space-y-1.5">
+                <button type="button" id="welcomeStartExamBtn" class="w-full py-2.5 px-4 rounded-xl border border-zinc-900/15 dark:border-white/15 bg-zinc-900/[0.06] hover:bg-zinc-900/[0.11] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] text-zinc-900 dark:text-zinc-100 text-xs font-semibold transition flex items-center justify-center gap-2">
+                  <span>Open Mock Exam Lobby</span>
+                  <span>&rarr;</span>
+                </button>
+                <button type="button" id="welcomeOpenLifecycleBtn" class="w-full text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
+                  Or open 5-Stage Lifecycle Map&hellip;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal, Trademark, Synthetic Content & Air-Gapped Privacy Notice -->
+        <div class="rounded-2xl bg-zinc-900/[0.03] dark:bg-black/30 border border-zinc-900/[0.08] dark:border-white/10 p-4 space-y-1.5 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <div class="font-semibold uppercase tracking-widest text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+            Legal, Trademark, Synthetic Content &amp; Air-Gapped Privacy Notice
+          </div>
+          <p><strong>Trademark &amp; Non-Affiliation (Nominative Use Only):</strong> IAPP&reg; and AIGP&reg; are registered trademarks of the International Association of Privacy Professionals, Inc. (IAPP). Pearson VUE&reg; is a registered trademark of Pearson Education, Inc. InfoSec Studio v8.0 (AI Governance Edition) is an independent, unofficial educational project and is <strong>not</strong> affiliated with, endorsed by, sponsored by, or approved by IAPP or Pearson VUE.</p>
+          <p><strong>100% Original Synthetic Content (Zero Exam Dumps):</strong> All 13 study guides, interactive labs, 7 fictional company case studies, and 108 scenarios are 100% original, vendor-neutral synthetic educational items aligned with publicly published AI governance principles and the IAPP Certification Candidate Handbook &amp; NDA Policy. Zero real, recalled, or proprietary exam items are included.</p>
+          <p><strong>No Warranty &amp; Limitation of Liability:</strong> Provided &ldquo;AS IS&rdquo; under the MIT License without warranty of any kind. Practice scores and triage workbenches do not guarantee official exam outcomes and do not constitute legal, regulatory, or compliance advice.</p>
+          <p><strong>True Air-Gapped Local-First Privacy (Browser CSP Enforced):</strong> All progress, flags, confidence ratings, notes, and backups stay strictly in your browser&rsquo;s <code>localStorage</code> under a strict <code>default-src 'none'; connect-src 'none'</code> Content-Security-Policy with <strong>0 external HTTP requests</strong>, <strong>0 cookies</strong>, and <strong>0 analytics</strong> (GDPR/CCPA-clean by design).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENIC SANCTUARY FLOATING EXIT PILL -->
+  <div id="scenicExitPill" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-card rounded-full px-4 py-2 flex items-center gap-3 text-xs shadow-2xl">
+    <span id="scenicStatusTxt" class="font-semibold text-slate-700 dark:text-slate-200">Scenic Sanctuary — click the Cat, Owl, or sky</span>
+    <button type="button" id="scenicExitBtn" class="px-3 py-1 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold transition">Exit Scenic (V)</button>
+  </div>
+
+  <!-- LEGAL, TRADEMARK, SECURITY, ETHICS & PRIVACY MODAL -->
+  <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-5 text-xs sm:text-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Compliance, Security, Ethics &amp; Privacy Disclosures</div>
+          <h2 id="legalModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Legal, Security &amp; Air-Gap Attestation</h2>
+        </div>
+        <button type="button" id="legalCloseBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-bold hover:bg-slate-100 dark:hover:bg-white/10 transition">Close</button>
+      </div>
+
+      <!-- Active Browser-Enforced Security Posture Strip -->
+      <div class="flex flex-wrap gap-1.5 text-[10px] font-mono font-bold">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">CSP: default-src &apos;none&apos;</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">0 External Requests</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">0 Cookies / Analytics</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">Proto-Pollution &amp; Schema Guard</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">no-referrer Enforced</span>
+      </div>
+
+      <div class="space-y-3.5 leading-relaxed text-slate-700 dark:text-slate-200">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.03] space-y-1">
+          <div class="font-extrabold text-slate-900 dark:text-white">1. Trademark &amp; Non-Affiliation (Nominative Fair Use)</div>
+          <p>IAPP&reg; and AIGP&reg; (Artificial Intelligence Governance Professional) are registered trademarks of the International Association of Privacy Professionals, Inc. (IAPP). Pearson VUE&reg; is a registered trademark of Pearson Education, Inc. ISO&reg;, NIST&reg;, and OECD&reg; are trademarks of their respective standards bodies. <strong>InfoSec Studio (AI Governance Edition)</strong> is an independent, unofficial educational project and is <strong>not</strong> affiliated with, endorsed by, sponsored by, or approved by IAPP or Pearson VUE.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.03] space-y-1">
+          <div class="font-extrabold text-slate-900 dark:text-white">2. 100% Original Synthetic Content &amp; IAPP Exam Integrity</div>
+          <p>Every study guide, interactive lab, Law Triage rule, Lifecycle map, fictional company case study, question stem, option, and rationale is 100% original, vendor-neutral synthetic educational content aligned with publicly published AI governance concepts and IAPP BoK v2.1 domains. Zero real, recalled, leaked, or proprietary exam questions are included, in full respect of the IAPP Certification Candidate Handbook and Examination Confidentiality / NDA Policy.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] space-y-2">
+          <div class="font-extrabold text-emerald-800 dark:text-emerald-300">3. True Air-Gapped Privacy, CSP Hardening &amp; Right to Erasure</div>
+          <p>This standalone application compiles all CSS inline with native system fonts and offline Web Audio synthesis, enforced by a strict browser <code>Content-Security-Policy</code> (<code>default-src 'none'; connect-src 'none'</code>) and <code>no-referrer</code> policy. It makes <strong>0 external HTTP requests</strong>, sets <strong>0 cookies</strong>, and collects <strong>0 telemetry</strong> (GDPR Art. 5/25 &amp; CCPA/CPRA clean by design). All imported <code>.json</code> files are size-capped (5 MB), stripped of prototype-pollution keys, and schema-validated locally.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-emerald-800 dark:text-emerald-300 font-semibold">GDPR Art. 17 / CCPA Local Data Control:</span>
+            <button type="button" id="legalWipeDataBtn" class="px-3 py-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold transition">Wipe All Local Study Data</button>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl border border-indigo-500/30 bg-indigo-500/[0.06] space-y-1">
+          <div class="font-extrabold text-indigo-800 dark:text-indigo-300">4. Regulatory Currency &amp; Not Legal or Compliance Advice</div>
+          <p>AI regulations and standards (including EU AI Act phased effective dates, GDPR supervisory guidance, U.S. federal/state AI statutes, ISO/IEC 42001, and NIST AI RMF) evolve continuously. All statutory summaries, risk-tier triage outputs, and lifecycle checklists are simplified educational exam aids and do <strong>not</strong> constitute legal, regulatory, DPO, or compliance counsel. Always consult qualified legal counsel and official statutory texts for real-world deployments.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] space-y-1">
+          <div class="font-extrabold text-amber-800 dark:text-amber-300">5. MIT License, No Warranty &amp; Limitation of Liability</div>
+          <p>PROVIDED <strong>&ldquo;AS IS&rdquo;</strong> under the MIT License without warranty of any kind, express or implied. Practice scores and 100&ndash;500 mock simulations do not guarantee or predict official certification exam outcomes and do not constitute legal, regulatory, or compliance advice. The authors assume no liability for exam results or organizational governance decisions made using this software.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER AIGP REFERENCE & TOOLKIT DRAWER (CRAM, GLOSSARY, LAW TRIAGE, LIFECYCLE, NOTES) -->
+  <div id="cramDrawer" role="dialog" aria-modal="true" aria-label="AIGP Reference and Governance Toolkit" class="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-sm">
+    <div id="cramBackdrop" class="flex-1"></div>
+    <aside id="cramDrawerPanel" class="w-full max-w-2xl h-full bg-white dark:bg-[#111622] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-white/[0.06] p-1 rounded-xl border border-slate-200 dark:border-white/10">
+          <button type="button" id="drawerTabCram" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">Cram Sheet</button>
+          <button type="button" id="drawerTabGlossary" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Glossary</button>
+          <button type="button" id="drawerTabTriage" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Law Triage</button>
+          <button type="button" id="drawerTabLifecycle" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Lifecycle</button>
+          <button type="button" id="drawerTabNotes" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">Notes</button>
+        </div>
+        <button type="button" id="cramCloseBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold hover:bg-slate-100 dark:hover:bg-white/10 transition">Close (Esc)</button>
+      </div>
+      <div id="drawerSearchWrap" class="hidden px-5 py-3 border-b border-slate-200 dark:border-white/10">
+        <input id="glossarySearchInput" type="search" placeholder="Search 80 AIGP terms (e.g., FRIA, drift, ISO 42005, MSIT, SHAP, RAG)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] text-xs sm:text-sm focus:outline-none focus:border-sky-500" />
+      </div>
+      <div id="cramDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">Local-Only Progress Backup</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="exportBackupBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/[0.06] hover:border-sky-400 font-bold transition">Export .json</button>
+          <label class="px-3 py-1.5 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-bold cursor-pointer transition">
+            Restore .json
+            <input id="restoreBackupInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FLOATING CLICK-TO-DEFINE GLOSSARY POPOVER -->
+  <div id="glossPopover" role="dialog" aria-label="Glossary definition" class="hidden fixed z-50 w-80 max-w-[92vw] glass-card rounded-2xl p-4 shadow-2xl border-2 border-sky-500/40 space-y-2 text-xs">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <span id="glossPopDomain" class="text-[10px] font-mono font-bold uppercase text-sky-600 dark:text-sky-400">I.A</span>
+        <h4 id="glossPopTerm" class="text-sm font-extrabold text-slate-900 dark:text-white"></h4>
+      </div>
+      <button type="button" id="glossPopClose" aria-label="Close definition" class="px-1.5 py-0.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white font-bold">&times;</button>
+    </div>
+    <p id="glossPopDef" class="leading-relaxed text-slate-700 dark:text-slate-200"></p>
+    <div id="glossPopExWrap" class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-[11px] text-slate-700 dark:text-slate-200">
+      <strong class="text-sky-700 dark:text-sky-300">Example:</strong> <span id="glossPopEx"></span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl border border-white/15"></div>
+
+  <script>
+    (() => {
+/*__INJECT_COURSE_D1_D2__*/
+/*__INJECT_COURSE_D3_D4__*/
+/*__INJECT_GLOSSARY_CRAM__*/
+/*__INJECT_QUESTIONS__*/
+/*__INJECT_VOICEOVER_SCRIPTS__*/
+/*__INJECT_VOICEOVER_TIMINGS__*/
+/*__INJECT_APP_CORE__*/
+/*__INJECT_SOUNDSCAPE__*/
+/*__INJECT_VOICEOVER_ENGINE__*/
+/*__INJECT_AMBIENT_CANVAS__*/
+
+      loadState();
+      renderCourse();
+      initVoiceoverEngine();
+      initSpaceStarfield();
+      openWelcomeModal();
+    })();
+  </script>
+</body>
+</html>
