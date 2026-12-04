@@ -8,23 +8,32 @@
         "options":  [
                         {
                             "text":  "Validating only on one suburban hospital\u0027s 2021–2023 records masks demographic representation bias and subgroup accuracy failures.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Using RAG instead of fine-tuning makes it impossible for the hospital to update clinical guidelines without retraining weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Achieving 95% overall pilot accuracy proves the model is overfitted and must be immediately replaced by linear regression.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Hosting the open-weight 70B model on internal hospital servers increases third-party cloud vendor lock-in and data residency risk.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "A 95% aggregate score from one suburban hospital can hide severe **representation bias** across diverse urban, rural, pediatric, or elderly populations—requiring disaggregated subgroup validation before network rollout.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #4 — Never Trust Lab or Vendor Benchmarks Alone: Validate disaggregated subgroup fairness and holdout reliability on your own target population."
     },
     {
         "id":  "aigp-hq-10",
@@ -35,23 +44,32 @@
         "options":  [
                         {
                             "text":  "Title VII liability rests solely with HireSense\u0027s vendor because Apex Talent did not modify the platform\u0027s scoring weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "The tool fails the EEOC 80% four-fifths rule due to correlated proxy variables; Apex Talent remains directly liable under Title VII.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "A 71% selection ratio passes federal EEOC guidelines because adverse impact only triggers when the ratio falls below 50%.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Because gender was excluded from inputs, the disparity is legally permissible as long as the vendor attests to neutral intent.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "44% / 62% = **71%**, which falls below the EEOC\u0027s **80% (four-fifths)** adverse-impact threshold. Dropping gender fails due to proxy variables, and employers cannot outsource Title VII liability to vendors.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #2 — Accountability Can NEVER Be Outsourced: Vendor tools never shield the deploying enterprise from legal, privacy, fairness, or contract duties."
     },
     {
         "id":  "aigp-hq-27",
@@ -61,23 +79,32 @@
         "options":  [
                         {
                             "text":  "Apply different numerical cut-off thresholds by race automatically without consulting Legal on disparate-treatment law.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Instruct engineering to keep tuning hyperparameters until both Demographic Parity and Calibration reach 100% simultaneously.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Recognize the mathematical impossibility of satisfying all fairness metrics simultaneously; select and document the legally and ethically appropriate metric for the context.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Eliminate fairness testing entirely since mathematical trade-offs mean algorithmic bias cannot be measured reliably.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "The **Impossibility Theorem of Fairness** proves conflicting fairness metrics cannot be simultaneously satisfied when base rates differ—making metric selection and legal review a core governance decision.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-28",
@@ -87,23 +114,32 @@
         "options":  [
                         {
                             "text":  "Training locally at one single hospital and assuming the model generalizes cleanly to the other 11 hospitals.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Generating unvalidated synthetic scans from 50 patients and publishing the synthetic dataset publicly without memorization checks.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Centralizing de-identified patient scans in a single encrypted consortium data lake governed by a shared data-use agreement.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Federated Learning paired with Secure Aggregation and calibrated Differential Privacy on the shared gradient updates.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "**Federated Learning** keeps raw scans localized, while **Secure Aggregation + Differential Privacy** defend against gradient-inversion attacks on shared model updates.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-29",
@@ -113,23 +149,32 @@
         "options":  [
                         {
                             "text":  "Mandating Precision, Recall, F1-Score, and disaggregated subgroup error rates rather than relying on raw accuracy for imbalanced datasets.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Requiring all fraud models to exceed 99.9% raw overall accuracy before reaching the Go/No-Go release gate.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Merging the validation and test splits together so the model sees more fraudulent examples during training.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Replacing the confusion matrix with a customer satisfaction survey prior to launch.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Imbalanced datasets suffer from the **accuracy paradox**; evaluating **Precision, Recall, F1-Score**, and subgroup false-negative/false-positive rates exposes whether the model actually detects the minority class.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #11 — Match Precision vs. Recall to the Harm: High cost of False Negatives (cancer/fraud) favors Recall; high cost of False Positives favors Precision."
     },
     {
         "id":  "aigp-hq-30",
@@ -139,23 +184,32 @@
         "options":  [
                         {
                             "text":  "Overfitting indicates the training pipeline lacks differential privacy noise, which primarily causes concept drift after launch.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         },
                         {
                             "text":  "Severe overfitting indicates the model memorized individual training records, elevating membership-inference and training-data extraction risk.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Severe overfitting proves the training data was pseudonymized too aggressively and needs more direct identifiers added.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A 64% holdout score triggers mandatory EU AI Act Article 73 serious-incident notification before further internal testing.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "**Overfitting** is both a reliability failure and a major **privacy hazard**, because memorizing individual outliers makes the model vulnerable to membership-inference and extraction attacks.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #8 — Pseudonymized != Anonymized (Privacy by Design): Re-linkable or memorized data remains regulated personal data; validate privacy quantitatively."
     },
     {
         "id":  "aigp-hq-31",
@@ -165,23 +219,32 @@
         "options":  [
                         {
                             "text":  "A written attestation from the data scientist confirming that the generator used a modern diffusion architecture.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Confirmation that the synthetic dataset contains at least twice as many rows as the original real patient table.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Quantitative privacy validation testing for memorization, outlier singling-out, and membership-inference / re-identification risk.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Deletion of the Datasheet for Datasets so the vendor cannot trace which hospital supplied the seed records.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "Synthetic data is **not automatically anonymous**—if the generative model overfits rare patient outliers, individuals can still be re-identified. Quantitative privacy/memorization testing is mandatory.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #2 — Accountability Can NEVER Be Outsourced: Vendor tools never shield the deploying enterprise from legal, privacy, fairness, or contract duties."
     },
     {
         "id":  "aigp-hq-32",
@@ -191,23 +254,32 @@
         "options":  [
                         {
                             "text":  "A Differential Privacy epsilon report summarizing the noise level added during model training.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A Datasheet for Datasets describing where the bank sourced its 2018–2024 credit bureau records.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Global feature-importance bar charts summarizing average variable weights across all historical borrowers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Counterfactual explanations identifying the smallest realistic input changes that would flip the model\u0027s prediction.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "**Counterfactual explanations** provide actionable individual recourse (\u0027If your debt ratio were 5% lower, the loan would be approved\u0027), whereas global feature importance only describes aggregate model behavior.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-33",
@@ -217,23 +289,32 @@
         "options":  [
                         {
                             "text":  "Require independent, multidisciplinary red-teaming (security, clinicians, ethics) to eliminate builder blind spots.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Skip red-teaming entirely because the base LLM was already red-teamed by its upstream foundation-model creator.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         },
                         {
                             "text":  "Replace red-teaming with standard unit tests verifying that the web API returns HTTP 200 responses cleanly.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Approve the 1-hour check since the model builders know the code best and can finish before the Friday release window.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Effective **AI Red-Teaming** requires **independence and multidisciplinary expertise** (including domain experts like clinicians) to catch blind spots and socio-technical harms that builders overlook.",
-        "compId":  "III.C"
+        "compId":  "III.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-48",
@@ -244,23 +325,32 @@
         "options":  [
                         {
                             "text":  "Data leakage, where geographic metadata inflates training accuracy without affecting disparate impact across demographic groups.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Model extraction, where neighborhood tables allow competitors to download Veridian\u0027s source code via API calls.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Catastrophic forgetting, where neural networks erase insurance pricing tables after adding socioeconomic columns.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Proxy discrimination (redundant encoding), where neighborhood metrics correlate tightly with protected race/ethnicity traits and drive unlawful disparate impact.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Neighborhood socioeconomic variables frequently act as **proxy variables** for protected demographic traits, creating severe disparate-impact discrimination risks in insurance underwriting.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #4 — Never Trust Lab or Vendor Benchmarks Alone: Validate disaggregated subgroup fairness and holdout reliability on your own target population."
     },
     {
         "id":  "aigp-hq-76",
@@ -270,23 +360,32 @@
         "options":  [
                         {
                             "text":  "Model inversion—normalizing numeric columns allows attackers to reconstruct raw customer names.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Reward hacking—the normalization function optimized click-through rate at the expense of user safety.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Concept drift—the statistical relationship between features and target shifted after production launch.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Data leakage—information from the holdout test set contaminated training preprocessing, artificially inflating validation metrics.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Computing scaling/imputation statistics across the entire dataset before splitting causes **data leakage**, producing misleadingly high validation scores that collapse in production.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #4 — Never Trust Lab or Vendor Benchmarks Alone: Validate disaggregated subgroup fairness and holdout reliability on your own target population."
     },
     {
         "id":  "aigp-hq-77",
@@ -296,23 +395,32 @@
         "options":  [
                         {
                             "text":  "Establish unambiguous culturally audited labeling rubrics, diversify annotators, measure inter-annotator agreement, and re-audit skewed labels.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Remove all voice recordings from non-native speakers so the remaining dataset achieves higher aggregate accuracy.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Scale up the neural network architecture and apply dropout regularization so the model generalizes past regional labeling noise.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Skip label quality audits and add a disclaimer to the customer privacy policy noting potential accent errors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "Subjective **annotation / label bias** must be fixed at the data-governance layer via clear rubrics, diverse annotators, inter-annotator agreement (IAA) metrics, and QA sampling—never by excluding accented speakers.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #2 — Accountability Can NEVER Be Outsourced: Vendor tools never shield the deploying enterprise from legal, privacy, fairness, or contract duties."
     },
     {
         "id":  "aigp-hq-78",
@@ -322,23 +430,32 @@
         "options":  [
                         {
                             "text":  "A higher epsilon injects more mathematical noise and guarantees zero re-identification risk across all outliers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A lower epsilon adds more noise (stronger privacy, slightly lower precision), while higher epsilon trades privacy for utility.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Differential privacy eliminates the need for lawful basis under GDPR regardless of the epsilon value chosen.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Epsilon measures the total number of PII columns removed during pre-processing before model training.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "In Differential Privacy, **smaller ε = stronger privacy (more noise)**, while **larger ε = higher analytical utility (less noise)**.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-79",
@@ -348,23 +465,32 @@
         "options":  [
                         {
                             "text":  "Membership inference—the attacker is checking whether their own email address appeared in last year\u0027s training set.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Automation bias—fraud analysts are rubber-stamping automated ticket classifications without review.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Data poisoning (specifically a backdoor/Trojan attack) corrupting the training pipeline so trigger inputs bypass detection.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Model extraction—the attacker is querying the live API to clone your proprietary fraud weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Injecting crafted trigger examples into an ingested training source is a **Data Poisoning (Backdoor)** attack—mitigated by dataset provenance controls, sanitization, and anomaly checks.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-80",
@@ -374,23 +500,32 @@
         "options":  [
                         {
                             "text":  "A training-time data-leakage error, demonstrating a failure of GDPR purpose limitation.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A copyright-infringement claim, demonstrating a failure to honor Text and Data Mining opt-outs.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A membership-inference privacy breach, demonstrating a failure of Differential Privacy epsilon tuning.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "An inference-time evasion attack (adversarial example), demonstrating a failure of robustness and resilience.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Perturbing live inputs at inference time to fool a deployed classifier is an **Evasion Attack (Adversarial Example)**, testing **Robustness / Security \u0026 Resilience**.",
-        "compId":  "III.C"
+        "compId":  "III.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-81",
@@ -400,23 +535,32 @@
         "options":  [
                         {
                             "text":  "Post-hoc explainers only approximate black-box logic, can be unstable, and must be checked for fidelity.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Post-hoc explainers guarantee 100% exact mathematical reproduction of every internal deep-learning layer.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "SHAP values automatically remove proxy variables like ZIP code from the underlying neural network weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "SHAP and LIME are legally prohibited under US ECOA and EU GDPR transparency regulations.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Post-hoc explainers (SHAP/LIME) are useful approximations, not exact glass-box logic—governance must verify their stability and remember that explainability does not automatically equal fairness.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #12 — Principle Trade-Off Tie-Breaker: In high-stakes regulated decisions (credit, hiring, health), favor explainability, human oversight \u0026 legal compliance over marginal accuracy."
     },
     {
         "id":  "aigp-hq-82",
@@ -426,23 +570,32 @@
         "options":  [
                         {
                             "text":  "Base Model Cards already document every company\u0027s private internal RAG database and custom API permissions.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Real-world risks emerge from how the model, RAG corpus, tools, and guardrails interact—requiring an end-to-end System Card alongside the Model Card.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Model Cards are deprecated under ISO/IEC 42001 and can no longer be used for any machine-learning projects.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "System Cards are only required when a company trains a neural network from scratch without using RAG.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "A **Model Card** documents an underlying model; a **System Card** documents the full socio-technical AI application (model + RAG + tools + guardrails + red-team evaluations).",
-        "compId":  "III.C"
+        "compId":  "III.C",
+        "decisionRule":  "Decision Principle #10 — Agentic AI = Least Privilege + Human Gates: Enforce scoped tool permissions, hard caps, sandboxing, HITL approval, immutable logs \u0026 kill switches."
     },
     {
         "id":  "aigp-hq-83",
@@ -452,23 +605,32 @@
         "options":  [
                         {
                             "text":  "Post-processing threshold adjustments are technically impossible on supervised classification models.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Legal review is unnecessary because any post-processing change that improves Demographic Parity is automatically lawful in the US.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Applying different score cut-offs by protected class can trigger unlawful disparate-treatment liability under Title VII.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Equalizing hire rates across gender is prohibited by the EU AI Act Article 10 data-governance rules.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "While bias mitigation spans pre-, in-, and post-processing, explicitly using protected traits to set different decision cut-offs at post-processing raises **disparate-treatment** legal risk under US civil rights law—Legal must review!",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-84",
@@ -478,23 +640,32 @@
         "options":  [
                         {
                             "text":  "Deleting historical validation metrics after each Go/No-Go gate to minimize cloud storage expenses.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Relying on engineers\u0027 personal Jupyter notebooks and memory during annual regulatory inspections.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Storing final model pickle files in a shared team folder overwritten whenever engineers run weekly retraining.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Strict Model \u0026 Dataset Versioning inside a centralized Model Registry linking every release to immutable lineage and validation records.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "**Model and Dataset Versioning** (Model Registry + immutable lineage) provides the auditability and reproducibility required by EU AI Act Annex IV, ISO 42001, and financial regulators.",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #5 — Separate Standards Cleanly: ISO 42001 = certifiable org AIMS; ISO 42005 = specific system impact assessment; ISO 23894 = internal AI risk; NIST = voluntary."
     },
     {
         "id":  "aigp-hq-85",
@@ -504,23 +675,32 @@
         "options":  [
                         {
                             "text":  "RAG grounding over verified legal databases, automated citation/groundedness verification, conservative sampling, and mandatory attorney review UX.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Removing all source citations from the interface so users cannot spot mismatched case numbers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Training the model exclusively on unverified public social-media forums to broaden its legal vocabulary.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Raising the LLM temperature parameter to maximum so responses become more creative and varied across queries.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         }
                     ],
         "rationale":  "Mitigating **confabulation (hallucination)** relies on authoritative **RAG grounding**, groundedness/citation checks, lower temperature, and human verification UX.",
-        "compId":  "III.A"
+        "compId":  "III.A",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-86",
@@ -530,23 +710,32 @@
         "options":  [
                         {
                             "text":  "No one—residual risk should remain undocumented so the model can launch without slowing down the sprint.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "An accountable Executive Risk Owner or AI Governance Committee within board-approved risk appetite, with documented rationale and review date.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "The lead machine-learning engineer who validated the holdout test metrics and authored the technical Model Card.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The lead data scientist who built the model, since they understand the mathematical loss function best.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Residual risk must be explicitly documented and accepted by an accountable **Executive Risk Owner / AI Governance Committee** (never self-approved by 1st-line builders).",
-        "compId":  "III.C"
+        "compId":  "III.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-87",
@@ -556,23 +745,32 @@
         "options":  [
                         {
                             "text":  "Only if the Provider publishes the raw demographic attributes publicly inside the EU High-Risk Database.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "No—GDPR Article 9 imposes an absolute ban with zero exceptions, making subgroup bias testing illegal in Europe.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Yes—Article 10(5) allows strictly safeguarded processing of special-category data solely for bias detection and correction.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Yes—and the Provider is then free to sell those special-category demographic labels to third-party ad networks.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "EU AI Act Article 10(5) provides a narrow, strictly safeguarded exception allowing High-Risk Providers to process special-category data **solely for bias detection and correction** (with strict security, pseudonymization, and deletion once bias is corrected).",
-        "compId":  "III.B"
+        "compId":  "III.B",
+        "decisionRule":  "Decision Principle #8 — Pseudonymized != Anonymized (Privacy by Design): Re-linkable or memorized data remains regulated personal data; validate privacy quantitatively."
     },
     {
         "id":  "aigp-hq-101",
@@ -583,22 +781,31 @@
         "options":  [
                         {
                             "text":  "Intrinsically interpretable models give faithful, specific credit-denial reasons required by fair-lending laws.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Regulators cap mortgage underwriting models at 88% accuracy to prevent statistical overfitting.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Decision trees are legally exempt from bias testing and data-governance checks under EU and US law.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Neural networks cannot run on structured tabular loan features such as income or debt-to-income ratio.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
-        "question":  "A retail bank compares two mortgage underwriting models during design: an interpretable Decision Tree (88% accuracy) and an opaque Deep Neural Network (89% accuracy). Which governance factor MOST strongly favors the Decision Tree?"
+        "question":  "A retail bank compares two mortgage underwriting models during design: an interpretable Decision Tree (88% accuracy) and an opaque Deep Neural Network (89% accuracy). Which governance factor MOST strongly favors the Decision Tree?",
+        "decisionRule":  "Decision Principle #12 — Principle Trade-Off Tie-Breaker: In high-stakes regulated decisions (credit, hiring, health), favor explainability, human oversight \u0026 legal compliance over marginal accuracy."
     },
     {
         "id":  "aigp-hq-102",
@@ -609,22 +816,31 @@
         "options":  [
                         {
                             "text":  "Add a bright banner warning clinicians that AI dosage suggestions may occasionally contain calculation errors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Redesign the workflow with deterministic dosage checks, strict RAG grounding, and mandatory physician sign-off.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Require patients to sign a general hospital liability waiver before their charts are summarized by the AI.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Launch the model unmodified and plan to review dosage accuracy metrics after the first 90 days in production.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
-        "question":  "During design of a clinical medication-dosage AI, the team plots \u0027hallucinated overdose\u0027 as Medium Probability and Critical Severity. According to the Risk Mitigation Hierarchy, which response is STRONGEST?"
+        "question":  "During design of a clinical medication-dosage AI, the team plots \u0027hallucinated overdose\u0027 as Medium Probability and Critical Severity. According to the Risk Mitigation Hierarchy, which response is STRONGEST?",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-103",
@@ -635,22 +851,31 @@
         "options":  [
                         {
                             "text":  "To transfer all regulatory compliance liability away from the organization\u0027s internal product and legal teams.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Because external stakeholders are legally responsible for writing the team\u0027s Python unit tests and API code.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "To uncover real-world harms, cultural blind spots, and foreseeable misuse before architecture choices are locked in.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Because involving external groups eliminates the need for pre-deployment bias testing or impact assessments.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
-        "question":  "Why should an AI product team involve external affected stakeholders (such as patients, job applicants, or accessibility advocates) during the initial design phase?"
+        "question":  "Why should an AI product team involve external affected stakeholders (such as patients, job applicants, or accessibility advocates) during the initial design phase?",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-104",
@@ -661,21 +886,30 @@
         "options":  [
                         {
                             "text":  "Fine-tune an open-weight language model on five years of historical employee credit-card statements first.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Register the expense checker as an Annex III High-Risk AI system with the European Commission immediately.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Select the largest frontier foundation model available so the  calculation handles unexpected edge cases.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Ask whether AI is even necessary—a simple deterministic rule checks a  cap accurately without hallucination risk.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
-        "question":  "An HR team proposes building a generative AI agent to verify whether employee expense receipts exceed a fixed  dinner cap. What is the BEST first governance question under BoK III.A?"
+        "question":  "An HR team proposes building a generative AI agent to verify whether employee expense receipts exceed a fixed  dinner cap. What is the BEST first governance question under BoK III.A?",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     }
 ]

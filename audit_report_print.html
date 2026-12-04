@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>InfoSec Studio v8.0 (AI Governance) — Comprehensive AIGP BoK v2.1 Compliance &amp; Ethics Audit Report</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.52in 0.58in 0.6in 0.58in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9.4pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, #0b1220 0%, #162238 60%, #0f1c30 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      border: 1px solid #1e293b;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shield-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 11.5pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .brand-ver {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 8.5pt;
+      color: #94a3b8;
+      margin-left: 6px;
+    }
+    .verdict-pill {
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    h1.doc-title {
+      font-size: 17.5pt;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 4px 0 6px 0;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .doc-sub {
+      font-size: 9.2pt;
+      color: #cbd5e1;
+      margin: 0 0 12px 0;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 8pt;
+    }
+    .meta-cell span { display: block; color: #94a3b8; font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .meta-cell strong { color: #f8fafc; font-weight: 700; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .kpi-label {
+      font-size: 7.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #475569;
+    }
+    .kpi-val {
+      font-size: 14.5pt;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 2px 0;
+      font-family: Consolas, monospace;
+    }
+    .kpi-val.green { color: #047857; }
+    .kpi-val.blue { color: #0369a1; }
+    .kpi-sub { font-size: 7.6pt; color: #64748b; }
+
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 16px 0 7px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #0284c7;
+      letter-spacing: -0.01em;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; color: #334155; }
+    .callout {
+      border-left: 3.5px solid #0284c7;
+      background: #f0f9ff;
+      border-top: 1px solid #bae6fd;
+      border-right: 1px solid #bae6fd;
+      border-bottom: 1px solid #bae6fd;
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+      margin: 8px 0 12px 0;
+      font-size: 8.6pt;
+      color: #0c4a6e;
+      page-break-inside: avoid;
+    }
+    .callout.emerald {
+      border-left-color: #059669;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left-width: 3.5px;
+      color: #064e3b;
+    }
+    .callout.amber {
+      border-left-color: #d97706;
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-width: 3.5px;
+      color: #78350f;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px 0;
+      font-size: 8.2pt;
+    }
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #1e293b;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr { page-break-inside: avoid; }
+    .badge {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-family: Consolas, monospace;
+      font-size: 7.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-pass { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .badge-fixed { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .badge-dom { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 6px 0 10px 0;
+    }
+    .panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .panel h3 { margin-top: 0; color: #0f172a; font-size: 9pt; }
+    ul.compact {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+    }
+    ul.compact li {
+      margin-bottom: 3.5px;
+      font-size: 8.3pt;
+      color: #334155;
+    }
+    .bar-row {
+      margin-bottom: 6px;
+      font-size: 8pt;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .bar-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+    }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .comp-chip {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: #f8fafc;
+      font-family: Consolas, monospace;
+      font-size: 7.5pt;
+      display: flex;
+      justify-content: space-between;
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 7.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    table.scorecard { font-size: 7.8pt; line-height: 1.36; }
+    table.scorecard th { padding: 5px 7px; }
+    table.scorecard td { padding: 4px 7px; }
+    .hash-table td { font-family: Consolas, monospace; font-size: 7.2pt; }
+    .hash-table td:last-child { word-break: break-all; }
+    .page-break { page-break-before: always; }
+    .footer-signoff {
+      margin-top: 14px;
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8pt;
+      color: #475569;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXECUTIVE COVER HEADER -->
+  <div class="cover-banner">
+    <div class="cover-top">
+      <div class="brand-row">
+        <div class="shield-box">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">InfoSec Studio</span>
+          <span class="brand-ver">v8.0 &middot; AI Governance Edition</span>
+        </div>
+      </div>
+      <div class="verdict-pill">AUDIT VERDICT: 15 / 15 CONTROLS PASS</div>
+    </div>
+
+    <h1 class="doc-title">Comprehensive AI Governance, Regulatory Compliance, Ethics &amp; Security Audit Report</h1>
+    <p class="doc-sub">
+      Independent multi-framework technical &amp; governance assurance assessment of <strong>InfoSec Studio v8.0 (AI Governance Edition)</strong> evaluated against every core pillar of the <strong>IAPP AIGP&reg; Body of Knowledge v2.1</strong>: EU AI Act, GDPR, CCPA/CPRA, NIST AI RMF 1.0, ISO/IEC 42001:2023, OECD AI Principles, OWASP Client-Side Security, Psychometric Fairness, and WCAG 2.1 AA Accessibility.
+    </p>
+
+    <div class="meta-strip">
+      <div class="meta-cell"><span>Project Owner</span><strong>Zane Richardson</strong></div>
+      <div class="meta-cell"><span>Release Artifact</span><strong>index.html (1,067,938 B)</strong></div>
+      <div class="meta-cell"><span>Audit Date</span><strong>2026-12-04 (EST)</strong></div>
+      <div class="meta-cell"><span>License &amp; Architecture</span><strong>MIT &middot; Air-Gapped Zero-CDN</strong></div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE KPI SUMMARY -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">BoK v2.1 Audit Controls</div>
+      <div class="kpi-val green">15 / 15</div>
+      <div class="kpi-sub">100% PASS after remediation</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Network &amp; CSP Isolation</div>
+      <div class="kpi-val green">0 / 0</div>
+      <div class="kpi-sub">0 external requests &middot; 0 CSP alerts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Psychometric Balance</div>
+      <div class="kpi-val blue">27/27/27/27</div>
+      <div class="kpi-sub">108 synthetic Qs &middot; 0 length bias</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Curriculum Coverage</div>
+      <div class="kpi-val blue">13 / 13</div>
+      <div class="kpi-sub">13 labs &middot; 80 terms &middot; 2 workbenches</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Executive Audit Scope &amp; Purpose:</strong> This document demonstrates practitioner-level AI governance engineering by auditing InfoSec Studio v8.0 <em>using the exact legal, ethical, fairness, privacy, and lifecycle assurance standards taught in the IAPP AIGP BoK v2.1</em>. All metrics are empirically verified via reproducible local audit scripts (<code>audit_aigp_full.ps1</code>, <code>audit_compliance.ps1</code>, <code>check_bugs.ps1</code>) and live browser network/CSP inspection. This is a technical governance assurance report and does not substitute for formal legal counsel.
+  </div>
+
+  <!-- SECTION 1: SYSTEM CARD & REGULATORY CLASSIFICATION -->
+  <h2>1. System Card &amp; Multi-Framework Regulatory Classification</h2>
+  <p>
+    Per <strong>NIST AI RMF (MAP 1.1)</strong>, <strong>ISO/IEC 42001 (Clause 4 &amp; Annex A.6)</strong>, and <strong>EU AI Act Art. 3 &amp; Art. 6</strong>, effective AI governance begins by formally classifying the system's architecture, autonomy level, data flows, and statutory risk tier before deployment.
+  </p>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>System Classification &amp; Autonomy Profile</h3>
+      <ul class="compact">
+        <li><strong>System Type:</strong> Deterministic, client-side educational study platform &amp; linear exam simulator (zero machine-learning inference or probabilistic decisioning).</li>
+        <li><strong>EU AI Act Risk Tier:</strong> <strong>Out of Scope (Non-AI Software)</strong> &mdash; zero Art. 5 prohibited practices, zero Annex III high-risk profiling, zero biometric/emotion inference, zero opaque black-box scoring.</li>
+        <li><strong>GDPR Art. 22 / Art. 35 Status:</strong> Zero automated decisions producing legal or similarly significant effects; zero server-side personal data collection or profiling.</li>
+        <li><strong>Data Residency &amp; Transfers:</strong> 100% browser-local (<code>localStorage</code>). Zero cross-border transfers (GDPR Ch. V N/A); zero third-party sub-processors.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Cross-Framework Governance Alignment</h3>
+      <ul class="compact">
+        <li><strong>EU AI Act (2024/1689):</strong> Teaches &amp; verifies Art. 4, 5, 6, 9&ndash;17, 25 (role upgrade), 26, 27 (FRIA), 50, 51/53/55 (GPAI &amp; 10<sup>25</sup> FLOPs), and Art. 73 incident clocks via interactive Law Triage.</li>
+        <li><strong>GDPR &amp; CCPA/CPRA:</strong> Enforces Art. 5 data minimization, Art. 25 privacy by design/default, zero cookies/analytics, and Art. 17 1-click local data erasure.</li>
+        <li><strong>NIST AI RMF 1.0 &amp; ISO/IEC 42001:</strong> Maps all 5 lifecycle stages (Plan &rarr; Data &rarr; Build &rarr; Deploy &rarr; Monitor/Retire) to GOVERN/MAP/MEASURE/MANAGE and ISO Cl. 4&ndash;10 &amp; Annex A.</li>
+        <li><strong>OECD AI Principles:</strong> Human-centered transparency, robustness/security (CSP + schema guards), fairness/non-bias, and verifiable accountability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 2: 15-CONTROL SCORECARD -->
+  <h2>2. Comprehensive 15-Control AIGP BoK v2.1 Assurance Scorecard</h2>
+  <p>
+    Automated verification executed via <code>audit_aigp_full.ps1</code> against the compiled single-file release (<code>index.html</code>), synced JSON domain packs (<code>d1.json</code>&ndash;<code>d4.json</code>), <code>LICENSE</code>, and <code>README.md</code>, corroborated by live Chromium browser DevTools/network inspection.
+  </p>
+
+  <table class="scorecard">
+    <thead>
+      <tr>
+        <th style="width:5%;">#</th>
+        <th style="width:12%;">BoK Area</th>
+        <th style="width:27%;">Governance / Security Control</th>
+        <th style="width:9%;">Result</th>
+        <th style="width:47%;">Verified Empirical Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>01</strong></td>
+        <td><span class="badge badge-dom">Domain I</span></td>
+        <td><strong>Non-AI Classification &amp; Zero Hidden Profiling</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>externalAI_APIs=0</code>; 100% deterministic educational logic; zero opaque inference or undisclosed profiling.</td>
+      </tr>
+      <tr>
+        <td><strong>02</strong></td>
+        <td><span class="badge badge-dom">Domain I</span></td>
+        <td><strong>Transparency &amp; Non-Legal-Advice Disclosures</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>Explicit <em>Unofficial</em>, <em>Not Legal/Compliance Advice</em>, <em>No Score Guarantee</em>, and <em>PROVIDED &ldquo;AS IS&rdquo;</em> notices across Welcome Hub, Legal Modal, Exam Report &amp; Footer.</td>
+      </tr>
+      <tr>
+        <td><strong>03</strong></td>
+        <td><span class="badge badge-dom">Dom. I&ndash;IV</span></td>
+        <td><strong>Complete BoK v2.1 13-Competency Coverage</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>13/13 competencies covered (<code>I.A</code>&ndash;<code>IV.C</code>), 13 interactive labs, 39 mastery checks, 80 inline glossary terms, 108 scenarios across 4 weighted domains.</td>
+      </tr>
+      <tr>
+        <td><strong>04</strong></td>
+        <td><span class="badge badge-dom">Domain II</span></td>
+        <td><strong>EU AI Act Statutory Accuracy &amp; Triage</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>14/14 statutory anchors verified (Art. 5, 25, 27 FRIA, 50, 53, 55, 73; 10<sup>25</sup> FLOPs; &euro;35M/7%, &euro;15M/3%; Feb 2025, Aug 2025, Aug 2026, Aug 2027 clocks).</td>
+      </tr>
+      <tr>
+        <td><strong>05</strong></td>
+        <td><span class="badge badge-dom">Domain II</span></td>
+        <td><strong>GDPR (Art. 5/17/25/44) &amp; CCPA/CPRA Privacy</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>cookies=0</code>, <code>outboundNet=0</code>, <code>crossBorderTransfers=0</code>; 1-click <em>Wipe All Local Study Data</em> button (<code>wipeAllLocalStudyData()</code>) fulfills GDPR Art. 17.</td>
+      </tr>
+      <tr>
+        <td><strong>06</strong></td>
+        <td><span class="badge badge-dom">Domain II</span></td>
+        <td><strong>IP, Trademark, Vendor Neutrality &amp; IAPP Ethics</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>dumpHits=0</code>, <code>vendorHits=0</code> across 108 items; MIT License verified; nominative fair-use notices (IAPP&reg;, AIGP&reg;, Pearson VUE&reg;, ISO&reg;, NIST&reg;, OECD&reg;) + IAPP NDA Policy alignment.</td>
+      </tr>
+      <tr>
+        <td><strong>07</strong></td>
+        <td><span class="badge badge-dom">Domain II</span></td>
+        <td><strong>Cross-Framework Alignment (NIST/ISO/OECD)</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>11/11 framework anchors verified (NIST AI RMF GOVERN/MAP/MEASURE/MANAGE, ISO/IEC 42001, OECD, Colorado AI Act, GDPR Art. 22, FRIA, DPIA).</td>
+      </tr>
+      <tr>
+        <td><strong>08</strong></td>
+        <td><span class="badge badge-dom">Domain III</span></td>
+        <td><strong>Psychometric Fairness &amp; Anti-Bias Testing</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>dupes=0</code>, <code>badCor=0</code>, <code>lenBias=0</code> (&gt;1.45&times;), <code>missingRat=0</code>, <code>rawMd=0</code>; exact raw key balance <code>27/27/27/27</code> (A/B/C/D) + live Fisher-Yates shuffle.</td>
+      </tr>
+      <tr>
+        <td><strong>09</strong></td>
+        <td><span class="badge badge-dom">Domain III</span></td>
+        <td><strong>Deterministic 100&ndash;500 Scoring &amp; Case Grouping</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>Auditable linear formula <code>100 + (cor/total)*400</code> (pass &ge; 300); 7 fictional company case studies grouped consecutively in weighted mock exams.</td>
+      </tr>
+      <tr>
+        <td><strong>10</strong></td>
+        <td><span class="badge badge-dom">Domain IV</span></td>
+        <td><strong>Supply-Chain Zero-CDN Air-Gap Isolation</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>extScripts=0</code>, <code>extLinks=0</code>, <code>nonCommentURLs=0</code>; pre-compiled Tailwind CSS + system fonts + offline Web Audio; live browser capture confirmed <strong>0 external requests</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>11</strong></td>
+        <td><span class="badge badge-dom">Domain IV</span></td>
+        <td><strong>Browser-Enforced CSP &amp; Referrer Hardening</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>Enforces <code>default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'</code> (zero <code>unsafe-eval</code>) + <code>no-referrer</code>; <strong>0 CSP violations</strong> live.</td>
+      </tr>
+      <tr>
+        <td><strong>12</strong></td>
+        <td><span class="badge badge-dom">Domain IV</span></td>
+        <td><strong>OWASP XSS, Exec &amp; Prototype-Pollution Defense</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>eval/Function/document.write/javascript:=0</code>; <code>inlineHtmlHandlers=0</code>; <code>safeJsonParse()</code> strips <code>__proto__/constructor/prototype</code>; 5 MB DoS cap + 500-item schema validator.</td>
+      </tr>
+      <tr>
+        <td><strong>13</strong></td>
+        <td><span class="badge badge-dom">Domain IV</span></td>
+        <td><strong>Data Integrity &amp; Domain Pack Sync</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>packs=108</code> (<code>d1.json</code>&ndash;<code>d4.json</code>) matches <code>embedded=108</code> (<code>STARTER_BANK</code>) with <code>diffs=0</code>; <code>160/160</code> DOM IDs verified with <code>0</code> bugs; all 108 scenarios enriched with <code>decisionRule</code> &amp; per-option <code>trapTag</code>/<code>trapWhy</code> diagnostics.</td>
+      </tr>
+      <tr>
+        <td><strong>14</strong></td>
+        <td><span class="badge badge-dom">Dom. I/IV</span></td>
+        <td><strong>WCAG 2.1 AA Accessibility &amp; Inclusive Design</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td><code>lang="en"</code>, keyboard skip-to-main link, <code>aria-live="polite"</code>, <code>role="dialog" aria-modal="true"</code>, High-Contrast Mode, and <code>prefers-reduced-motion</code> support.</td>
+      </tr>
+      <tr>
+        <td><strong>15</strong></td>
+        <td><span class="badge badge-dom">Domain IV</span></td>
+        <td><strong>Post-Deployment Auditability &amp; Portability</strong></td>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>Schema-validated local <code>.json</code> export/restore (<code>infosec-studio-aigp-backup-v1</code>), print-ready diagnostic reports, and SHA-256 build hashes.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: REAL AUDIT FINDINGS & REMEDIATION TRAIL -->
+  <h2>3. Audit Findings, Remediation Log &amp; Re-Verification Trail</h2>
+  <p>
+    Consistent with <strong>ISO/IEC 42001 Clause 10 (Nonconformity &amp; Corrective Action)</strong> and <strong>NIST AI RMF (MANAGE 4.1)</strong>, the initial automated governance audit and live browser QA uncovered <strong>4 real defects</strong>. Every finding was formally remediated, rebuilt, and re-verified to <strong>0 remaining defects</strong> prior to release attestation:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">Finding</th>
+        <th style="width:16%;">Control Area</th>
+        <th style="width:31%;">Defect Observed During Audit Run #1</th>
+        <th style="width:33%;">Corrective Remediation Applied</th>
+        <th style="width:11%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F-01</strong></td>
+        <td>Control 08<br/><em>Psychometric Fairness</em></td>
+        <td>Raw JSON bank (<code>d1.json</code>&ndash;<code>d4.json</code> &amp; <code>STARTER_BANK</code>) stored all 108 correct keys at index <code>0</code> (<code>rawPos=[108/0/0/0]</code>), creating raw-file answer skew even though runtime shuffle masked it.</td>
+        <td>Executed deterministic balanced key rotation across all 108 items (<code>27/27/27/27</code> across A/B/C/D) and re-synced <code>d1.json</code>&ndash;<code>d4.json</code> 1-to-1 while retaining runtime Fisher-Yates shuffle.</td>
+        <td><span class="badge badge-fixed">CLOSED</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-02</strong></td>
+        <td>Control 08<br/><em>Data Quality</em></td>
+        <td><code>13</code> question option/stem entries contained unstripped raw <code>**markdown**</code> asterisks that could render literally in plain-text review surfaces.</td>
+        <td>Normalized all 13 strings cleanly across <code>questions.js</code> and <code>d1.json</code>&ndash;<code>d4.json</code>; re-verified <code>rawMd=0</code>.</td>
+        <td><span class="badge badge-fixed">CLOSED</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-03</strong></td>
+        <td>Control 04 &amp; 02<br/><em>Statutory Precision</em></td>
+        <td>Law Triage systemic-risk GPAI entry abbreviated citation as <code>Art. 51 &amp; 55</code> instead of explicit <code>Art. 51 &amp; Art. 55</code>; Legal Modal liability text used inconsistent casing.</td>
+        <td>Updated statutory anchor to explicit <code>EU AI Act Art. 51 &amp; Art. 55</code> and standardized <code>PROVIDED &ldquo;AS IS&rdquo;</code> &amp; non-legal-advice language; verified <code>14/14</code> anchors.</td>
+        <td><span class="badge badge-fixed">CLOSED</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-04</strong></td>
+        <td>Live Browser QA<br/><em>UI Integrity</em></td>
+        <td>Duplicate hoisted <code>jumpToPracticeForComp()</code> definition shadowed <code>closeDrawer()</code>, leaving the Lifecycle drawer open when jumping directly into Practice Mode.</td>
+        <td>Consolidated to a single canonical <code>jumpToPracticeForComp()</code> calling <code>closeDrawer()</code>; live browser QA confirmed <code>drawerHasOpenClass=false</code> on jump.</td>
+        <td><span class="badge badge-fixed">CLOSED</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4: PSYCHOMETRIC FAIRNESS & BOK DISTRIBUTION -->
+  <h2>4. Psychometric Fairness, Anti-Bias &amp; BoK v2.1 Blueprint Analysis</h2>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Domain Coverage vs. IAPP BoK v2.1 Targets (108 Qs)</h3>
+      <div class="bar-row">
+        <div class="bar-head"><span>Domain I: Foundations (Target ~19%)</span><span>21 Qs (19.4%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Domain II: Laws &amp; Standards (Target ~24%)</span><span>27 Qs (25.0%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:79%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Domain III: AI Development (Target ~27%)</span><span>26 Qs (24.1%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:76%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Domain IV: AI Deployment (Target ~30%)</span><span>34 Qs (31.5%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+      </div>
+      <p style="font-size:7.8pt;color:#64748b;margin-top:6px;">
+        Includes <strong>78 standalone scenarios</strong> + <strong>30 items grouped across 7 original fictional-company Case Studies</strong> (kept consecutive in timed mock exams to mirror Pearson VUE test-day delivery).
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Exact 13-Competency Coverage Matrix (I.A&ndash;IV.C)</h3>
+      <div class="comp-grid">
+        <div class="comp-chip"><span>I.A</span><strong>4</strong></div>
+        <div class="comp-chip"><span>I.B</span><strong>8</strong></div>
+        <div class="comp-chip"><span>I.C</span><strong>9</strong></div>
+        <div class="comp-chip"><span>II.A</span><strong>5</strong></div>
+        <div class="comp-chip"><span>II.B</span><strong>4</strong></div>
+        <div class="comp-chip"><span>II.C</span><strong>13</strong></div>
+        <div class="comp-chip"><span>II.D</span><strong>5</strong></div>
+        <div class="comp-chip"><span>III.A</span><strong>5</strong></div>
+        <div class="comp-chip"><span>III.B</span><strong>17</strong></div>
+        <div class="comp-chip"><span>III.C</span><strong>4</strong></div>
+        <div class="comp-chip"><span>IV.A</span><strong>5</strong></div>
+        <div class="comp-chip"><span>IV.B</span><strong>5</strong></div>
+        <div class="comp-chip"><span>IV.C</span><strong>24</strong></div>
+        <div class="comp-chip" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;"><span>Total</span><strong>108</strong></div>
+      </div>
+      <ul class="compact" style="margin-top:8px;">
+        <li><strong>Option-Length Bias (&gt;1.45&times;):</strong> 0 / 108 items (0.0%).</li>
+        <li><strong>Raw Answer-Key Distribution:</strong> A=27, B=27, C=27, D=27 (exact 25.0% uniform).</li>
+        <li><strong>Vendor &amp; Brand Neutrality:</strong> 0 commercial AI/cloud vendor hits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 5: AIR-GAP SECURITY, PRIVACY & ACCESSIBILITY ARCHITECTURE -->
+  <h2>5. Air-Gap Security Architecture, Client Hardening &amp; WCAG 2.1 AA Ergonomics</h2>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Browser-Enforced Security &amp; OWASP Defenses</h3>
+      <ul class="compact">
+        <li><strong>Strict CSP Policy:</strong> <code>default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';</code> (blocks outbound fetches, external scripts, frames, and <code>eval()</code> at browser engine level while allowing local offline voiceover audio).</li>
+        <li><strong>Zero Referrer Leakage:</strong> Enforces <code>&lt;meta name="referrer" content="no-referrer"&gt;</code>.</li>
+        <li><strong>Prototype-Pollution Guard:</strong> <code>safeJsonParse()</code> reviver strips <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code> from all persisted and imported JSON payloads.</li>
+        <li><strong>DoS &amp; Schema Validation:</strong> Enforces <strong>5 MB</strong> max import file size, <strong>500</strong> custom-item cap, <strong>50k-char</strong> notes cap, control-character stripping, and strict per-field validation (<code>validateAndSanitizeQuestion()</code>).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Privacy by Design, Ethics &amp; Inclusive Accessibility</h3>
+      <ul class="compact">
+        <li><strong>Zero-Telemetry Air-Gap:</strong> Pre-compiled Tailwind CSS inline, native system fonts, procedural 4-layer Web Audio API soundscape &mdash; verified <strong>0 external requests</strong> &amp; <strong>0 cookies</strong>.</li>
+        <li><strong>GDPR Art. 17 Right to Erasure:</strong> 1-click <em>Wipe All Local Study Data</em> action inside the Legal &amp; Privacy modal cleanly purges <code>localStorage</code> and resets session memory.</li>
+        <li><strong>IAPP Exam Integrity &amp; Anti-Dump:</strong> 100% synthetic original content respecting the IAPP Certification Candidate Handbook &amp; Examination NDA Policy.</li>
+        <li><strong>WCAG 2.1 AA Ergonomics:</strong> Keyboard Skip-to-Main link, <code>aria-live="polite"</code> regions, <code>role="dialog" aria-modal="true"</code>, High-Contrast Mode, and <code>prefers-reduced-motion</code> respect.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 6: CRYPTOGRAPHIC SHA-256 ARTIFACT MANIFEST -->
+  <h2>6. Cryptographic SHA-256 Release Manifest &amp; Reproducible Verification</h2>
+  <p>
+    Any recruiter, security reviewer, or auditor can independently reproduce all 15 compliance checks offline using Windows PowerShell (zero external dependencies) via <code>powershell -ExecutionPolicy Bypass -File .\audit_aigp_full.ps1</code> and verify file integrity against the SHA-256 digests below:
+  </p>
+
+  <table class="hash-table">
+    <thead>
+      <tr>
+        <th style="width:16%;">Release File</th>
+        <th style="width:24%;">Role / Contents</th>
+        <th style="width:60%;">SHA-256 Cryptographic Digest</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>index.html</strong></td>
+        <td>Self-contained Air-Gapped App (1,067,938 B)</td>
+        <td>8FF95A6E927C458477B95A50B22CA4FCFE265C2AF5E7A5C2CD7E0786468B939A</td>
+      </tr>
+      <tr>
+        <td><strong>d1.json</strong></td>
+        <td>Domain I Synthetic Pack (21 items)</td>
+        <td>236FF1D13110DBB225042E14BFF4DCD888C629C89CF8849A2FDEA1B1AE7C07FC</td>
+      </tr>
+      <tr>
+        <td><strong>d2.json</strong></td>
+        <td>Domain II Synthetic Pack (27 items)</td>
+        <td>C791554455323C0DCF87B8C98969A2EBFCC7EAD745E7DD1A7E0A46451E25E6E9</td>
+      </tr>
+      <tr>
+        <td><strong>d3.json</strong></td>
+        <td>Domain III Synthetic Pack (26 items)</td>
+        <td>80E4DE4D68964B8CF63AC4613E6642EBEECB6311800D7F8A9C0D8EB7B47D3047</td>
+      </tr>
+      <tr>
+        <td><strong>d4.json</strong></td>
+        <td>Domain IV Synthetic Pack (34 items)</td>
+        <td>04050B001E399B34DF8C3A9C291693192D528A1D46CFE4878D1A8AE221D46A5B</td>
+      </tr>
+      <tr>
+        <td><strong>LICENSE</strong></td>
+        <td>MIT License (Copyright &copy; 2026 Zane Richardson)</td>
+        <td>5BDBAEBA0EDBBFC053BD2BC8112F6948CAC6D13D9B5BFF31EA77B19444A2D4CD</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout amber">
+    <strong>Legal, Trademark &amp; Non-Warranty Attestation:</strong> IAPP&reg; and AIGP&reg; are registered trademarks of the International Association of Privacy Professionals, Inc. Pearson VUE&reg; is a registered trademark of Pearson Education, Inc. ISO&reg;, NIST&reg;, and OECD&reg; are trademarks of their respective standards bodies. <strong>InfoSec Studio v8.0 (AI Governance Edition)</strong> is an independent, unofficial open-source educational project licensed under the MIT License (PROVIDED &ldquo;AS IS&rdquo; without warranty) and is not affiliated with or endorsed by IAPP or Pearson VUE. Practice scores and triage workbenches do not guarantee certification outcomes and do not constitute legal or regulatory advice.
+  </div>
+
+  <div class="footer-signoff">
+    <div>
+      <strong>InfoSec Studio v8.0 &mdash; AI Governance &amp; Ethics Assurance Report</strong><br/>
+      Independent Portfolio Project by <strong>Zane Richardson</strong> &middot; Air-Gapped Zero-CDN Release
+    </div>
+    <div style="text-align:right;font-family:Consolas,monospace;">
+      Controls Verified: <strong>15 / 15 PASS</strong><br/>
+      Audit Timestamp: 2026-12-04 EST
+    </div>
+  </div>
+
+</body>
+</html>

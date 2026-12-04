@@ -1,8 +1,8 @@
 # InfoSec Studio v8.0 (AI Governance Edition) — Comprehensive AIGP BoK v2.1 Compliance, Ethics, Privacy & Security Audit Report
 
 **Project Owner:** Zane Richardson  
-**Release Artifact:** `index.html` (`820,826` bytes — Zero-CDN Standalone Air-Gapped Release)  
-**Audit Date:** 2026-11-29 (EST)  
+**Release Artifact:** `index.html` (`1,067,938` bytes + 68 local offline studio MP3 chapters in `audio/vo/` — Zero-CDN Standalone Air-Gapped Release)  
+**Audit Date:** 2026-12-04 (EST)  
 **Overall Verdict:** **PASS (15 / 15 AIGP BoK v2.1 Controls Verified + 0 Console Errors + 0 CSP Violations + 0 External Requests)**  
 **Executive PDF Report:** [`InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf`](./InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf)
 
@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | 01 | Domain I | Deterministic Non-AI Classification & Zero Hidden Profiling | **PASS** | `externalAI_APIs=0`; deterministic educational logic |
 | 02 | Domain I | Transparency, Limitations & Non-Legal-Advice Disclosures | **PASS** | Verified across Welcome Hub, Legal Modal, Exam Report & Footer |
-| 03 | Dom. I–IV | Complete BoK v2.1 13-Competency Coverage & Blueprint Weighting | **PASS** | `13/13` competencies (`I.A`–`IV.C`), `13` labs, `39` checks, `62` glossary terms, `108` items (`D1 19.4%`, `D2 25.0%`, `D3 24.1%`, `D4 31.5%`) |
+| 03 | Dom. I–IV | Complete BoK v2.1 13-Competency Coverage & Blueprint Weighting | **PASS** | `13/13` competencies (`I.A`–`IV.C`), `13` labs, `39` checks, `80` glossary terms, `108` items (`D1 19.4%`, `D2 25.0%`, `D3 24.1%`, `D4 31.5%`) |
 | 04 | Domain II | EU AI Act Statutory Accuracy & Out-of-Scope Self-Assessment | **PASS** | `14/14` statutory anchors verified (Art. 5, 25, 27, 50, 53, 55, 73; 10²⁵ FLOPs; €35M/7%, €15M/3%; Feb 2025–Aug 2027 clocks) |
 | 05 | Domain II | GDPR (Art. 5/17/25/44) & CCPA/CPRA Privacy Hygiene | **PASS** | `cookies=0`, `outboundNet=0`, `crossBorderTransfers=0`, `rightToErasure=True` |
 | 06 | Domain II | IP, Trademark Nominative Use, Vendor Neutrality & Anti-Dump Ethics | **PASS** | `dumpHits=0`, `vendorHits=0`, MIT License verified, IAPP NDA Policy alignment |
@@ -34,7 +34,7 @@
 | 10 | Domain IV | Supply-Chain Zero-CDN Air-Gap Isolation | **PASS** | `extScripts=0`, `extLinks=0`, `nonCommentURLs=0`; live browser verified `0` external requests |
 | 11 | Domain IV | Browser-Enforced Strict CSP & Referrer Hardening | **PASS** | `default-src 'none'; connect-src 'none'; object-src 'none'` (zero `unsafe-eval`) + `no-referrer`; `0` CSP violations live |
 | 12 | Domain IV | OWASP XSS, Dynamic Exec, Inline Handler & Proto-Pollution Defense | **PASS** | `dangerExec=0`, `inlineHtmlHandlers=0`, `safeJsonParse()` proto-pollution reviver, 5 MB DoS cap & 500-item schema validator |
-| 13 | Domain IV | Data Integrity & Domain Pack Synchronization (`d1.json`–`d4.json`) | **PASS** | `packs=108` vs `embedded=108`, `diffs=0`; `157/157` DOM IDs verified (`0` bugs) |
+| 13 | Domain IV | Data Integrity & Domain Pack Synchronization (`d1.json`–`d4.json`) | **PASS** | `packs=108` vs `embedded=108`, `diffs=0`; `160/160` DOM IDs verified (`0` bugs); all 108 scenarios enriched with `decisionRule` & per-option `trapTag`/`trapWhy` |
 | 14 | Dom. I/IV | WCAG 2.1 AA Accessibility, High-Contrast & Reduced Motion | **PASS** | `lang="en"`, skip-link, `aria-live="polite"`, `role="dialog" aria-modal="true"`, High-Contrast & `prefers-reduced-motion` |
 | 15 | Domain IV | Post-Deployment Auditability, Portability & SHA-256 Attestation | **PASS** | Schema-validated `.json` backup/restore (`infosec-studio-aigp-backup-v1`), printable diagnostic reports, SHA-256 manifest |
 
@@ -52,9 +52,9 @@
 
 | Release File | SHA-256 Digest |
 |---|---|
-| `index.html` | `09940163D88C515EB412779DF86B13FC39D4B9248ECCDD246A6E3C9EB681630D` |
-| `d1.json` | `EA21E262527471535B31BEBF38F336890A135B5D7F7515B06627D7EA4208FD98` |
-| `d2.json` | `2E7ADD10D6108B1434B8453A720B200EFF0F51E9CF5859B7515096793D6BDD99` |
-| `d3.json` | `0EFDAA416B102722AD512F0B7AB02433C8C082960D3C79A3DF8C4838EF789BB7` |
-| `d4.json` | `E55A2EFDEC04208852C9C413A162D393606244FE5E84A54D52E0EB0A9DB7E7D2` |
+| `index.html` | `8FF95A6E927C458477B95A50B22CA4FCFE265C2AF5E7A5C2CD7E0786468B939A` |
+| `d1.json` | `236FF1D13110DBB225042E14BFF4DCD888C629C89CF8849A2FDEA1B1AE7C07FC` |
+| `d2.json` | `C791554455323C0DCF87B8C98969A2EBFCC7EAD745E7DD1A7E0A46451E25E6E9` |
+| `d3.json` | `80E4DE4D68964B8CF63AC4613E6642EBEECB6311800D7F8A9C0D8EB7B47D3047` |
+| `d4.json` | `04050B001E399B34DF8C3A9C291693192D528A1D46CFE4878D1A8AE221D46A5B` |
 | `LICENSE` | `5BDBAEBA0EDBBFC053BD2BC8112F6948CAC6D13D9B5BFF31EA77B19444A2D4CD` |

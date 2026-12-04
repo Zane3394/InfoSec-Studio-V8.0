@@ -7,23 +7,32 @@
         "options":  [
                         {
                             "text":  "Conduct an enterprise-wide discovery to build a centralized AI System Inventory capturing owners, use cases, and data flows.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Publish an enterprise AI Acceptable Use Policy and update procurement intake questionnaires to vet all newly requested AI vendors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Launch a formal AI risk assessment across known business units to classify existing tools into low-, medium-, and high-risk tiers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Interview department heads to charter a cross-functional AI Governance Committee and assign RACI accountability for AI oversight.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Just like CISSP asset inventory before risk assessment, you cannot accurately risk-tier systems, assign RACI oversight through a governance committee, or close shadow-AI gaps with forward-looking procurement policies until you know what AI tools actually exist. Building a centralized **AI System Inventory** is the foundational Day-1 step that enables every downstream governance action.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-14",
@@ -33,23 +42,32 @@
         "options":  [
                         {
                             "text":  "A purely decentralized model letting each subsidiary invent its own conflicting risk tiers and acceptable-use policies.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A federated (hub-and-spoke) model pairing central policies and escalation thresholds with embedded subsidiary AI champions.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "An outsourced model delegating final enterprise risk acceptance exclusively to each subsidiary\u0027s third-party SaaS vendors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "A strictly centralized model where one headquarters committee manually approves every low-risk prompt template globally.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "A **Federated (Hub-and-Spoke)** model delivers consistent enterprise standards from the central hub while empowering embedded domain spokes to move quickly without bottlenecking.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-15",
@@ -59,23 +77,32 @@
         "options":  [
                         {
                             "text":  "The CISO and Chief Legal Officer should remain Informed (I) only during post-deployment monitoring rather than pre-launch review.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "RACI matrices require the 3rd Line (Internal Audit) to serve as the sole Accountable approver for every product launch.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Assigning multiple \u0027Accountable\u0027 owners diffuses final decision authority; each governance gate requires exactly one Accountable owner.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Accountability for High-Risk AI launches should be assigned to the junior ML engineer who trained the model.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "In RACI governance, multiple roles can be Responsible (R), Consulted (C), or Informed (I), but **exactly one** executive/body must be **Accountable (A)** so ownership is unambiguous.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-16",
@@ -85,23 +112,32 @@
         "options":  [
                         {
                             "text":  "Model capacity limits—upgrading to a larger foundation model will better balance long-term customer value with engagement.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Insufficient output filtering—adding a post-generation toxicity classifier will prevent the recommender from ranking risky advice.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Deterministic rule rigidity—hardcoded IF/THEN statements prevented the model from learning customer preferences.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Objective misalignment—optimizing a narrow engagement metric without embedding ethical, safety, and fiduciary constraints.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Optimizing a proxy metric (clicks) without alignment to human well-being and organizational ethics creates **objective misalignment** (specification gaming).",
-        "compId":  "I.A"
+        "compId":  "I.A",
+        "decisionRule":  "Decision Principle #4 — Never Trust Lab or Vendor Benchmarks Alone: Validate disaggregated subgroup fairness and holdout reliability on your own target population."
     },
     {
         "id":  "aigp-hq-17",
@@ -111,23 +147,32 @@
         "options":  [
                         {
                             "text":  "Evaluate and harmonize existing Privacy, Security, Data Governance, Procurement, and IP policies alongside targeted AI lifecycle procedures.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Replace the company\u0027s existing Privacy and Cybersecurity policies entirely with a single standalone two-page AI Ethics statement.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Keep existing Privacy and Security policies frozen from 2020 and manage AI exclusively through informal engineering Slack guidelines.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Allow HR, Marketing, and IT to maintain standalone department AI policies tailored to each unit\u0027s operational risk appetite.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "BoK I.C explicitly calls for evaluating and updating existing privacy, security, data governance, and IP policies so AI controls integrate harmoniously across the enterprise.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-18",
@@ -137,23 +182,32 @@
         "options":  [
                         {
                             "text":  "Allow the business unit VP to self-approve the waiver as long as employees sign an acknowledgment form.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Deny the waiver outright—internal policy exceptions can be time-bound for minor standards, but can NEVER override statutory prohibitions.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Approve the pilot on condition that emotion scores are stored in pseudonymized form for no more than 30 days.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Approve a 90-day temporary waiver with compensating controls and log the residual risk in the enterprise AI Risk Register.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "Time-bound policy waivers with compensating controls are valid for minor internal standards, but internal waivers can **NEVER** authorize a legally prohibited practice (like EU AI Act Art. 5 workplace emotion recognition).",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-19",
@@ -163,23 +217,32 @@
         "options":  [
                         {
                             "text":  "Internal Audit is legally barred from reviewing any AI bias-testing documentation under ISO/IEC 42001.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Bias-testing pipelines belong exclusively to external regulators rather than internal engineering or governance teams.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Co-designing operational controls compromises Internal Audit\u0027s 3rd-line independence when later auditing that same pipeline.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Internal Audit should instead act as the 1st-line Product Owner while Engineering serves as the 3rd Line.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "In Three Lines of Defense, the **3rd Line (Internal Audit)** must remain independent of building or operating controls (1st Line) so it can provide objective assurance to the Board.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-39",
@@ -189,23 +252,32 @@
         "options":  [
                         {
                             "text":  "Expand MDM containerization rules to restrict personal mobile browsers during working hours while keeping public AI blocked.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Remove all firewall and DLP blocks so employees can freely paste client PII into consumer websites from work laptops.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Pair clear AUP/DLP controls with a sanctioned, frictionless, zero-data-retention enterprise AI workspace and role-based literacy training.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Update the Acceptable Use Policy to prohibit personal-device AI use and require annual employee compliance attestations.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Pure prohibition drives Shadow AI underground onto personal devices; pairing guardrails with a **sanctioned, zero-retention enterprise AI tool** gives staff a safe, productive path.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-52",
@@ -216,23 +288,32 @@
         "options":  [
                         {
                             "text":  "Excessive GPU carbon emissions AND mandatory EU AI Act Annex III CE marking for internal developer text editors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Loss of ISO/IEC 22989 terminology alignment AND inability to use supervised machine learning in future client engagements.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Non-compliance with EU AI Act Article 50 synthetic-media watermarking AND missing ISO/IEC 42001 certification for dev tools.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Leakage of proprietary source code into vendor training sets AND introduction of insecure code or copyleft (GPL) license contamination.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Ungoverned free AI coding tools risk (1) leaking proprietary client/company source code into external training pipelines and (2) injecting vulnerable code or restrictive open-source (copyleft) license snippets.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #10 — Agentic AI = Least Privilege + Human Gates: Enforce scoped tool permissions, hard caps, sandboxing, HITL approval, immutable logs \u0026 kill switches."
     },
     {
         "id":  "aigp-hq-53",
@@ -243,23 +324,32 @@
         "options":  [
                         {
                             "text":  "Copyright infringement lawsuits, EU AI Act Article 53 non-compliance, and potential regulatory orders forcing deletion (disgorgement) of the flagship model.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Minor administrative delays requiring Kestrel to rename the startup\u0027s GitHub repository after the acquisition closes.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         },
                         {
                             "text":  "A procedural duty to re-label the scraped dataset with updated provenance metadata before integrating it into Kestrel\u0027s cloud.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Minimal direct exposure—contractual representations and warranties from the seller shift statutory GDPR liability off Kestrel.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Acquiring a company whose flagship model was trained on unlawfully scraped/opted-out copyrighted data exposes the buyer to copyright litigation, EU AI Act Art. 53 penalties, and potential model deletion.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-54",
@@ -270,23 +360,32 @@
         "options":  [
                         {
                             "text":  "Allow any department to pilot free AI tools on live client data for 90 days before notifying Privacy or InfoSec.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Embed a data-sensitivity AI Intake Gate in IT/Procurement workflows, paired with a sanctioned enterprise tool.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Require AI Governance review only for software purchases exceeding $50,000 per year so small teams can move quickly.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Send a single annual policy memo asking software engineers to verify open-source licenses on their own.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Dollar-threshold procurement gates miss \u0027$0 free\u0027 Shadow AI plugins; intake must trigger on **data sensitivity and use-case risk**, paired with an approved zero-retention enterprise alternative.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-59",
@@ -296,23 +395,32 @@
         "options":  [
                         {
                             "text":  "Outsource final executive risk acceptance completely to the startup\u0027s cloud infrastructure provider.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Adopt a 400-page Tier-1 global bank governance manual verbatim to demonstrate maximum seriousness to investors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Right-size lean cross-functional governance now—high regulatory and consumer risk applies regardless of headcount.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Defer all AI governance until 500 employees because EU AI Act and ECOA obligations exempt startups under 100 staff.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         }
                     ],
         "rationale":  "BoK I.B stresses tailoring governance to **both** company size AND industry/product risk: a small fintech in High-Risk lending needs lean, proportionate controls from Day 1, not zero governance.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-60",
@@ -322,23 +430,32 @@
         "options":  [
                         {
                             "text":  "Article 4 applies primarily to High-Risk AI Providers building models rather than Deployers operating commercial AI tools.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Article 4 requires formal third-party AI governance certification for all staff before accessing enterprise generative AI.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Article 4 prohibits teaching non-engineers any AI terminology and restricts literacy training strictly to data scientists.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Article 4 requires tailoring AI literacy to staff roles, technical backgrounds, and specific deployment contexts so operators can actually spot risks and exercise oversight.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "EU AI Act Article 4 and BoK I.B emphasize **role-appropriate** training and awareness tailored to each stakeholder\u0027s background, responsibilities, and operational context.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-61",
@@ -348,23 +465,32 @@
         "options":  [
                         {
                             "text":  "Inventory coverage rate, % of High-Risk models with current bias/red-team sign-off, overdue remediation SLAs, and incident trends.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Total enterprise AI adoption rate across departments compared against peer-company generative AI spend benchmarks.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Total number of AI governance committee meetings held per quarter and policies published on the corporate intranet.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Percentage of employees who completed annual AI ethics awareness training and acknowledged the corporate Acceptable Use Policy.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Outcome-oriented KPIs—inventory completeness, current High-Risk validation status, remediation SLAs, and incident/drift trends—measure real operational governance rather than vanity activity.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-62",
@@ -374,23 +500,32 @@
         "options":  [
                         {
                             "text":  "All human-in-the-loop decision-support systems are classified as Limited-Risk and require only basic user transparency notices.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Decision-support AI still shapes outcomes via automation bias and often triggers High-Risk rules when it influences material decisions.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Decision-support tools trigger High-Risk duties only when human reviewers lack the technical ability to override model outputs.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Humans are legally forbidden from using AI recommendations when reviewing loan applications or medical charts.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Laws like the EU AI Act and Colorado AI Act explicitly cover AI that **substantially factors into or influences** consequential decisions—human-assisted AI still carries severe bias and automation-bias risk.",
-        "compId":  "I.A"
+        "compId":  "I.A",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-63",
@@ -400,23 +535,32 @@
         "options":  [
                         {
                             "text":  "Because external ISO/IEC 42001 auditors review only high-level Policies and treat Procedures as internal engineering notes.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Because separating them eliminates the need for executive sponsorship or annual policy reviews.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Keeping high-level Policies stable while updating technical Standards and Procedures lets governance adapt quickly.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Because Standards apply exclusively to third-party vendors while Procedures govern internal data-science development teams.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "Separating stable executive **Policies** from measurable **Standards** and operational **Procedures** lets teams update technical thresholds rapidly without re-routing Board-level policy approvals.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-64",
@@ -426,23 +570,32 @@
         "options":  [
                         {
                             "text":  "DLP logs cannot distinguish between corporate intranets and public consumer generative AI websites.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Technical DLP controls are ineffective for generative AI, so compliance depends primarily on stricter HR disciplinary penalties.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The AUP was written in plain English instead of dense statutory citations, making employees take it less seriously.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Staff lack a frictionless, sanctioned enterprise AI alternative and role-based practical examples, pushing them to bypass the ban to get work done.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Effective AI governance pairs clear policy boundaries with a **safe, approved \u0027paved road\u0027 enterprise AI tool** so employees can be productive without bypassing controls.",
-        "compId":  "I.C"
+        "compId":  "I.C",
+        "decisionRule":  "Decision Principle #3 — Inventory, Roles \u0026 Leadership First: Establish clear single-owner RACI, 3-Lines independence, and a central AI Inventory before buying tools."
     },
     {
         "id":  "aigp-hq-65",
@@ -452,23 +605,32 @@
         "options":  [
                         {
                             "text":  "Map roles per system: the company acts as a Deployer for internal use and as a Provider/Developer for the externally licensed banking API.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Classify the entire company permanently as a Deployer so it avoids Provider documentation duties on the banking API.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Apply formal AI risk governance only to external customer-facing tools while managing internal employee tools under IT policy.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Classify the entire company as an Importer since both tools run on third-party cloud GPU infrastructure.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "As BoK Page 2 emphasizes, AI value-chain roles are **task- and system-specific**—one organization routinely fills both Provider/Developer and Deployer roles across different AI systems.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #10 — Agentic AI = Least Privilege + Human Gates: Enforce scoped tool permissions, hard caps, sandboxing, HITL approval, immutable logs \u0026 kill switches."
     },
     {
         "id":  "aigp-hq-66",
@@ -478,23 +640,32 @@
         "options":  [
                         {
                             "text":  "Transparency and Explainability are legally interchangeable terms that refer solely to internal engineering code comments.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Transparency discloses THAT AI is used, its purpose, and system-level limits; Explainability clarifies HOW specific factors drove an individual outcome.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Transparency applies only to predictive tabular models; Explainability applies exclusively to image-generation diffusion models.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Transparency requires publishing proprietary source code publicly; Explainability requires posting a generic cookie banner.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "**Transparency** is openness about the system\u0027s existence, purpose, data, and capabilities; **Explainability** makes the logic behind a specific decision understandable to affected stakeholders.",
-        "compId":  "I.A"
+        "compId":  "I.A",
+        "decisionRule":  "Decision Principle #12 — Principle Trade-Off Tie-Breaker: In high-stakes regulated decisions (credit, hiring, health), favor explainability, human oversight \u0026 legal compliance over marginal accuracy."
     },
     {
         "id":  "aigp-hq-67",
@@ -504,23 +675,32 @@
         "options":  [
                         {
                             "text":  "It legally immunizes the company from regulatory audits on all internal productivity tools.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "It replaces the need for an AI System Inventory or third-party vendor due diligence questionnaires.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "It gives teams clear, objective thresholds to fast-track low-risk productivity tools while enforcing strict Go/No-Go gates on High-Risk uses.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "It lets product managers self-approve High-Risk lending models whenever revenue targets are behind schedule.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "Explicit **Risk Appetite / Tolerance** operationalizes risk-based triage—clarifying where teams can move fast versus where strict governance gates and executive sign-off are non-negotiable.",
-        "compId":  "I.B"
+        "compId":  "I.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-68",
@@ -530,22 +710,31 @@
         "options":  [
                         {
                             "text":  "Historical training data reflects past real-world conditions accurately, so bias enters only through flawed post-processing rules.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Statistical bias affects primarily unstructured generative LLMs, whereas structured tabular ML models remain neutral if audited.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Mathematical optimization algorithms are legally prohibited from processing historical company records.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Historical records encode past human and institutional inequities (systemic bias), which data-dependent ML models learn and amplify at scale.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Because AI is **data-dependent**, historical systemic and human biases embedded in past company records are learned, formalized, and scaled by the model unless actively audited and mitigated.",
-        "compId":  "I.A"
+        "compId":  "I.A",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     }
 ]

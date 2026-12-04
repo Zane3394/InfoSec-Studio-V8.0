@@ -8,23 +8,32 @@
         "options":  [
                         {
                             "text":  "NordicFin assumes full Provider obligations, requiring a new conformity assessment, technical documentation, QMS, and CE marking.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "The original US vendor retains sole Provider liability because it authored the underlying scoring algorithm and model weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "NordicFin must notify the German Market Surveillance Authority but is exempt from conformity assessment as an internal tool.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "NordicFin remains a Deployer and only needs to update its existing GDPR DPIA to reflect the new insurance use case.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Under EU AI Act Article 25, placing your own trademark on a High-Risk AI system OR modifying its intended purpose (loans -\u003e life-insurance pricing) legally converts a Deployer into a **Provider** with full Chapter III duties.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #6 — Spot the EU Value-Chain Flip (Art. 25): Rebranding, substantially modifying, or repurposing into High-Risk converts a Deployer into a Provider."
     },
     {
         "id":  "aigp-hq-04",
@@ -35,23 +44,32 @@
         "options":  [
                         {
                             "text":  "It breaches GLBA Safeguards Rule encryption mandates by transmitting automated credit risk scores without TLS 1.3.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "It violates the FTC\u0027s prohibition on AI washing by failing to disclose the exact programming language used to build CreditPulse.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "It violates ISO/IEC 42001 transparency controls by omitting the exact proprietary neural-network feature weights used.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "It fails ECOA\u0027s requirement for specific principal adverse-action reasons and omits Colorado AI Act data-correction and human-appeal notices.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Under US federal ECOA/Reg B, lenders must supply **specific principal reasons** for credit denials (black-box complexity is no defense), and the Colorado AI Act adds rights to correct inaccurate data and appeal for human review.",
-        "compId":  "II.B"
+        "compId":  "II.B",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-08",
@@ -62,23 +80,32 @@
         "options":  [
                         {
                             "text":  "Register HeliosNote in the European Union High-Risk AI Database and affix a CE mark to the hospital billing portal.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Publish a public summary of the billing vendor\u0027s training data under EU AI Act Article 53 before sending any claims.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Publish a public-facing transparency notice on the hospital website listing the cloud billing vendor\u0027s sub-processors.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Execute a HIPAA Business Associate Agreement (BAA) with strict no-training/data-isolation clauses, or validly de-identify data first.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Under US HIPAA, sharing PHI with any third-party cloud vendor requires a signed **Business Associate Agreement (BAA)** (alongside no-training contract safeguards) unless data is validly de-identified first.",
-        "compId":  "II.A"
+        "compId":  "II.A",
+        "decisionRule":  "Decision Principle #2 — Accountability Can NEVER Be Outsourced: Vendor tools never shield the deploying enterprise from legal, privacy, fairness, or contract duties."
     },
     {
         "id":  "aigp-hq-09",
@@ -89,23 +116,32 @@
         "options":  [
                         {
                             "text":  "HireSense\u0027s last independent bias audit is 16 months old, exceeding NYC Local Law 144\u0027s mandatory 12-month annual audit cycle.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Apex Talent failed to register HireSense with the Colorado Attorney General 30 days prior to interviewing NYC applicants.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "NYC Local Law 144 prohibits all third-party video-interview platforms and allows only in-house employer-built hiring models.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "HireSense excluded gender from its input fields, which violates NYC Local Law 144\u0027s requirement to score candidates by gender.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "NYC Local Law 144 prohibits using an AEDT unless an independent bias audit was completed within the past **12 months**, its summary is publicly posted, and NYC candidates receive 10-business-day notice.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-20",
@@ -115,23 +151,32 @@
         "options":  [
                         {
                             "text":  "Deploy the tool immediately with no documentation because formatting resumes is automatically exempt from all EU AI Act articles.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Add lightweight candidate ranking to improve utility while maintaining an internal memo claiming the risk remains low.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Obtain written consent from job applicants waiving High-Risk classification under Annex III.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Document a formal pre-market assessment proving it is a narrow procedural task with zero profiling, and still register it in the EU database.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Under EU AI Act Article 6(3)–(4), invoking the narrow procedural derogation requires (1) zero profiling of natural persons, (2) a documented pre-market assessment, and (3) registration in the EU database.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #10 — Agentic AI = Least Privilege + Human Gates: Enforce scoped tool permissions, hard caps, sandboxing, HITL approval, immutable logs \u0026 kill switches."
     },
     {
         "id":  "aigp-hq-21",
@@ -141,23 +186,32 @@
         "options":  [
                         {
                             "text":  "Maintaining an EU copyright/TDM opt-out compliance policy and publishing a sufficiently detailed summary of training data content.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Submitting mandatory adversarial systemic-risk evaluations to the European AI Office every quarter.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Passing a Notified Body conformity assessment and affixing a physical CE mark to the downloadable model weights.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "None—free open-source GPAI models below 10^25 FLOPs enjoy a total exemption from every EU AI Act provision.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "EU AI Act Article 53(2) exempts free, open-source, non-systemic GPAI models from certain downstream technical-doc duties, but they MUST STILL uphold EU copyright/TDM opt-outs and publish a training-data summary.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-22",
@@ -167,23 +221,32 @@
         "options":  [
                         {
                             "text":  "Waiting until after training completes to ask customers whether they object to having their historical chats included.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A documented 3-part Legitimate Interest Assessment (LIA), strong minimization/pseudonymization safeguards, updated notices, and an easy Art. 21 opt-out.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "A documented business-case memo from the VP of Support detailing expected customer-service latency and cost improvements.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Removing customer names while keeping order numbers so the chats qualify as fully anonymous data outside GDPR scope.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         }
                     ],
         "rationale":  "Per GDPR Art. 6(1)(f) and EDPB guidance, Legitimate Interests for AI training requires a rigorous pre-training 3-part LIA (Purpose, Necessity, Balancing), strong mitigating safeguards, transparency, and an effective Art. 21 right to object.",
-        "compId":  "II.A"
+        "compId":  "II.A",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-23",
@@ -193,23 +256,32 @@
         "options":  [
                         {
                             "text":  "Requiring the company to release the trained model under an Apache 2.0 open-source license.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Allowing the company to keep the trained model as long as it adds a future opt-out toggle for brand-new users.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Algorithmic disgorgement—forcing deletion of both the unlawfully repurposed data and any AI models trained on it, plus civil penalties.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "A mandatory 30-day EU Regulatory Sandbox review supervised by the European AI Office.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Under FTC Act Section 5, retroactive deceptive privacy changes trigger **algorithmic disgorgement**—requiring destruction of models built on unlawfully obtained or repurposed personal data.",
-        "compId":  "II.B"
+        "compId":  "II.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-24",
@@ -219,23 +291,32 @@
         "options":  [
                         {
                             "text":  "No—editorial summaries generated by licensed enterprise LLMs are exempt whenever distributed exclusively to paid subscribers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Yes—any news text assisted by generative AI must carry a permanent red banner regardless of human editing.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Yes—because financial earnings reports are classified as Annex III High-Risk AI systems requiring CE marking.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "No—Article 50(4) exempts public-interest text that underwent human editorial review where a person or entity holds editorial responsibility.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "EU AI Act Article 50(4) requires disclosure for AI-generated text informing the public on matters of public interest UNLESS it underwent human review/editorial control with clear editorial responsibility.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-25",
@@ -245,23 +326,32 @@
         "options":  [
                         {
                             "text":  "Certify the management system to ISO/IEC 42001 (harmonized Annex SL structure) while using NIST AI RMF 1.0 \u0026 ISO/IEC 42005 for risk and impact workflows.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Replace ISO/IEC 27001 entirely with ISO/IEC 42001 since AI management systems supersede cybersecurity controls.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Pursue third-party accreditation to NIST AI RMF 1.0 and use ISO/IEC 22989 as the certifiable management system.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Rely solely on the OECD AI Principles for external registrar certification and Statement of Applicability audits.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
         "rationale":  "**ISO/IEC 42001** is the certifiable AIMS standard (harmonized with ISO 27001/27701), **NIST AI RMF 1.0** provides operational risk guidance, **ISO/IEC 42005** guides AI impact assessments, and **ISO/IEC 22989** covers terminology.",
-        "compId":  "II.D"
+        "compId":  "II.D",
+        "decisionRule":  "Decision Principle #5 — Separate Standards Cleanly: ISO 42001 = certifiable org AIMS; ISO 42005 = specific system impact assessment; ISO 23894 = internal AI risk; NIST = voluntary."
     },
     {
         "id":  "aigp-hq-26",
@@ -271,23 +361,32 @@
         "options":  [
                         {
                             "text":  "That the Importer has personally retrained the diagnostic neural network on European hospital records before resale.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "That the US Provider completed conformity assessment, prepared technical docs, affixed the CE mark, supplied instructions, and appointed an EU Authorized Representative.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "That the US startup completed an equivalent NIST AI RMF self-assessment prior to shipping the device to Europe.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "That the US startup carries cross-border product-liability insurance and signed a standard commercial indemnification clause.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "EU AI Act Article 23 places explicit gatekeeping duties on **Importers** to verify conformity assessment, Annex IV technical docs, CE marking, instructions for use, and an appointed EU Authorized Representative.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-41",
@@ -298,23 +397,32 @@
         "options":  [
                         {
                             "text":  "Block deployment—untargeted biometric tracking and private real-time facial profiling carry severe GDPR Art. 9 and EU AI Act prohibitions/restrictions.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Approve deployment under the EU AI Act Article 5 law-enforcement exception because preventing retail shoplifting is a public-safety interest.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Approve deployment immediately as Minimal Risk provided Solara places a small camera-notice sticker near the checkout lanes.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Approve deployment as long as Solara deletes facial templates every 60 days and skips conducting a GDPR Data Protection Impact Assessment.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         }
                     ],
         "rationale":  "Private retail real-time biometric tracking triggers strict GDPR Art. 9 special-category biometric bans (requiring explicit consent/narrow legal basis) and EU AI Act Art. 5/Annex III biometric rules; minor shoplifting never qualifies for the narrow judicial law-enforcement exception.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-42",
@@ -325,23 +433,32 @@
         "options":  [
                         {
                             "text":  "Full Annex III High-Risk conformity assessment, third-party Notified Body audit, and CE marking prior to posting the advertisement.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "Clear disclosure under Article 50(4) that the video content has been artificially generated or manipulated, paired with provenance marking.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Zero disclosure obligation because the spokesperson is fictional rather than a real living celebrity or political figure.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Complete prohibition under Article 5 because commercial advertising is barred from using any synthetic video or audio characters.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "EU AI Act Article 50(4) classifies AI-generated deepfake video/audio content under **Limited Risk**, requiring clear disclosure of artificial generation/manipulation and machine-readable provenance.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-43",
@@ -352,23 +469,32 @@
         "options":  [
                         {
                             "text":  "EU Copyright Directive Article 4 governing Text and Data Mining opt-out reservations for web scraping.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "EU GDPR Article 22 automated decision-making rules governing significant legal or similarly impactful profiling effects.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Product liability laws (such as the revised EU Product Liability Directive explicitly covering software and AI system defects).",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "The Equal Credit Opportunity Act\u0027s requirement to deliver specific principal adverse-action reasons to consumers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "BoK II.B explicitly highlights **Product Liability laws** (including the revised EU Product Liability Directive covering software/AI defects) for physical or property harm caused by defective AI products.",
-        "compId":  "II.B"
+        "compId":  "II.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-45",
@@ -379,23 +505,32 @@
         "options":  [
                         {
                             "text":  "A risk-based framework distinguishing high-impact AI, imposing transparency/labeling duties for generative AI, and requiring risk management.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Automatic adoption of US state-level Colorado Attorney General enforcement jurisdiction inside Seoul.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A purely voluntary industry self-regulation regime modeled strictly on non-binding OECD AI Principles without statutory duties.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "A total prohibition on all commercial machine learning and retail robotics across South Korean territory.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "BoK v2.1 explicitly cites **South Korea\u0027s AI Basic Law** alongside the EU AI Act as a major risk-based AI statute covering high-impact AI risk management and generative AI transparency.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-46",
@@ -406,23 +541,32 @@
         "options":  [
                         {
                             "text":  "GDPR requires heightened consent only for public government hospitals, never for private insurance technology companies.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Fitness-tracker and health inputs constitute sensitive/special-category data requiring heightened lawful basis, DPIA/risk assessments, and opt-out/limitation rights.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Insurance pricing models are exempt from GDPR Article 9 as long as fitness data comes from a consumer smartwatch.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "California\u0027s CPRA regulates only credit-card numbers and excludes health or automated decision-making profiling data.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Health/fitness data is **special-category data** under GDPR Art. 9 and **sensitive personal information** under CPRA, triggering strict lawful basis, DPIA/Risk Assessments, and consumer limitation/opt-out rights.",
-        "compId":  "II.A"
+        "compId":  "II.A",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-49",
@@ -433,23 +577,32 @@
         "options":  [
                         {
                             "text":  "Provide pre-use ADMT transparency notices, honor applicable opt-out rights, and supply meaningful information about the logic involved in decisions.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Provide notices only to applicants whose insurance premiums increase by more than 50% in a single calendar year.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Direct California residents to file a complaint with the European AI Office in Brussels instead of offering local opt-outs.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Decline all logic inquiries by citing proprietary trade secrets and process every California applicant solely via automated pricing.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "California\u0027s CPRA ADMT regime centers on pre-use transparency notices, consumer opt-out rights for covered profiling/ADMT, and the right to access meaningful information about decision logic.",
-        "compId":  "II.A"
+        "compId":  "II.A",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-56",
@@ -460,23 +613,32 @@
         "options":  [
                         {
                             "text":  "Only private commercial software Providers ever register in the EU Database; public-authority Deployers are exempt.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Register the system only with the municipal IT helpdesk because public welfare agencies fall outside EU AI Act scope.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Wait until the AI system is decommissioned before submitting a historical summary to the EU Database.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Wrong Order",
+                            "trapWhy":  "Acts out of lifecycle sequence—skipping discovery, pre-deployment assessment, containment/fallback, or advance notice."
                         },
                         {
                             "text":  "Register its deployment of the High-Risk AI system in the official EU Database for High-Risk AI Systems prior to use.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Under EU AI Act Article 49(3), **public-authority Deployers** (or entities acting on their behalf) MUST register their use of Annex III High-Risk AI systems in the EU Database.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-69",
@@ -486,23 +648,32 @@
         "options":  [
                         {
                             "text":  "Yes—under Article 2 extraterritorial scope, the Act applies to non-EU providers placing AI on the EU market or whenever outputs are used in the EU.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "No—the EU AI Act applies only to entities legally incorporated and hosting GPU servers inside an EU Member State.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "Only if the US company\u0027s global annual revenue exceeds EUR 500 million across European subsidiaries.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "No—only the German recruiting agency (Deployer) is subject to the Act; foreign API providers are completely exempt.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "EU AI Act Article 2 applies extraterritorially to providers and deployers outside the EU whenever the AI is placed on the EU market OR its **outputs are used in the EU**.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-70",
@@ -512,23 +683,32 @@
         "options":  [
                         {
                             "text":  "Replace the customer\u0027s name with an internal lookup ID in the raw database and notify the customer that full anonymization is complete.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Delete the customer from source datasets/RAG stores immediately, assess whether model weights retain extractable PII, and apply output filtering, unlearning, or retraining if needed.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Delete the entire production model immediately without assessing whether the trained weights actually memorize or expose personal data.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Reject the request outright because GDPR Article 17 contains a blanket exemption for all trained machine-learning models.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Per EDPB guidance, erase source/RAG data immediately, evaluate whether the trained model is effectively anonymous (no memorization/extraction of personal data), and apply filtering, unlearning, or retraining if extraction risk exists.",
-        "compId":  "II.A"
+        "compId":  "II.A",
+        "decisionRule":  "Decision Principle #8 — Pseudonymized != Anonymized (Privacy by Design): Re-linkable or memorized data remains regulated personal data; validate privacy quantitatively."
     },
     {
         "id":  "aigp-hq-71",
@@ -538,23 +718,32 @@
         "options":  [
                         {
                             "text":  "Automatic classification as Unacceptable Risk under Article 5, requiring immediate shutdown across all EU Member States.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Mandatory transfer of the lab\u0027s proprietary model weights to the European Commission for public open-source release.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Systemic-risk duties: adversarial red-teaming, risk mitigation, AI Office incident reporting, and cybersecurity.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Exemption from EU copyright TDM opt-out rules because frontier models exceed 10^25 FLOPs of compute.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "GPAI models exceeding **10^25 FLOPs** are presumed to carry **Systemic Risk** (Art. 51/55), requiring adversarial testing, systemic-risk mitigation, serious-incident reporting to the AI Office, and robust cybersecurity.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #7 — Verify Exact Statutory Triggers, Clocks \u0026 Caps: Match jurisdiction, risk tier, mandatory assessments (FRIA != DPIA), and SME vs. enterprise penalty rules."
     },
     {
         "id":  "aigp-hq-72",
@@ -564,23 +753,32 @@
         "options":  [
                         {
                             "text":  "The UK automatically enforces the EU AI Act domestically across London via post-Brexit treaty alignment.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The UK banned all High-Risk commercial AI deployments in financial services and healthcare until 2030.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The UK adopted a single horizontal AI Act with fines up to GBP 50 million and a central UK AI Office replacing the ICO.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The UK relies on existing sectoral regulators (ICO, FCA, CMA, Ofcom) applying five cross-sector principles rather than one horizontal AI statute.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         }
                     ],
         "rationale":  "Unlike the EU\u0027s horizontal statutory AI Act, the UK pursues a **pro-innovation, sector-regulator approach** empowering existing regulators (ICO, FCA, CMA, etc.) to enforce five cross-sector principles.",
-        "compId":  "II.C"
+        "compId":  "II.C",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-73",
@@ -590,23 +788,32 @@
         "options":  [
                         {
                             "text":  "Valid and Reliable—because an inaccurate or unreliable system cannot genuinely be safe, fair, or trustworthy.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Open-Source Weight Transparency—because proprietary models cannot satisfy NIST AI RMF governance criteria.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Compute \u0026 Environmental Efficiency—because energy-optimized models inherently reduce operational and governance risk profiles.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Mandatory External Certification—because NIST issues legally binding ISO certificates to compliant firms.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "NIST AI RMF 1.0 explicitly positions **Valid and Reliable** as the foundational characteristic upon which safety, security, fairness, privacy, and explainability depend.",
-        "compId":  "II.D"
+        "compId":  "II.D",
+        "decisionRule":  "Decision Principle #5 — Separate Standards Cleanly: ISO 42001 = certifiable org AIMS; ISO 42005 = specific system impact assessment; ISO 23894 = internal AI risk; NIST = voluntary."
     },
     {
         "id":  "aigp-hq-74",
@@ -616,23 +823,32 @@
         "options":  [
                         {
                             "text":  "The EU Declaration of Conformity.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The Statement of Applicability (SoA).",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "The NIST AI 600-1 GenAI Profile.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "The Datasheet for Datasets.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Just like ISO/IEC 27001, **ISO/IEC 42001 (AIMS)** requires a **Statement of Applicability (SoA)** documenting selected Annex A controls, implementation status, and exclusion justifications.",
-        "compId":  "II.D"
+        "compId":  "II.D",
+        "decisionRule":  "Decision Principle #5 — Separate Standards Cleanly: ISO 42001 = certifiable org AIMS; ISO 42005 = specific system impact assessment; ISO 23894 = internal AI risk; NIST = voluntary."
     },
     {
         "id":  "aigp-hq-75",
@@ -642,23 +858,32 @@
         "options":  [
                         {
                             "text":  "Copyright will be granted as long as the firm paid for an enterprise commercial subscription to the image generator.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "US copyright law grants 50-year exclusive rights to any text prompt longer than 25 words.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "Registration will be refused for purely AI-generated elements because US copyright requires sufficient human authorship.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "Full copyright protection will be granted automatically to the AI model as the sole legal author of the logo.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
         "rationale":  "Under US Copyright Office guidance, purely AI-generated outputs without sufficient **human authorship** generally cannot be copyrighted (though human-authored selection, arrangement, or substantial edits may qualify).",
-        "compId":  "II.B"
+        "compId":  "II.B",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     },
     {
         "id":  "aigp-hq-105",
@@ -669,22 +894,31 @@
         "options":  [
                         {
                             "text":  "ISO/IEC 42005, which complements ISO/IEC 42001 (AIMS) and ISO/IEC 22989 (terminology).",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "ISO/IEC 27001, which exclusively defines algorithmic bias metrics and counterfactual explainability.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         },
                         {
                             "text":  "ISO/IEC 22989, which serves as the third-party certifiable AI System Impact Assessment audit standard.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "NIST AI RMF 1.0, which issues accredited international ISO impact-assessment certificates.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Scope / Law Miss",
+                            "trapWhy":  "Misclassifies the statutory rule, EU/US/Korea risk tier, clock, role, ISO/NIST standard, or BoK v2.1 governance boundary."
                         }
                     ],
-        "question":  "Which ISO/IEC standard specifically provides structured guidance on planning, executing, and documenting an AI System Impact Assessment?"
+        "question":  "Which ISO/IEC standard specifically provides structured guidance on planning, executing, and documenting an AI System Impact Assessment?",
+        "decisionRule":  "Decision Principle #5 — Separate Standards Cleanly: ISO 42001 = certifiable org AIMS; ISO 42005 = specific system impact assessment; ISO 23894 = internal AI risk; NIST = voluntary."
     },
     {
         "id":  "aigp-hq-106",
@@ -695,21 +929,30 @@
         "options":  [
                         {
                             "text":  "MANAGE, which conducts initial pre-design stakeholder interviews prior to scoping the use case.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Tech Band-Aid",
+                            "trapWhy":  "Treats an AI governance, legal, or socio-technical failure as a narrow technical tweak without addressing oversight, fairness, or policy."
                         },
                         {
                             "text":  "MAP, which establishes context and risk framing under the cross-cutting GOVERN function.",
-                            "isCorrect":  true
+                            "isCorrect":  true,
+                            "trapTag":  "Best Governance Decision",
+                            "trapWhy":  "Directly satisfies the governing AIGP legal, ethical, and lifecycle decision standard."
                         },
                         {
                             "text":  "CERTIFY, which issues formal third-party NIST compliance badges to enterprise AI providers.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         },
                         {
                             "text":  "MEASURE, which sets enterprise corporate culture and third-party vendor governance policies.",
-                            "isCorrect":  false
+                            "isCorrect":  false,
+                            "trapTag":  "Shifts Blame",
+                            "trapWhy":  "Outsources accountability, relies on a weak disclaimer, or assumes a vendor/team absorbs your legal \u0026 governance duties."
                         }
                     ],
-        "question":  "In the NIST AI Risk Management Framework (AI RMF 1.0), which core function frames the business context, identifies stakeholders, and anticipates socio-technical risks BEFORE building or measuring?"
+        "question":  "In the NIST AI Risk Management Framework (AI RMF 1.0), which core function frames the business context, identifies stakeholders, and anticipates socio-technical risks BEFORE building or measuring?",
+        "decisionRule":  "Decision Principle #1 — Govern the Whole AI System Across Its Lifecycle: Look beyond model weights to data provenance, RAG permissions, human workflows, monitoring \u0026 clean decommissioning."
     }
 ]
