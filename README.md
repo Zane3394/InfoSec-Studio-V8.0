@@ -10,6 +10,25 @@
 
 ---
 
+## Visual Preview
+
+### 1. Guided BoK v2.1 Study Studio & Offline Studio Human Voiceover (`Ava`)
+*13 plain-English competencies + interactive labs paired with 68 offline studio-rendered neural voiceover chapters, clickable live transcript, and atmospheric Midnight Sanctuary / Nordic Golden Morning worlds.*
+
+![InfoSec Studio v8.0 Study Guide & Offline Studio Human Voiceover](./docs/preview-study-voiceover.png)
+
+### 2. Practice Mode — AIGP Governance Decision Lens & Per-Option Trap Diagnostics
+*CISSP-style decision-judgment training engineered for AIGP: highlighted decision qualifiers (`PRIMARY`, `FIRST`, `BEST`), pre-reveal trap tagging, Top 12 Decision Principles, and plain-English distractor diagnostics across 108 synthetic scenarios.*
+
+![InfoSec Studio v8.0 Practice Mode AIGP Governance Decision Lens](./docs/preview-decision-lens.png)
+
+### 3. Interactive EU AI Act & Global AI Law Triage Workbench
+*Instant regulatory triage across 10 high-yield scenarios (EU AI Act, Art. 25 Provider role-upgrade alerts, South Korea AI Basic Act, Colorado AI Act, FRIA/DPIA triggers, penalty caps, and statutory clocks).*
+
+![InfoSec Studio v8.0 EU AI Act & Global AI Law Triage Workbench](./docs/preview-law-triage.png)
+
+---
+
 ## Key Capabilities
 
 ### 1. Guided Beginner-First Study Guide + Offline Mentor Voiceover (13 Competencies · BoK v2.1)
