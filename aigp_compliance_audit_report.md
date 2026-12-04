@@ -1,13 +1,14 @@
-# InfoSec Studio v8.0 (AI Governance Edition) — Comprehensive AIGP BoK v2.1 Compliance, Ethics, Privacy & Security Audit Report
+# InfoSec Studio v8.0 (AI Governance Edition) — Automated Technical & Governance Self-Check Report (BoK v2.1)
 
 **Project Owner:** Zane Richardson  
+**Build Disclosure:** AI-Assisted Study Build (Gemini / Antigravity) — **Manual Human-in-the-Loop (HITL) Content Verification Ongoing**  
 **Release Artifact:** `index.html` (`1,067,938` bytes + 68 local offline studio MP3 chapters in `audio/vo/` — Zero-CDN Standalone Air-Gapped Release)  
-**Audit Date:** 2026-12-04 (EST)  
-**Overall Verdict:** **PASS (15 / 15 AIGP BoK v2.1 Controls Verified + 0 Console Errors + 0 CSP Violations + 0 External Requests)**  
-**Executive PDF Report:** [`InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf`](./InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf)
+**Check Date:** 2026-12-04 (EST)  
+**Automated Check Verdict:** **PASS (15 / 15 Automated Controls Verified + 0 Console Errors + 0 CSP Violations + 0 External Requests)**  
+**Formatted PDF Report:** [`InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf`](./InfoSec_Studio_v8_AIGP_Compliance_Audit_Report.pdf)
 
 > [!NOTE]
-> This assurance report evaluates **InfoSec Studio v8.0 (AI Governance Edition)** against every core governance, regulatory, ethical, fairness, privacy, and security pillar of the **IAPP AIGP® Body of Knowledge v2.1** (EU AI Act, GDPR, CCPA/CPRA, NIST AI RMF 1.0, ISO/IEC 42001:2023, OECD AI Principles, OWASP Client-Side AppSec, Psychometric Fairness, and WCAG 2.1 AA Accessibility). All findings are empirically reproducible offline via `audit_aigp_full.ps1`, `audit_compliance.ps1`, and `check_bugs.ps1`. It is a technical governance assurance report and does not substitute for formal legal counsel.
+> This document records **reproducible automated technical and structural self-checks** on **InfoSec Studio v8.0 (AI Governance Edition)**—an AI-assisted educational study build aligned with **IAPP AIGP® Body of Knowledge v2.1** concepts. All 15 technical checks are reproducible offline via `audit_aigp_full.ps1`, `audit_compliance.ps1`, and `check_bugs.ps1`. **Manual human-in-the-loop (HITL) review of all legal citations and study scenarios is actively ongoing.** This is an automated self-check, not an independent third-party audit or legal advice.
 
 ---
 
